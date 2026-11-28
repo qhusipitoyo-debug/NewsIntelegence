@@ -125,9 +125,10 @@ const payload = {
   sourceLabel: res.sourceLabel,
   rangeStart: res.rangeStart,
   rangeEnd: res.rangeEnd,
-  method: 'Isi order LIMIT diuji dengan semantik BENAR (harga harus menyentuh level, TTL orderTtlMin), '
-    + 'tanpa pairGate (dinilai negatif pada walk-forward 60 hari), gerbang sesi UTC 07-21 + cooldown 45 menit aktif. '
-    + 'Headline = setup pasca-rilis (SignalEngine); jalur Watch dilaporkan terpisah.',
+  method: 'Engine-only post-release (SignalEngine): reaksi Actual+price searah, wait event-spesifik, '
+    + 'z tiers, struktur 5m/15m, anti-chase, spread & SL filter, BE +0.1R, TP1/TP2, satu order per event. '
+    + 'Isi LIMIT semantik benar (harga menyentuh level, TTL orderTtlMin), pairGate OFF (negatif pada walk-forward 60 hari), '
+    + 'sesi UTC 07-21 + cooldown 45 menit. Watch terpisah; NOFILL bukan trade; early confirm OFF.',
   overall: res.overall,
   watchSummary: res.watchSummary,
   byKind: res.byKind,

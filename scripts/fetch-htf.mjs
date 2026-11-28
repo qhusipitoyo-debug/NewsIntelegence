@@ -2,14 +2,14 @@
 //
 // Data 1m/5m yang dipakai board teknikal hanya mencakup beberapa hari, jadi
 // tidak cukup untuk bacaan weekly/monthly. Script ini mengambil bar HARIAN
-// Yahoo Finance (interval=1d, range=5y) untuk seluruh aset yang dipantau,
+// Yahoo Finance (interval=1d, range=10y) untuk seluruh aset yang dipantau,
 // lalu menyimpannya ke data/htf.json. Browser yang melakukan agregasi ke
 // weekly/monthly supaya satu sumber data dipakai ketiga timeframe.
 //
-// Range diperpanjang dari 2y ke 5y: 420 bar 1d hanya menghasilkan ~15 bar
-// monthly untuk crypto, sehingga EMA10/RSI14 tidak stabil. 900 bar memberi
-// ~30+ bar monthly. JSON ditulis ringkas (tanpa indentasi) agar payload tetap
-// kecil meski histori diperpanjang.
+// Range diperpanjang dari 5y ke 10y: ~1.260 bar harian menghasilkan ~120 bar
+// monthly, sehingga EMA10/RSI14 bulanan tidak lagi dibangun dari sampel mini.
+// Monthly tetap HANYA konteks (bukan suara independen) di finalHtfAlignment.
+// JSON ditulis ringkas (tanpa indentasi) agar payload tetap kecil.
 //
 // Bar tanggal hari ini ditandai `partial: true` dan dibuang browser saat
 // menghitung arah — close harian/weekly/monthly yang belum selesai memicu
@@ -24,8 +24,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(HERE, '..', 'data', 'htf.json');
-const RANGE = '5y';
-const MAX_BARS = 1100;
+const RANGE = '10y';
+const MAX_BARS = 2600;
 const HEADERS = { 'user-agent': 'Mozilla/5.0' };
 // mtime tidak dipakai: actions/checkout selalu membuat file "baru" sehingga
 // cache 20 jam hampir selalu terlewat di CI. Kesegaran diukur dari asOf data.

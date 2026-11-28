@@ -209,7 +209,7 @@
     <a class="rail-link" href="#indicesBoard" title="Index watch"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a>
     <a class="rail-link" href="#macroBoard" title="Macro, micro & sentiment"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg></a>
     <a class="rail-link" href="#techBoard" title="AI technical & spike suite"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 5-8 4 5M3 21h18"/></svg></a>
-    <a class="rail-link" href="#forecastBoard" title="Forecast D/W/M (HTF aligned)"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 15l4-5 3 3 4-7 3 4"/><path d="M3 4v16"/></svg></a>
+    <a class="rail-link" href="#forecastBoard" title="Forecast D/W/M (HTF context, veto-only)"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 15l4-5 3 3 4-7 3 4"/><path d="M3 4v16"/></svg></a>
     <a class="rail-link" href="#calendar" title="Economic calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a>
     <a class="rail-link" href="#statsPanel" title="Statistik & kalibrasi"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9M11 20V4M16 20v-6M21 20v-9"/></svg></a>
     <div class="rail-spacer"></div>
@@ -231,7 +231,7 @@
       <a class="asset-tab" href="#cryptoBoard">BTC/USD</a>
       <a class="asset-tab" href="#forexBoard">Forex</a>
       <a class="asset-tab" href="#indicesBoard">US500</a>
-      <a class="asset-tab" href="#forecastBoard">Forecast D/W/M</a>
+      <a class="asset-tab" href="#forecastBoard">Forecast HTF</a>
       <a class="asset-tab" href="#calendar">Calendar</a>
     </nav>
 
@@ -244,13 +244,14 @@
       <div class="live"><i class="dot"></i><span id="liveText">SYNCING DATA</span></div>
     </div>
   </header>
+  <div id="sourceFreshness" class="source-strip" style="display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 10px;" aria-label="Freshness sumber data"></div>
   
   <section class="hero"><article class="intro glass"><div class="eyebrow">Waktu Indonesia Tengah</div><h2>Global-moving news,<br><span>in the right order.</span></h2><p>A chronological monthly calendar focused on Global events that can move XAUUSD. Every scenario is converted to Waktu Indonesia Tengah and explained before a directional bias is shown.</p><div class="stats"><div class="stat"><b id="eventCount">—</b><span>events this month</span></div><div class="stat"><b id="highCount">—</b><span>high-impact releases</span></div><div class="stat"><b>WITA</b><span>Asia/Makassar • UTC+8</span></div></div></article><aside class="next"><div><div class="eyebrow">Next gold catalyst</div><h3 id="nextName">Finding next event…</h3><small id="nextTime">Waktu Indonesia Tengah</small></div><div><div class="countdown" id="countdown">--:--:--</div><small>until scheduled release</small></div><div class="wita-clock"><span id="witaClock">--:--:--</span><small>WITA · UTC+8</small></div></aside></section>
   <section class="market-board glass" id="goldBoard">
     <div>
       <div class="eyebrow">Gold watch</div>
       <h3>XAU/USD</h3>
-      <p>Live gold levels from the active USD catalyst. Before the release, BUY/SELL comes from the Forecast-vs-Previous bias. After it, entries wait 15 minutes. On the SignalEngine path, <b>Actual and the 15-minute price reaction must agree</b> (conflict = no trade); the older reaction → momentum → Actual ladder applies only to the legacy path. Confirmed Entry/SL/TP are locked so they do not repaint; Straddle OCO stays as the unmeasured fallback.</p>
+      <p>Pra-rilis = <b>NO TRADE</b>; Forecast vs Previous hanya ditampilkan sebagai skenario ("jika Actual &gt; Forecast …"), bukan sinyal. Satu-satunya jalur eksekusi adalah <b>SignalEngine</b> pasca-rilis: Actual dan reaksi harga harus searah (konflik = NO TRADE), jeda 15 menit (30 menit CPI/NFP, 45 menit FOMC), lalu order LIMIT di pullback — bukan market order. Structure/SL di 5m–15m, bar 1m hanya untuk spike. Entry/SL/TP dikunci agar tidak repaint. Straddle OCO tetap ditampilkan sebagai fallback yang <b>nonaktif secara default</b> sampai diuji di demo.</p>
     </div>
     <div class="mb-body" id="goldBoardBody"></div>
   </section>
@@ -258,7 +259,7 @@
     <div>
       <div class="eyebrow">Crypto watch</div>
       <h3>BTC/USD &amp; ETH/USD</h3>
-      <p>Always-on crypto prices, independent of the event currency. Same ladder as the other boards: wait 15 minutes after the release, then Actual must agree with the price reaction on the engine path. Confirmed Entry/SL/TP are locked. TP2 sits 2R away, but realised R is ~0.5R at TP1/BE or ~1.5R at TP2 — not 2R on every win.</p>
+      <p>Harga kripto berjalan terus, independen dari mata uang event. Kripto <b>tidak memakai Actual</b>: sinyal hanya dari reaksi harga pasca-rilis yang terverifikasi (jeda 15 menit), dengan level/struktur 5m–15m dan bar 1m hanya untuk deteksi spike. Entry/SL/TP dikunci. TP2 2R bukan realisasi per win: TP1+BE ≈ +0.5R (sekarang BE +0.1R), TP2 ≈ +1.5R; lihat distribusi hasil di panel statistik.</p>
     </div>
     <div class="crypto-grid" id="cryptoGrid"></div>
   </section>
@@ -266,7 +267,7 @@
     <div>
       <div class="eyebrow">Forex watch</div>
       <h3>Forex Majors &amp; JPY Crosses</h3>
-      <p>Pre-news market entry bias for EUR/USD, GBP/USD, USD/JPY, USD/CHF, AUD/USD, USD/CAD, NZD/USD, GBP/JPY and EUR/JPY. Prices use the live OANDA feed (TradingView) with a multi-broker cross-check. When the local MT5 bridge is running, the exact broker bid/ask is shown and used for the entry side (ask for BUY, bid for SELL). After a release, entries wait 15 minutes and the confirmed Entry/SL/TP are locked. It is a scenario, not a prediction.</p>
+      <p>Sebelum rilis <b>NO TRADE</b> — bias Forecast vs Previous hanya skenario. Harga memakai feed OANDA/TradingView dengan cross-check multi-broker; bid/ask broker FBS dipakai untuk sisi entry hanya bila bridge MT5 aktif dan segar (jika tidak, harga ditandai <b>estimasi</b> dan order diblokir). Pasca-rilis, SignalEngine menunggu 15/30/45 menit sesuai tipe event, lalu order LIMIT di pullback. Entry/SL/TP dikunci.</p>
     </div>
     <div class="fx-grid" id="fxGrid"></div>
   </section>
@@ -282,7 +283,7 @@
     <div>
       <div class="eyebrow">Macro, Micro &amp; Sentiment</div>
       <h3>Sentimen Pasar, Makro/Mikro, Fear &amp; Greed &amp; Spike</h3>
-      <p>Kalibrasi multi-faktor real-time: rezim kalender makro 48 jam (CPI/NFP/Rate Z-score), DXY sintetis (EUR 57.6%, JPY 13.6%, GBP 11.9%, CAD 9.1%, CHF 7.8% — CHF sudah termasuk SEK 4.2% karena feed USD/SEK tidak tersedia; EUR/USD &amp; GBP/USD di-inverse, USD/JPY·USD/CAD·USD/CHF tidak), CNN &amp; Crypto Fear &amp; Greed, Risk-On/Off lintas aset, serta detektor lonjakan harga (spike vs fakeout).</p>
+      <p>Satu <b>Risk Composite</b> (bukan tiga konfirmasi independen): rezim kalender makro 48 jam (surprise z-score per indikator), DXY sintetis dengan bobot ICE EUR .576 / JPY .136 / GBP .119 / CAD .091 / SEK .042 / CHF .036 (USD/SEK diambil terpisah; EUR/USD &amp; GBP/USD di-inverse), CNN &amp; Crypto Fear &amp; Greed sebagai filter regime harian (ditandai stale &gt; 24 jam), dan deteksi spike. Komponen ini berkorelasi — DXY, risk regime, dan F&amp;G tidak dihitung sebagai suara terpisah.</p>
     </div>
     <div class="macro-body" id="macroBody"></div>
   </section>
@@ -290,15 +291,15 @@
     <div>
       <div class="eyebrow">Analisa Dampak per Pair</div>
       <h3>Pair yang Terdampak Makro/Mikro</h3>
-      <p>Bias valid per instrumen dari kalibrasi yang sama: katalis ±12 jam (kalender makro, bobot Imp ≥ 2), DXY sintetis, F&amp;G, rezim RISK-ON/OFF dan struktur mikro 1 menit. Angka dihitung ulang dari feed live — bukan opini. Arah dari Actual/Reaksi mengalahkan kalibrasi; selama 15 menit pasca-rilis kartu menahan entry.</p>
+      <p>Konteks per instrumen: katalis ±12 jam (Imp ≥ 2) dan satu <b>Risk Composite</b> (DXY/F&amp;G/regime saling berkorelasi) plus struktur 5m–15m. Bar 1m hanya dipakai untuk spike, bukan FVG/BOS. <b>Satu aturan arah</b>: SignalEngine — Actual dan reaksi harus searah; konflik = NO TRADE. Selama jeda event (15/30/45 menit) kartu menahan entry.</p>
     </div>
     <div class="tech-grid" id="macroImpactGrid"></div>
   </section>
   <section class="tech-board glass" id="ipoBoard">
     <div>
-      <div class="eyebrow">IPO Watch</div>
-      <h3>IPO Anthropic &amp; Sentimen Dampak</h3>
-      <p>Sentimen pasar terhadap IPO Anthropic → dampak terhadap emas / indeks / pair. Blend rezim risk, Fear &amp; Greed dan DXY sintetis; angka dihitung ulang dari feed live — bukan opini.</p>
+      <div class="eyebrow">Risk Composite</div>
+      <h3>Risk Composite &amp; Konteks IPO Anthropic</h3>
+      <p>Ini bukan skor IPO: angkanya adalah <b>Risk Composite</b> dari regime risk, F&amp;G, dan DXY — input yang sama dengan panel lain, jadi tidak menambah konfirmasi independen. Konteks IPO Anthropic hanya narasi, bukan pendorong sinyal.</p>
     </div>
     <div class="macro-body" id="ipoBody"></div>
   </section>
@@ -306,15 +307,15 @@
     <div>
       <div class="eyebrow">AI Technical &amp; Spike Suite</div>
       <h3>Faktor Mikro, Struktur ICT &amp; Spike Monitor</h3>
-      <p>Analisis mikro dari bar 1 menit live (Binance klines / Yahoo / markets.json): EMA 20/50, RSI 14, ATR 1m, pola candle, struktur ICT (FVG, Liquidity Sweep, BOS, zona OTE 0.618–0.79), dan deteksi spike berbasis deviasi ATR.</p>
+      <p>Struktur mikro (EMA 20/50, RSI, FVG, Liquidity Sweep, BOS, zona OTE 0.618–0.79) dihitung dari bar <b>5m/15m</b>. Bar 1m live (Binance/Yahoo/markets.json) dipakai hanya untuk deteksi spike dan noise — FVG/BOS 1m terlalu sering palsu pasca-berita.</p>
     </div>
     <div class="tech-grid" id="techGrid"></div>
   </section>
   <section class="tech-board glass forecast-board" id="forecastBoard">
     <div>
       <div class="eyebrow">Market forecast · Daily / Weekly / Monthly</div>
-      <h3>Arah Pasar HTF — Final Hanya Saat D/W/M Align</h3>
-      <p>Setiap aset dibaca dari bar harian Yahoo (1d, 5 tahun) yang diagregasi ke daily/weekly/monthly. <b>D/W/M bukan konfirmasi independen</b> — ketiganya berasal dari satu seri harga yang sama, jadi sudut pandangnya saling berkorelasi. Arah tiap TF dihitung mandiri dari EMA/momentum/RSI pada bar yang sudah close; news dan spike hanya menjadi <b>gerbang veto</b> (bila melawan arah → final WAIT) dan pelebar target, bukan pengubah arah TF. Final keluar hanya bila D+W+M sepakat, atau D+W sepakat dengan Monthly netral — selama 15 menit pasca-rilis final <b>dikunci WAIT</b>. Target per-TF adalah ilustrasi; level eksekusi memakai ATR daily dengan entry bid/ask live.</p>
+      <h3>Arah Pasar HTF — Satu Filter Tren, Veto Saja</h3>
+      <p>Setiap aset dibaca dari bar harian Yahoo (1d, <b>10 tahun</b>) yang diagregasi ke daily/weekly/monthly. <b>D/W/M bukan konfirmasi independen</b> — satu seri harga, jadi diperlakukan sebagai satu filter tren (EMA 200 daily sebagai acuan utama), bukan tiga suara. Monthly hanya konteks. Semua agregasi memakai bar yang sudah close (bar Minggu FX dan bucket aktif dibuang). HTF <b>hanya veto arah</b>: bila news/reaksi melawan tren → WAIT, tidak membalik arah; HTF tidak pernah menjadi pemicu entry. Selama jeda rilis final <b>dikunci WAIT</b>. Target per-TF ilustratif; eksekusi memakai level 5m/15m.</p>
     </div>
     <div id="forecastGrid"></div>
   </section>
@@ -345,12 +346,12 @@
         </div>
       </div>
       <div style="font-size: 12px; color: var(--muted); line-height: 1.6;" id="stats-summary">
-        <div>• <b>Ambang Kejutan (satuan makro):</b> konstanta per indikator dalam satuan rilis (pp / jobs / poin), berasal dari distribusi surprise historis — bukan dari ATR 1 menit.</div>
+        <div>• <b>Ambang Kejutan (satuan makro):</b> z = (Actual − Forecast) / sigma per indikator (pp / jobs / poin), terpisah dari ATR harga. |z| &lt; 0.5 = NO TRADE; 0.5–1 butuh reaksi kuat; &gt; 2 wajib retest. Sigma saat ini masih konstanta kalibrasi, bukan sigma rolling dari rilis historis.</div>
         <div>• <b>Noise Mikro (satuan harga):</b> ATR 1m/5m dipakai hanya sebagai ambang <i>reaksi harga</i> pasca-rilis dan filter volatilitas; kedua skala ini tidak dicampur.</div>
-        <div>• <b>Order Execution Bertingkat:</b> Entry Pasar / Breakout + Level Pullback (Retest OTE) untuk rasio RR terbaik.</div>
-        <div>• <b>Target Bertingkat (definisi win tunggal = R &gt; 0):</b> TP1 1R tutup 50% lalu SL ke BE → realisasi ~0.5R; TP2 2R untuk sisa 50% → realisasi ~1.5R. R diukur dari entry yang sudah termasuk spread (tidak dikurangi biaya dua kali).</div>
-        <div>• <b>Filter Spread &amp; Spike:</b> Delay konfirmasi 15 menit pasca-rilis mencegah terjebak di spike pertama.</div>
-        <div>• <b>Prioritas Arah:</b> Reaksi Harga 1M &gt; Momentum Terkalibrasi &gt; Actual Fundamental vs Forecast.</div>
+        <div>• <b>Eksekusi:</b> tidak ada entry market pra-rilis. Satu order LIMIT per event di pullback impuls, dengan TTL 60 menit, anti-chase &gt; 3 ATR tanpa pullback, dan spread maksimal 20% dari SL.</div>
+        <div>• <b>Distribusi hasil, bukan sekadar win rate:</b> SL = −1R, TP1+BE(+0.1R) ≈ +0.5R, TP2 ≈ +1.5R. Win rate memakai definisi R &gt; 0; selalu baca bersama Profit Factor, expectancy, dan jumlah W/L.</div>
+        <div>• <b>Biaya &amp; jeda:</b> R dihitung dari entry yang sudah memasukkan spread; slippage nyata tercatat di forward test. Jeda 15 menit (CPI/NFP 30, FOMC 45) mencegah entry di spike pertama.</div>
+        <div>• <b>Satu aturan arah:</b> hanya SignalEngine pasca-rilis. Actual dan reaksi harga harus searah; konflik = NO TRADE. Tidak ada jalur legacy yang dieksekusi.</div>
       </div>
       <div id="signalHistoryStats" style="margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px;"></div>
       <div id="tradeStats" style="margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px;"></div>
@@ -428,6 +429,12 @@ let FOREX_META = {};
 let FOREX_BROKER = null;
 let FOREX_TICK = {};
 let FOREX_LIVE = false;
+// Freshness ringkas per sumber. Beberapa loader (crypto/indices/calendar) tidak
+// menyimpan generatedAt di state, jadi waktu terakhir sukses dicatat di sini.
+let SOURCE_META = { calendar: null, crypto: null, indices: null };
+// USD/SEK tidak ikut scanner forex; diambil terpisah dari Yahoo `SEK=X`
+// supaya bobot ICE DXY lengkap (SEK 4.2% tidak dilipatkan ke CHF).
+let USD_SEK_QUOTE = null;
 let CRYPTO_RATES = {};
 let CRYPTO_CHANGE = {};
 let INDEX_RATES = {};
@@ -1411,6 +1418,11 @@ function evaluateSignalHistory({
             for (const item of evSorted) {
                 const ev = item.raw;
                 const relMs = item.relMs;
+                const SE = engineOf();
+                const waitMin = SE && typeof SE.waitMinutes === 'function'
+                    ? SE.waitMinutes({ title: ev.Event || ev.Category || '' })
+                    : (SE && SE.CONFIG ? SE.CONFIG.waitMin : 15);
+                if (!(relMs + waitMin * 60000 >= firstMs && relMs + (waitMin + 5) * 60000 < lastMs)) continue;
                 if (tradedRel.some(x => Math.abs(x - relMs) < 45 * 60000)) continue;
 
                 // Cek konflik data rilis simultan pada timestamp yang sama untuk mata uang ini:
@@ -1421,12 +1433,12 @@ function evaluateSignalHistory({
                     if (surprises.some(s => s.dir === 'long') && surprises.some(s => s.dir === 'short')) continue;
                 }
 
-                const entryIdx = bars.findIndex(b => Number(b.k) * 60000 >= relMs + 15 * 60000);
+                const entryIdx = bars.findIndex(b => Number(b.k) * 60000 >= relMs + waitMin * 60000);
                 if (entryIdx < 1 || entryIdx >= bars.length - 1) continue;
                 // Kirim bar historis yang sedang dievaluasi ke engine. Tanpa ini engine
                 // membaca barsOf() global (hanya ~4.5 jam bar 1m), sehingga event lama
                 // selalu dianggap "bar tidak mencakup rilis" dan NO TRADE / 0 sampel.
-                const sig = typeof signalDirectionCore === 'function' ? signalDirectionCore(ev, asset, kind, relMs + 16 * 60000, bars) : null;
+                const sig = typeof signalDirectionCore === 'function' ? signalDirectionCore(ev, asset, kind, relMs + (waitMin + 1) * 60000, bars) : null;
                 // Hanya setup pasca-rilis yang lolos gerbang SignalEngine yang masuk statistik.
                 // Jalur lama (forecast/actual/momentum) dan Watch sengaja tidak diukur:
                 // keduanya terbukti tanpa edge pada data historis halaman ini.
@@ -1673,7 +1685,7 @@ function signalHistoryHtml(res) {
         ${shortTip}
         ${engineSampleTip}
         <div class="hist-grid">
-            <div class="hist-kpi"><small>Winrate (Closed)</small><b style="color:${ov.winRatePct >= 50 ? 'var(--green)' : ov.winRatePct != null ? 'var(--red)' : 'var(--muted)'};">${wrStr}</b></div>
+            <div class="hist-kpi"><small>Winrate (R&gt;0)</small><b style="color:${ov.winRatePct >= 50 ? 'var(--green)' : ov.winRatePct != null ? 'var(--red)' : 'var(--muted)'};">${wrStr}</b></div>
             <div class="hist-kpi"><small>Profit Factor</small><b>${pfStr}</b></div>
             <div class="hist-kpi"><small>Net Return (Closed)</small><b style="color:${ov.netR > 0 ? 'var(--green)' : ov.netR < 0 ? 'var(--red)' : 'var(--text)'};">${ov.netR >= 0 ? '+' : ''}${ov.netR.toFixed(2)} R</b></div>
             <div class="hist-kpi"><small>Expectancy / Sinyal</small><b>${expStr}</b></div>
@@ -1843,10 +1855,11 @@ function backtestStatsHtml(s) {
             <div style="font-size:11px;color:var(--muted);text-align:right;">Closed: <b>${o.closedCount}</b> · Open: <b>${o.openCount}</b><br>${o.winsCount}W / ${o.lossesCount}L</div>
         </div>
         <div class="hist-grid" style="margin-top:10px;">
-            <div class="hist-kpi"><small>Winrate (Closed)</small><b style="color:${o.winRatePct >= 50 ? 'var(--green)' : o.winRatePct != null ? 'var(--red)' : 'var(--muted)'};">${wr}${ci}</b></div>
+            <div class="hist-kpi"><small>Winrate (R&gt;0)</small><b style="color:${o.winRatePct >= 50 ? 'var(--green)' : o.winRatePct != null ? 'var(--red)' : 'var(--muted)'};">${wr}${ci}</b></div>
             <div class="hist-kpi"><small>Profit Factor</small><b>${pf}</b></div>
             <div class="hist-kpi"><small>Net Return</small><b style="color:${o.netR > 0 ? 'var(--green)' : o.netR < 0 ? 'var(--red)' : 'var(--text)'};">${o.netR >= 0 ? '+' : ''}${Number(o.netR).toFixed(2)} R</b></div>
             <div class="hist-kpi"><small>Expectancy</small><b>${o.expectancyR == null ? '—' : (o.expectancyR >= 0 ? '+' : '') + Number(o.expectancyR).toFixed(2) + ' R'}</b></div>
+            <div class="hist-kpi"><small>SL / TP1+BE / TP2</small><b>${o.lossesCount} / ${o.tp1Count} / ${o.tp2Count}</b></div>
         </div>
         <div style="font-size:10.5px;color:var(--muted);margin-top:7px;">Rentang bar: <b>${esc(btRange)}</b> · Diperbarui ${esc(gen)} · order LIMIT diuji saat harga benar-benar menyentuh level (TTL 60 menit), tanpa pairGate yang terbukti merugikan pada walk-forward. Sampel 5 hari di bawah hanya diagnostik: terlalu kecil untuk disebut winrate.</div>
         ${watchNote}
@@ -1929,6 +1942,7 @@ function applyForexPayload(j, fallbackSource, live) {
     // Harga pair dianchor ke broker FBS agar selisih harga/spread tampilan tidak
     // terlalu jauh dari eksekusi di akun FBS.
     const anchored = anchorQuotesToBroker(quotes, now);
+    if (USD_SEK_QUOTE && Number(USD_SEK_QUOTE.price) > 0) anchored['USD/SEK'] = USD_SEK_QUOTE;
     FOREX_TICK = forexTicks(anchored);
     FOREX_QUOTES = anchored;
     FOREX_RATES = forexRatesFromQuotes(anchored);
@@ -2130,6 +2144,36 @@ async function loadForex() {
             }, 'er-api');
         }
     } catch (e) { console.log('Forex API failed', e); }
+}
+
+// Yahoo `SEK=X` = USD/SEK. Dibutuhkan DXY ICE resmi; fetch lewat proxy CORS
+// dengan fallback ke payload yang sudah tersimpan bila jaringan gagal.
+async function loadUsdSek() {
+    const target = 'https://query1.finance.yahoo.com/v8/finance/chart/SEK=X?interval=1d&range=5d';
+    try {
+        const r = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(target), { cache: 'no-store' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json();
+        const meta = j && j.chart && j.chart.result && j.chart.result[0] && j.chart.result[0].meta;
+        const price = Number(meta && meta.regularMarketPrice);
+        const prev = Number(meta && (meta.chartPreviousClose || meta.previousClose));
+        if (!(price > 0) || !(prev > 0)) throw new Error('payload SEK=X tidak valid');
+        USD_SEK_QUOTE = {
+            price: Number(price.toFixed(6)),
+            changePct: Number(((price - prev) / prev * 100).toFixed(4)),
+            source: 'Yahoo SEK=X',
+            updatedAt: new Date().toISOString()
+        };
+    } catch (e) {
+        console.log('USD/SEK (SEK=X) gagal', e.message || e);
+        if (!USD_SEK_QUOTE && FOREX_QUOTES && Number(FOREX_QUOTES['USD/SEK'] && FOREX_QUOTES['USD/SEK'].price) > 0) {
+            USD_SEK_QUOTE = { ...FOREX_QUOTES['USD/SEK'] };
+        }
+    }
+    if (USD_SEK_QUOTE && FOREX_QUOTES && typeof FOREX_QUOTES === 'object') {
+        FOREX_QUOTES['USD/SEK'] = USD_SEK_QUOTE;
+    }
+    renderMacroBoard();
 }
 
 const BROKER_QUOTE_MAX_AGE_MS = 30 * 60 * 1000;
@@ -3065,6 +3109,7 @@ async function loadIndices() {
         } catch (e) { console.log('Live index API failed', e); }
     }
     renderIndicesBoard();
+    if (count > 0) SOURCE_META.indices = new Date().toISOString();
     scheduleRender();
 }
 
@@ -3109,6 +3154,7 @@ async function loadCrypto() {
         if (Number.isFinite(bc)) chg['BTC/USD'] = bc;
         if (Number.isFinite(ec)) chg['ETH/USD'] = ec;
         CRYPTO_CHANGE = chg;
+        SOURCE_META.crypto = new Date().toISOString();
         renderCryptoBoard();
         scheduleRender();
         return true;
@@ -3803,9 +3849,14 @@ let SENTIMENT = null;
 let SENTIMENT_CRYPTO = null;
 let SENTIMENT_CACHE = null;
 
-// DXY sintetis (tanpa SEK, bobot dinormalisasi): USD naik bila EUR/USD, GBP/USD
-// turun atau USD/JPY, USD/CAD, USD/CHF naik. Sumber: changePct harian scanner.
-const USD_WEIGHTS = { 'EUR/USD': 0.576, 'USD/JPY': 0.136, 'GBP/USD': 0.119, 'USD/CAD': 0.091, 'USD/CHF': 0.078 };
+// DXY sintetis memakai bobot resmi ICE (EUR .576, JPY .136, GBP .119, CAD .091,
+// SEK .042, CHF .036). SEK diambil terpisah dari Yahoo `SEK=X`, tidak digabung
+// ke CHF. EUR/USD & GBP/USD di-inverse; pair USD/xxx tidak. Approximation dari
+// changePct harian dipakai untuk arah, lalu tracking error ditampilkan vs DX-Y.NYB.
+const USD_WEIGHTS = {
+    'EUR/USD': 0.576, 'USD/JPY': 0.136, 'GBP/USD': 0.119,
+    'USD/CAD': 0.091, 'USD/SEK': 0.042, 'USD/CHF': 0.036
+};
 
 function usdBias() {
     let num = 0, den = 0;
@@ -3817,6 +3868,23 @@ function usdBias() {
     }
     if (!den) return null;
     return { changePct: num / den };
+}
+
+// Validasi jujur: seberapa jauh DXY sintetis dari indeks DX-Y.NYB asli.
+function dxyTrackingError() {
+    const syn = usdBias();
+    const dxy = SENTIMENT_CACHE && SENTIMENT_CACHE.drivers && SENTIMENT_CACHE.drivers.dxy
+        ? SENTIMENT_CACHE.drivers.dxy : null;
+    const official = dxy ? Number(dxy.change1d) : NaN;
+    if (!syn || !Number.isFinite(syn.changePct) || !Number.isFinite(official)) return null;
+    const err = syn.changePct - official;
+    return {
+        synthetic: syn.changePct,
+        official,
+        error: err,
+        abs: Math.abs(err),
+        source: dxy && dxy.source ? dxy.source : 'DX-Y.NYB'
+    };
 }
 
 // Rezim makro 48 jam terakhir dari rilis kalender ekonomi berbobot Impact & age decay.
@@ -3884,25 +3952,59 @@ function riskSentimentSnapshot({ indexRates, cryptoChange, forexQuotes } = {}) {
     return { regime, score: Number(score.toFixed(2)), avgPct: Number(avgPct.toFixed(2)), label: `${regime} (${avgPct >= 0 ? '+' : ''}${avgPct.toFixed(2)}%)` };
 }
 
+// Fear & Greed (CNN & Alternative.me) adalah indeks HARIAN: dipakai sebagai
+// filter regime, BUKAN pemicu intraday. Data lebih tua dari 24 jam ditandai
+// stale dan tidak masuk skor/intraday.
+const FNG_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+function fngTimestamp(entry) {
+    return Date.parse((entry && (entry.at || entry.generatedAt)) || '');
+}
+function fngFresh(entry) {
+    if (!entry || !Number.isFinite(Number(entry.score))) return false;
+    const t = fngTimestamp(entry);
+    // Tanpa timestamp tidak bisa dibuktikan basi -> dianggap segar (kompatibel
+    // dengan fixture lama), tapi tetap ditampilkan sebagai data harian.
+    return !Number.isFinite(t) || (Date.now() - t <= FNG_MAX_AGE_MS);
+}
+function fngAgeText(entry) {
+    const t = fngTimestamp(entry);
+    if (!Number.isFinite(t)) return 'waktu tidak tercantum';
+    const h = Math.max(0, Math.floor((Date.now() - t) / 3600000));
+    return h < 1 ? `${Math.max(0, Math.floor((Date.now() - t) / 60000))} mnt lalu` : `${h} jam lalu`;
+}
+
 function effectiveFearGreed() {
-    const cnn = SENTIMENT && Number.isFinite(SENTIMENT.score) ? SENTIMENT : null;
-    const crypto = SENTIMENT_CRYPTO && Number.isFinite(SENTIMENT_CRYPTO.score) ? SENTIMENT_CRYPTO : null;
-    if (cnn) return { cnn, crypto, primaryScore: cnn.score, isProxy: false, label: `${cnn.score}/100 (${cnn.rating || 'CNN'})` };
+    const cnn = SENTIMENT && Number.isFinite(SENTIMENT.score) ? { ...SENTIMENT, fresh: fngFresh(SENTIMENT) } : null;
+    const crypto = SENTIMENT_CRYPTO && Number.isFinite(SENTIMENT_CRYPTO.score) ? { ...SENTIMENT_CRYPTO, fresh: fngFresh(SENTIMENT_CRYPTO) } : null;
+    const cnnOk = Boolean(cnn && cnn.fresh);
+    const cryptoOk = Boolean(crypto && crypto.fresh);
+    if (cnnOk) {
+        return {
+            cnn, crypto, primaryScore: cnn.score, isProxy: false,
+            stale: false,
+            staleNotes: [!cryptoOk && crypto ? `Crypto F&G stale (${fngAgeText(crypto)})` : null].filter(Boolean),
+            label: `${cnn.score}/100 (${cnn.rating || 'CNN'})${!cryptoOk && crypto ? ' · Crypto F&G stale' : ''}`
+        };
+    }
     const risk = riskSentimentSnapshot();
     const usd = usdBias();
     let proxy = 50;
-    if (crypto) proxy = crypto.score * 0.55 + 50 * 0.45;
+    if (cryptoOk) proxy = crypto.score * 0.55 + 50 * 0.45;
     proxy += risk.score * 16;
     if (usd && Number.isFinite(usd.changePct)) proxy -= clampNum(usd.changePct * 12, -12, 12);
     proxy = Math.round(clampNum(proxy, 5, 95));
     const rating = proxy <= 25 ? 'Extreme Fear' : proxy <= 45 ? 'Fear' : proxy >= 75 ? 'Extreme Greed' : proxy >= 55 ? 'Greed' : 'Neutral';
+    const staleNotes = [];
+    if (cnn) staleNotes.push(`CNN F&G stale (${fngAgeText(cnn)})`);
+    if (crypto && !cryptoOk) staleNotes.push(`Crypto F&G stale (${fngAgeText(crypto)})`);
     return {
-        cnn: null,
-        crypto,
+        cnn, crypto,
         primaryScore: proxy,
         isProxy: true,
         proxyRating: rating,
-        label: `${proxy}/100 (${rating} · Proxy Internal)`
+        stale: staleNotes.length > 0,
+        staleNotes,
+        label: `${proxy}/100 (${rating} · Proxy${staleNotes.length ? ' · F&G stale' : ''})`
     };
 }
 
@@ -4088,25 +4190,31 @@ function macroPanelHtml() {
         <div class="meta" style="font-size:11.5px;">${risk.avgPct >= 0 ? '+' : ''}${risk.avgPct.toFixed(2)}% • ${risk.regime === 'RISK-OFF' ? (riskUsdUp ? 'Aversi risiko tinggi → USD safe-haven mendekat, emas/indeks/crypto tekanan jual.' : 'Aversi risiko tinggi → emas/indeks/crypto tekanan jual, USD belum kembali safe-haven (dolar lemah).') : risk.regime === 'RISK-ON' ? (riskUsdUp ? 'Selera risiko positif → emas/indeks/crypto dukungan beli, USD masih menguat.' : 'Selera risiko positif → USD melemah, emas/indeks/crypto dukungan beli.') : 'Sentimen campuran → arah USD tidak jelas, tunggu katalis.'}</div>
         <div class="meta">${macroUsd ? `Kalender Makro: ${esc(macroUsd.label)}` : 'Belum ada rilis makro Imp ≥ 2 dalam 48 jam terakhir.'}</div></div>`;
 
+    const track = dxyTrackingError();
+    const trackTxt = track
+        ? ` • Tracking error vs ${esc(track.source)}: ${track.error >= 0 ? '+' : ''}${track.error.toFixed(3)} pp (sintetis ${track.synthetic >= 0 ? '+' : ''}${track.synthetic.toFixed(2)}% vs asli ${track.official >= 0 ? '+' : ''}${track.official.toFixed(2)}%)`
+        : ' • Tracking error: belum ada DX-Y.NYB / USD/SEK';
     const usdCard = bias
-        ? `<div class="macro-card"><h5>DXY sintetis (bias makro USD)</h5>
+        ? `<div class="macro-card"><h5>DXY sintetis (bobot ICE, bias makro USD)</h5>
             <div class="big ${riskUsdTxt === '▲ Dolar Naik' ? 'sell' : riskUsdTxt === '▼ Dolar Turun' ? 'buy' : 'wait'}">${bias.changePct >= 0 ? '+' : ''}${bias.changePct.toFixed(2)}% hari ini <span style="font-size:11px;opacity:0.85;">${riskUsdTxt}</span></div>
-            <div class="meta">${riskUsdTxt === '▲ Dolar Naik' ? 'USD menguat → tekanan jual emas / risk-off, non-USD melemah.' : riskUsdTxt === '▼ Dolar Turun' ? (risk.regime === 'RISK-OFF' ? 'USD melemah namun pasar Risk-Off → non-USD tetap tertekan aksi jual risiko / likuiditas.' : 'USD melemah → support emas / risk-on, non-USD menguat.') : 'USD relatif datar — arah ditentukan katalis & struktur mikro.'}</div></div>`
-        : `<div class="macro-card"><h5>DXY sintetis (bias makro USD)</h5><div class="big wait">—</div><div class="meta">Menunggu data kurs harian dari scanner…</div></div>`;
+            <div class="meta">${riskUsdTxt === '▲ Dolar Naik' ? 'USD menguat → tekanan jual emas / risk-off, non-USD melemah.' : riskUsdTxt === '▼ Dolar Turun' ? (risk.regime === 'RISK-OFF' ? 'USD melemah namun pasar Risk-Off → non-USD tetap tertekan aksi jual risiko / likuiditas.' : 'USD melemah → support emas / risk-on, non-USD menguat.') : 'USD relatif datar — arah ditentukan katalis & struktur mikro.'}${trackTxt}</div></div>`
+        : `<div class="macro-card"><h5>DXY sintetis (bobot ICE)</h5><div class="big wait">—</div><div class="meta">Menunggu data kurs harian dari scanner…${trackTxt}</div></div>`;
 
     const fgScore = fgEff.primaryScore;
+    const fgStale = s && !s.fresh ? `<span class="fx-badge wait">STALE · ${esc(fngAgeText(s))}</span>` : '';
     const fgTitle = s ? `CNN Fear &amp; Greed — ${esc(s.rating || '')}` : `Sentimen Fear &amp; Greed (Proxy Internal) — ${esc(fgEff.proxyRating || '')}`;
-    const fgCard = `<div class="macro-card"><h5>${fgTitle}</h5>
+    const fgCard = `<div class="macro-card"><h5>${fgTitle} ${fgStale}</h5>
         <div class="big ${fgScore <= 25 ? 'buy' : fgScore >= 75 ? 'sell' : 'wait'}">${fgScore}/100</div>
         <div class="macro-bar"><i style="left:0;width:${Math.max(0, Math.min(100, fgScore))}%"></i></div>
-        <div class="meta">${fgScore <= 25 ? 'Extreme fear → bid safe-haven mendukung emas; indeks/crypto rawan rebound (kontrarian).' : fgScore >= 75 ? 'Extreme greed → risk-on/crowded: bid safe-haven emas melemah; indeks/crypto rawan koreksi.' : fgScore <= 44 ? 'Fear moderat → sentimen defensif/risk-off.' : fgScore >= 56 ? 'Greed moderat → selera risiko positif.' : 'Sentimen netral.'}${s && s.previousClose != null ? ` • tutup sebelumnya ${s.previousClose}` : ''}</div></div>`;
+        <div class="meta">Filter regime HARIAN, bukan pemicu intraday. ${fgScore <= 25 ? 'Extreme fear → bid safe-haven mendukung emas; indeks/crypto rawan rebound (kontrarian).' : fgScore >= 75 ? 'Extreme greed → risk-on/crowded: bid safe-haven emas melemah; indeks/crypto rawan koreksi.' : fgScore <= 44 ? 'Fear moderat → sentimen defensif/risk-off.' : fgScore >= 56 ? 'Greed moderat → selera risiko positif.' : 'Sentimen netral.'}${s && s.previousClose != null ? ` • tutup sebelumnya ${s.previousClose}` : ''}${fgEff.staleNotes && fgEff.staleNotes.length ? ` • ${esc(fgEff.staleNotes.join(' · '))} (tidak dipakai sebagai skor)` : ''}</div></div>`;
 
     const cf = SENTIMENT_CRYPTO;
+    const cfgStale = cf && !cf.fresh ? `<span class="fx-badge wait">STALE · ${esc(fngAgeText(cf))}</span>` : '';
     const cfgCard = cf
-        ? `<div class="macro-card"><h5>Crypto Fear &amp; Greed — ${esc(cf.rating || '')}</h5>
+        ? `<div class="macro-card"><h5>Crypto Fear &amp; Greed — ${esc(cf.rating || '')} ${cfgStale}</h5>
             <div class="big ${cf.score <= 20 ? 'buy' : cf.score >= 80 ? 'sell' : 'wait'}">${cf.score}/100</div>
             <div class="macro-bar"><i style="left:0;width:${Math.max(0, Math.min(100, cf.score))}%"></i></div>
-            <div class="meta">${cf.score <= 20 ? 'Extreme Fear crypto → pantau konfirmasi reversal mikro sebelum BUY.' : cf.score >= 80 ? 'Extreme Greed crypto → rawan koreksi / crowded long.' : 'Filter konteks aktif untuk BTC/ETH.'}</div></div>`
+            <div class="meta">Filter regime harian, bukan trigger intraday. ${cf.score <= 20 ? 'Extreme Fear crypto → pantau konfirmasi reversal mikro sebelum BUY.' : cf.score >= 80 ? 'Extreme Greed crypto → rawan koreksi / crowded long.' : 'Filter konteks aktif untuk BTC/ETH.'}${!cf.fresh ? ' • ditandai stale (>24 jam) dan tidak masuk skor.' : ''}</div></div>`
         : `<div class="macro-card"><h5>Crypto Fear &amp; Greed</h5><div class="big wait">—</div><div class="meta">Menunggu feed Alternative.me…</div></div>`;
 
     const spikeCard = `<div class="macro-card"><h5>Monitor Lonjakan Harga (Spike ATR)</h5>
@@ -4409,40 +4517,21 @@ function finalHtfAlignment(daily, weekly, monthly, desiredDir = null) {
     const m = monthly && monthly.dir;
     const dirs = [d, w, m];
     const txt = dirs.map(x => x === 'buy' ? 'B' : x === 'sell' ? 'S' : 'W').join('/');
+    // D/W/M berasal dari SATU seri harga: bukan tiga suara independen.
+    // Monthly hanya konteks; HTF dipakai sebagai VETO arah (news/reaksi yang
+    // berlawanan membuat final WAIT), bukan pemicu dan bukan pembalik arah.
+    const mNote = m ? `Monthly ${m.toUpperCase()} = konteks` : 'Monthly belum tersedia';
 
-    // 1. Triple Alignment (D/W/M sepakat 100%)
-    if (d === 'buy' && w === 'buy' && m === 'buy') {
-        if (desiredDir && desiredDir !== 'buy') {
-            return { dir: null, aligned: 'buy', reason: `HTF BUY vs katalis ${desiredDir.toUpperCase()} (D/W/M = ${txt}) — final WAIT sampai searah` };
+    if (d && w && d === w) {
+        if (desiredDir && desiredDir !== d) {
+            return { dir: null, aligned: d, reason: `HTF ${d.toUpperCase()} vs katalis ${desiredDir.toUpperCase()} (D/W = ${d}/${w}, ${txt}; ${mNote}) — final WAIT sampai searah` };
         }
-        return { dir: 'buy', aligned: 'buy', reason: `D/W/M aligned BUY (${txt})` };
+        return { dir: d, aligned: d, reason: `D/W aligned ${d.toUpperCase()} (${txt}) • ${mNote}, bukan suara independen` };
     }
-    if (d === 'sell' && w === 'sell' && m === 'sell') {
-        if (desiredDir && desiredDir !== 'sell') {
-            return { dir: null, aligned: 'sell', reason: `HTF SELL vs katalis ${desiredDir.toUpperCase()} (D/W/M = ${txt}) — final WAIT sampai searah` };
-        }
-        return { dir: 'sell', aligned: 'sell', reason: `D/W/M aligned SELL (${txt})` };
+    if (d && w && d !== w) {
+        return { dir: null, aligned: null, reason: `D/W konflik (${txt}) — ${mNote}; final WAIT` };
     }
-
-    // 2. Swing Alignment (D dan W searah, Monthly netral/konsolidasi WAIT)
-    if (d === 'buy' && w === 'buy' && (!m || m === 'wait')) {
-        if (desiredDir && desiredDir !== 'buy') {
-            return { dir: null, aligned: 'buy', reason: `D/W BUY vs katalis ${desiredDir.toUpperCase()} (D/W/M = ${txt}) — final WAIT sampai searah` };
-        }
-        return { dir: 'buy', aligned: 'buy', reason: `D/W aligned BUY (Monthly netral, ${txt})` };
-    }
-    if (d === 'sell' && w === 'sell' && (!m || m === 'wait')) {
-        if (desiredDir && desiredDir !== 'sell') {
-            return { dir: null, aligned: 'sell', reason: `D/W SELL vs katalis ${desiredDir.toUpperCase()} (D/W/M = ${txt}) — final WAIT sampai searah` };
-        }
-        return { dir: 'sell', aligned: 'sell', reason: `D/W aligned SELL (Monthly netral, ${txt})` };
-    }
-
-    // 3. Proteksi modal counter-trend melawan Monthly
-    if (d && w && m && ((d === 'buy' && w === 'buy' && m === 'sell') || (d === 'sell' && w === 'sell' && m === 'buy'))) {
-        return { dir: null, aligned: null, reason: `Konflik HTF: D/W melawan tren Monthly (${txt}) — proteksi modal WAIT` };
-    }
-    return { dir: null, aligned: null, reason: `HTF belum aligned (D/W/M = ${txt}) — final WAIT` };
+    return { dir: null, aligned: null, reason: `HTF belum aligned (${txt}) — ${mNote}; final WAIT` };
 }
 
 // Katalis news/impact & spike: arah akhir mengikuti harga bila spike/reaksi
@@ -4801,17 +4890,19 @@ function signalEngineSignal(e, asset, kind, dirText, now = Date.now(), barsOverr
     if (minsSince > SE.CONFIG.planUntilMin) return null;   // jendela lewat: lock yang menjaga
     const bars = engineBars(asset, barsOverride);
     if (bars.length < 45) return null;                     // data bar kurang -> fallback lama
+    const waitMin = SE.waitMinutes ? SE.waitMinutes({ title: e.Event || e.Category || '' }) : SE.CONFIG.waitMin;
     // Bar harus MENCAKPI rilis (ada bar pra- & pasca-rilis). Tanpa ini, replay
     // historis (bar hanya menit-menit terakhir) akan salah dinilai NO TRADE.
     const lastT = bars[bars.length - 1].t, firstT = bars[0].t;
-    if (firstT > releasedAt - 5 * 60000 || lastT < releasedAt + SE.CONFIG.waitMin * 60000) return null;
-    if (minsSince < SE.CONFIG.waitMin) {
-        return { engineReject: `masih dalam masa konfirmasi ${SE.CONFIG.waitMin} menit pasca-rilis (jangan entry di spike)` };
+    if (firstT > releasedAt - 5 * 60000 || lastT < releasedAt + waitMin * 60000) return null;
+    if (minsSince < waitMin) {
+        return { engineReject: `masih dalam masa konfirmasi ${waitMin} menit pasca-rilis (jangan entry di spike)` };
     }
-    const react = SE.reaction(bars, releasedAt, now);
+    const react = SE.reaction(bars, releasedAt, now, waitMin);
     if (!react) return { engineReject: 'reaksi harga belum terukur dari bar 1-menit' };
     const a5 = SE.atr5mBefore(bars, releasedAt, SE.CONFIG.atrPeriod);
     if (!a5) return null;                                  // baseline ATR pra-rilis tidak ada
+    const a15 = typeof SE.atr15mBefore === 'function' ? SE.atr15mBefore(bars, releasedAt, SE.CONFIG.atrPeriod) : null;
 
     // Event format engine: { id, title, currency, impact, ts, actual, forecast }
     const evEng = { id: dateEventKey(e), title: e.Event || e.Category || '', currency: countryCode(e.Country), impact, ts: releasedAt, actual: e.Actual, forecast: e.Forecast };
@@ -4821,14 +4912,21 @@ function signalEngineSignal(e, asset, kind, dirText, now = Date.now(), barsOverr
     // surprise, dan reaksi harga valid. Fallback ke peta halaman hanya bila aset
     // tidak dikenal engine.
     const seFund = typeof SE.fundamentalDir === 'function' ? SE.fundamentalDir(evEng, asset) : 0;
-    const fundDir = seFund || (dirText === 'long' ? 1 : dirText === 'short' ? -1 : 0);
-    const g = SE.tradeGate(evEng, asset, { minsSince, react, atr5: a5, fundDir });
+    const isCrypto = kind === 'crypto' || (SE.ASSETS && SE.ASSETS[asset] && SE.ASSETS[asset].cls === 'crypto');
+    const fundDir = isCrypto ? 0 : (seFund || (dirText === 'long' ? 1 : dirText === 'short' ? -1 : 0));
+    let zAbs = null;
+    const actN = Number(e.Actual), fcN = Number(e.Forecast != null ? e.Forecast : e.TEForecast);
+    if (Number.isFinite(actN) && Number.isFinite(fcN) && typeof surpriseCalc === 'function') {
+        const sz = surpriseCalc(e.Event || e.Category || '', actN, fcN);
+        if (sz && Number.isFinite(sz.zAbs)) zAbs = Math.abs(sz.zAbs);
+    }
+    const g = SE.tradeGate(evEng, asset, { minsSince, react, atr5: a5, fundDir, waitMin, zAbs });
     if (!g.ok) return { engineReject: g.why };
 
     const price = assetPrice(kind, asset) || react.price;
     const ex = execEntries(asset, price);
     const spread = ex && ex.spread > 0 ? ex.spread : price * (SE.CONFIG.defaultSpreadPct / 100);
-    const o = SE.buildOrder(evEng, asset, g.dir, react, a5, spread);
+    const o = SE.buildOrder(evEng, asset, g.dir, react, a5, spread, a15);
     if (!o || o.skip) return { engineReject: (o && o.skip) || 'range impuls 0' };
 
     const dir = g.dir > 0 ? 'long' : 'short';
@@ -5718,6 +5816,10 @@ function btsStrategySignal({ kind = 'gold', asset = 'XAU/USD', price = null, bar
     };
 }
 
+// Straddle OCO dinonaktifkan secara default: spread melebar & whipsaw saat rilis,
+// belum tervalidasi di demo dengan data nyata. Aktif hanya lewat opt-in eksplisit.
+const AUTOMATED_STRADDLE_ENABLED = false;
+
 // =====================================================================
 // HYBRID INSTITUTIONAL STRATEGY ENGINE (SMC + Trend/RSI + News Straddle + BTS)
 // Menggabungkan 5 Pilar:
@@ -5727,7 +5829,7 @@ function btsStrategySignal({ kind = 'gold', asset = 'XAU/USD', price = null, bar
 // 4. BTS Strategy (CCI 45 Median HL/2 Levels -190 / +100 + EMA 200)
 // 5. Dynamic Risk & Auto-Breakeven (+1R zero-risk lock)
 // =====================================================================
-function hybridConfluenceSignal({ kind, asset, event = null, now = Date.now(), price = null, bars = null } = {}) {
+function hybridConfluenceSignal({ kind, asset, event = null, now = Date.now(), price = null, bars = null, allowStraddle = false } = {}) {
     const px = Number.isFinite(Number(price)) && Number(price) > 0
         ? Number(price)
         : (typeof assetPrice === 'function' ? assetPrice(kind, asset) : null);
@@ -5745,7 +5847,7 @@ function hybridConfluenceSignal({ kind, asset, event = null, now = Date.now(), p
         const imp = +(event.Importance) || 1;
 
         // A. Pra-Rilis < 2 Menit pada Event High-Impact -> Aktifkan STRADDLE BREAKOUT OCO
-        if (imp >= 3 && Number.isFinite(relMs) && relMs - now <= 2 * 60 * 1000 && relMs - now > 0) {
+        if ((AUTOMATED_STRADDLE_ENABLED || allowStraddle) && imp >= 3 && Number.isFinite(relMs) && relMs - now <= 2 * 60 * 1000 && relMs - now > 0) {
             const rangeBars = cleanBars.slice(-15);
             if (rangeBars.length >= 5) {
                 const high = Math.max(...rangeBars.map(b => b.h));
@@ -7010,7 +7112,11 @@ async function load() {
         let raw = [];
         try {
             const r = await fetch(`data/calendar.json?v=${Date.now()}`, { cache: 'no-store' });
-            if (r.ok) { const j = await r.json(); raw = Array.isArray(j) ? j : j.events || []; }
+            if (r.ok) {
+                const j = await r.json();
+                raw = Array.isArray(j) ? j : j.events || [];
+                SOURCE_META.calendar = j && j.generatedAt ? j.generatedAt : new Date().toISOString();
+            }
         } catch {}
 
         if (!raw.length) {
@@ -7026,6 +7132,7 @@ async function load() {
 
         events = raw.map(normalize).filter(e => e.Date && !isNaN(new Date(e.Date))).sort((a, b) => new Date(a.Date) - new Date(b.Date));
         if (!events.length) throw Error('No events returned');
+        if (!SOURCE_META.calendar) SOURCE_META.calendar = new Date().toISOString();
 
         $('#status').textContent = `Live - ${new Intl.DateTimeFormat('en-IN', { timeZone: WITA, dateStyle: 'medium', timeStyle: 'short' }).format(new Date())}`;
         $('#liveText').textContent = 'LIVE CALENDAR';
@@ -7055,6 +7162,34 @@ function cardCached(e) {
     const html = card(e);
     memoSet(key, html, 90 * 1000);
     return html;
+}
+
+// Indikator kesegaran per sumber (audit infrastructure): kalender, prenews,
+// reaksi, bar pasar, history 5m, forex, crypto, indices, sentiment, HTF.
+function sourceFreshnessHtml(now = Date.now()) {
+    const sources = [
+        ['calendar', SOURCE_META.calendar, 60 * 60000],
+        ['prenews', PRE_NEWS && PRE_NEWS.generatedAt, 2 * 60 * 60000],
+        ['reaction', REACTION && REACTION.generatedAt, 6 * 60 * 60000],
+        ['markets', MARKETS && MARKETS.generatedAt, 2 * 60 * 60000],
+        ['history5m', HISTORY_BARS && HISTORY_BARS.generatedAt, 3 * 60 * 60000],
+        ['forex', FOREX_META && FOREX_META.generatedAt, 60 * 60000],
+        ['crypto', SOURCE_META.crypto, 15 * 60000],
+        ['indices', SOURCE_META.indices, 60 * 60000],
+        ['sentiment', SENTIMENT_CACHE && SENTIMENT_CACHE.generatedAt, 60 * 60000],
+        ['htf', HTF && (HTF.generatedAt || HTF.asOf), 4 * 24 * 60 * 60000]
+    ];
+    const chips = sources.map(([label, raw, maxAge]) => {
+        const t = Date.parse(raw || '');
+        if (!Number.isFinite(t)) {
+            return `<span class="fx-badge wait" title="${esc(label)}: belum ada data">${esc(label)} —</span>`;
+        }
+        const mins = Math.max(0, (now - t) / 60000);
+        const txt = mins < 60 ? `${Math.floor(mins)}m` : mins < 1440 ? `${Math.floor(mins / 60)}j` : `${Math.floor(mins / 1440)}h`;
+        const fresh = mins <= maxAge / 60000;
+        return `<span class="fx-badge ${fresh ? 'buy' : 'wait'}" title="${esc(label)} generated ${esc(raw)}">${esc(label)} ${fresh ? '' : '⚠ '}${txt}</span>`;
+    });
+    return `<span style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);align-self:center;">Freshness:</span>${chips.join('')}`;
 }
 
 function render() {
@@ -7144,6 +7279,8 @@ function render() {
     if (actualEl) actualEl.textContent = events.filter(e => e.Actual && String(e.Actual).trim() !== '').length;
     if (highEl) highEl.textContent = events.filter(e => (+e.Importance || 1) >= 3).length;
     if (lowEl) lowEl.textContent = events.filter(e => (+e.Importance || 1) <= 1).length;
+    const freshEl = $('#sourceFreshness');
+    if (freshEl) freshEl.innerHTML = sourceFreshnessHtml(Date.now());
 }
 
 // Coalesce: banyak loader (kalender, forex, crypto, reaction, markets, widget
@@ -7186,7 +7323,7 @@ document.querySelector('.filters').addEventListener('click', ev => {
     renderNow();
 });
 
-$('#refresh').onclick = () => { load(); loadBrokerForex(); loadForex(); loadCrypto(); loadIndices(); loadPreNews(); loadReaction(); loadMarkets(); loadHistoryBars(); loadBacktestStats(); loadLiveBarsFallback(true); loadTradeStats(); renderTradeStats(); loadSentiment(); loadHtf(); };
+$('#refresh').onclick = () => { load(); loadBrokerForex(); loadForex(); loadUsdSek(); loadCrypto(); loadIndices(); loadPreNews(); loadReaction(); loadMarkets(); loadHistoryBars(); loadBacktestStats(); loadLiveBarsFallback(true); loadTradeStats(); renderTradeStats(); loadSentiment(); loadHtf(); };
 renderGoldBoard();
 renderCryptoBoard();
 renderForexBoard();
@@ -7199,8 +7336,10 @@ if (typeof renderIpoBoard === 'function') renderIpoBoard();
 if (typeof renderSignalHistory === 'function') renderSignalHistory();
 loadSentiment();
 loadHtf();
-load(); loadBrokerForex(); loadForex(); loadCrypto(); loadIndices(); loadPreNews(); loadReaction(); loadMarkets(); loadHistoryBars(); loadBacktestStats(); loadTradeStats(); renderTradeStats();
+load(); loadBrokerForex(); loadForex(); loadUsdSek(); loadCrypto(); loadIndices(); loadPreNews(); loadReaction(); loadMarkets(); loadHistoryBars(); loadBacktestStats(); loadTradeStats(); renderTradeStats();
 setInterval(() => { loadForex(); loadBrokerForex(); loadCrypto(); loadIndices(); }, 60000);
+// USD/SEK untuk DXY ICE: Yahoo harian, cukup tiap 5 menit.
+setInterval(loadUsdSek, 300000);
 // Sentimen Fear & Greed jarang berubah; cukup ditarik ulang tiap 10 menit.
 setInterval(loadSentiment, 600000);
 // Harga pair: tarik scanner langsung tiap 20 detik supaya board benar-benar bergerak.
@@ -7235,8 +7374,34 @@ let mt5StatusState = {
     equity: 0,
     marginFree: 0,
     tradeAllowed: false,
-    openCount: 0
+    openCount: 0,
+    quotes: {},
+    quoteTs: 0
 };
+
+// Eksekusi hanya boleh memakai bid/ask broker yang benar-benar segar. Tanpa
+// bridge, bid/ask di layar adalah ESTIMASI dan semua order diblokir.
+const MT5_QUOTE_MAX_AGE_MS = 60 * 1000;
+function mt5QuoteKey(symbol) {
+    const s = String(symbol || '').toUpperCase().replace('/', '');
+    return s;
+}
+function mt5LiveQuote(symbol) {
+    if (!mt5StatusState.connected) return null;
+    const key = mt5QuoteKey(symbol);
+    const q = mt5StatusState.quotes && (mt5StatusState.quotes[key] || mt5StatusState.quotes[String(symbol || '')]);
+    if (!q) return null;
+    const bid = Number(q.bid), ask = Number(q.ask);
+    if (!(bid > 0) || !(ask >= bid)) return null;
+    const rawTs = Number(mt5StatusState.quoteTs) || 0;
+    const ts = rawTs > 0 ? (rawTs < 1e12 ? rawTs * 1000 : rawTs) : 0;
+    const ageMs = ts > 0 ? Date.now() - ts : Infinity;
+    if (!Number.isFinite(ageMs) || ageMs < -5000 || ageMs > MT5_QUOTE_MAX_AGE_MS) return null;
+    return { bid, ask, mid: (bid + ask) / 2, ageMs };
+}
+function mt5QuotesReady(symbols) {
+    return symbols.every(s => Boolean(mt5LiveQuote(s)));
+}
 
 async function checkMt5Bridge() {
     try {
@@ -7260,7 +7425,9 @@ async function checkMt5Bridge() {
                 equity: Number(data.equity) || 0,
                 marginFree: Number(data.marginFree) || 0,
                 tradeAllowed: Boolean(data.tradeAllowed),
-                openCount: Number(data.openCount) || 0
+                openCount: Number(data.openCount) || 0,
+                quotes: data.quotes && typeof data.quotes === 'object' ? data.quotes : {},
+                quoteTs: Number(data.ts) || Date.now()
             };
             updateMt5UI(true);
             return;
@@ -7269,6 +7436,8 @@ async function checkMt5Bridge() {
         // Bridge offline or not running
     }
     mt5StatusState.connected = false;
+    mt5StatusState.quotes = {};
+    mt5StatusState.quoteTs = 0;
     updateMt5UI(false);
 }
 
@@ -7280,17 +7449,18 @@ function updateMt5UI(online) {
 
     if (online) {
         dot.className = 'dot dot-mt5 online';
-        text.textContent = `MT5: ${mt5StatusState.server} ($${mt5StatusState.equity.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})`;
+        const quoteOk = Boolean(mt5LiveQuote('XAUUSD'));
+        text.textContent = `MT5: ${mt5StatusState.server} ($${mt5StatusState.equity.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})${quoteOk ? '' : ' · quote stale, order diblokir'}`;
         if (pill) {
-            const tip = `MT5 Terhubung: ${mt5StatusState.broker} (${mt5StatusState.login}) · Saldo: $${mt5StatusState.equity.toFixed(2)}`;
+            const tip = `MT5 Terhubung: ${mt5StatusState.broker} (${mt5StatusState.login}) · Saldo: $${mt5StatusState.equity.toFixed(2)}${quoteOk ? '' : ' · Quote broker invalid/stale: harga hanya estimasi, order diblokir'}`;
             if (typeof pill.setAttribute === 'function') pill.setAttribute('title', tip);
             pill.title = tip;
         }
     } else {
         dot.className = 'dot dot-mt5';
-        text.textContent = 'MT5: Offline';
+        text.textContent = 'MT5: Offline · quote estimasi, order diblokir';
         if (pill) {
-            const tip = 'MT5 Bridge Offline · Klik untuk panduan menghubungkan';
+            const tip = 'MT5 Bridge Offline · Harga bid/ask hanya estimasi, order diblokir. Klik untuk panduan menghubungkan';
             if (typeof pill.setAttribute === 'function') pill.setAttribute('title', tip);
             pill.title = tip;
         }
@@ -7327,6 +7497,10 @@ async function sendOrderToMt5(symbol, action, price, sl, tp, volume = 0.01) {
 
     const normSym = String(symbol || '').replace('/', '').toUpperCase();
     const act = String(action || '').toUpperCase();
+    if (!mt5LiveQuote(normSym)) {
+        showMt5Toast('⛔ Quote broker tidak valid/stale. Harga di layar hanya ESTIMASI — order diblokir sampai bridge mengirim bid/ask segar.', 'error');
+        return;
+    }
     const p = Number(price) || 0;
     const s = Number(sl) || 0;
     const t = Number(tp) || 0;
@@ -7606,6 +7780,8 @@ async function testOrderBTS(symbol = 'XAUUSD') {
 
 function scanAndAutoTradeFromWeb() {
     if (!MT5_BRIDGE_CFG.autoTrade || !mt5StatusState.connected) return;
+    // Semua order (termasuk manual) diblokir bila bid/ask broker tidak segar.
+    if (!mt5QuotesReady(['XAUUSD', 'EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'NZDUSD'])) return;
 
     // 1. Scan Gold (XAUUSD) dengan Engine Hybrid Institutional (SMC + Trend/RSI + Straddle)
     if (typeof hybridConfluenceSignal === 'function') {

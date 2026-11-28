@@ -52,7 +52,7 @@ function createSandbox() {
     return sandbox;
 }
 
-test('hybridConfluenceSignal: activates Straddle OCO when high impact news < 2m', () => {
+test('hybridConfluenceSignal: Straddle OCO mati secara default, hanya aktif dengan opt-in', () => {
     const box = createSandbox();
     const now = Date.parse('2026-11-13T12:00:00Z');
     const event = {
@@ -64,14 +64,12 @@ test('hybridConfluenceSignal: activates Straddle OCO when high impact news < 2m'
     for (let i = 0; i < 30; i++) {
         bars.push({ o: 3900 + i * 0.1, h: 3902 + i * 0.1, l: 3899 + i * 0.1, c: 3901 + i * 0.1 });
     }
-    const res = box.hybridConfluenceSignal({
-        kind: 'gold',
-        asset: 'XAU/USD',
-        event,
-        now,
-        price: 3903.0,
-        bars
-    });
+    const input = { kind: 'gold', asset: 'XAU/USD', event, now, price: 3903.0, bars };
+
+    const def = box.hybridConfluenceSignal(input);
+    assert.notEqual(def.mode, 'STRADDLE', 'auto Straddle harus mati secara default');
+
+    const res = box.hybridConfluenceSignal({ ...input, allowStraddle: true });
     assert.equal(res.mode, 'STRADDLE');
     assert.equal(res.dir, 'straddle');
     assert.ok(res.buyStop > 3903.0);

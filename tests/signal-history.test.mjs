@@ -4,7 +4,10 @@ import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { aggregateBars } from '../scripts/fetch-calendar.mjs';
+
+const require = createRequire(import.meta.url);
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -161,18 +164,17 @@ test('evaluateSignalHistory & renderSignalHistory produce multi-day backtest & l
   for (let i = 0; i <= 138; i++) {
     const o = px;
     const c = px + 0.05;
-    goldBars.push({ k: baseK + i * 5, o, h: c + 1, l: o - 1, c });
+    goldBars.push({ k: baseK + i * 5, o, h: c + 35, l: o - 0.5, c });
     px = c;
   }
-  goldBars.push({ k: baseK + 695, o: 4106.95, h: 4108, l: 4105.95, c: 4107 }); // bar pra-rilis
-  goldBars.push({ k: baseK + 700, o: 4107, h: 4125, l: 4107, c: 4123 });       // impuls +16
-  goldBars.push({ k: baseK + 705, o: 4123, h: 4139, l: 4122, c: 4137 });       // impuls +14
-  goldBars.push({ k: baseK + 710, o: 4137, h: 4141, l: 4134, c: 4138 });       // puncak impuls
-  goldBars.push({ k: baseK + 715, o: 4138, h: 4147, l: 4137, c: 4147 });       // bar entry (+19 mnt)
-  // Order LIMIT BUY di retrace 38.2% (~4128) baru terisi bila harga MENYENTUH
-  // level itu dalam TTL 60 menit (12 bar) — bukan fill instan.
-  const retracePath = [4139, 4131, 4127, 4124, 4128, 4134, 4142, 4152, 4165, 4180, 4196, 4214];
-  px = 4147;
+  goldBars.push({ k: baseK + 695, o: 4106.95, h: 4142, l: 4106.45, c: 4107 }); // bar pra-rilis
+  goldBars.push({ k: baseK + 700, o: 4107, h: 4130, l: 4107, c: 4128 });       // impuls
+  goldBars.push({ k: baseK + 705, o: 4128, h: 4148, l: 4126, c: 4145 });       // impuls
+  goldBars.push({ k: baseK + 710, o: 4145, h: 4168, l: 4142, c: 4165 });       // puncak impuls
+  goldBars.push({ k: baseK + 715, o: 4165, h: 4175, l: 4163, c: 4172 });       // bar entry (+19 mnt)
+  // Order LIMIT BUY di retrace 38.2% baru terisi bila harga MENYENTUH level itu.
+  const retracePath = [4162, 4152, 4144, 4138, 4144, 4154, 4166, 4180, 4196, 4214, 4232, 4250];
+  px = 4172;
   for (let j = 0; j < retracePath.length; j++) {
     const i = 144 + j, o = px, c = retracePath[j];
     goldBars.push({ k: baseK + i * 5, o, h: Math.max(o, c) + 0.6, l: Math.min(o, c) - 0.6, c });
@@ -239,4 +241,63 @@ test('offline 60-day backtest is the headline; 5-day replay stays a separate dia
   assert.match(html, /sampel cepat 5d, bukan headline/);
   assert.match(html, /Jalur Watch/);
   assert.match(html, /Evaluasi Winrate/);
+});
+
+test('engine regression: one order per event, spread>SL-risk gate, FOMC wait=45', () => {
+  const SE = require(join(ROOT, 'signal-engine.js'));
+  const MIN = 60000;
+  const T0 = Date.UTC(2026, 10, 18, 13, 30);
+
+  assert.equal(SE.waitMinutes({ title: 'FOMC Statement' }), 45);
+  assert.equal(SE.waitMinutes({ title: 'Federal Funds Rate' }), 45);
+  assert.equal(SE.waitMinutes({ title: 'Powell Press Conference' }), 45);
+
+  // Spread > 20% SL risk gate
+  const react = {
+    baseClose: 100, lastClose: 102, movePct: 2, dir: 1,
+    impulseHigh: 103, impulseLow: 99, price: 101.5, minutes: 20,
+    waitMin: 15, pulledBack: true
+  };
+  const atr5 = 10;
+  const wideSpread = SE.buildOrder({ id: 'e1', title: 'CPI m/m', ts: T0 }, 'XAU/USD', 1, react, atr5, 5, 10);
+  assert.ok(wideSpread && wideSpread.skip, 'expected spread gate reject');
+  assert.match(String(wideSpread.skip), /spread > 20% SL/);
+
+  // One order per event
+  const bars = [];
+  for (let m = -150; m <= 260; m++) {
+    let c = 2000;
+    if (m < 0) c = 2000 + Math.sin(m / 3) * 0.6;
+    else if (m <= 20) c = 2000 + m * 1.0;
+    else if (m <= 40) c = 2020 - (m - 20) * 0.6;
+    else c = 2008 + (m - 40) * 0.5;
+    const o = m === -150 ? c : bars[bars.length - 1].c;
+    bars.push({ t: T0 + m * MIN, o, h: Math.max(o, c) + 0.2, l: Math.min(o, c) - 0.2, c });
+  }
+  const ev = { id: 'cpi1', title: 'Core CPI m/m', currency: 'USD', impact: 3, ts: T0, actual: '0.1%', forecast: '0.3%', previous: '0.3%' };
+  // Provide bars for multiple assets so more than one could qualify; maxAssetsPerEvent=1 should cap it.
+  const barsBySymbol = { 'XAU/USD': bars, 'EUR/USD': bars.map(b => ({ ...b, o: b.o / 2000, h: b.h / 2000, l: b.l / 2000, c: b.c / 2000 })) };
+  const plan = SE.planEvent(ev, barsBySymbol, T0 + 35 * MIN);
+  assert.ok(plan.orders.length <= 1, `expected <=1 order, got ${plan.orders.length}`);
+});
+
+test('reaction: base bar tertutup, tapi impulse tetap memuat spike pasca-rilis', () => {
+  const SE = require(join(ROOT, 'signal-engine.js'));
+  const MIN = 60000;
+  const T0 = Date.UTC(2026, 10, 18, 13, 30);
+  const bars = [];
+  for (let m = -10; m <= 40; m++) {
+    let c;
+    if (m < 0) c = 100;
+    else if (m <= 10) c = 100 + m;              // spike 100 -> 110
+    else c = 110 - (m - 10) * 0.5;              // pullback setelah settle
+    bars.push({ t: T0 + m * MIN, o: c, h: c + 0.5, l: c - 0.5, c });
+  }
+  const r = SE.reaction(bars, T0, T0 + 16 * MIN, 15);
+  assert.ok(r, 'reaction harus terukur');
+  assert.equal(r.baseClose, 100, 'base adalah bar terakhir yang sudah close sebelum rilis');
+  assert.equal(r.impulseHigh, 110.5, 'high spike pasca-rilis tidak boleh dibuang dari impulse');
+  assert.ok(r.impulseLow <= 100, 'low pre-rilis ikut membentuk range impuls');
+  assert.ok(r.movePct > 0 && r.dir === 1);
+  assert.equal(r.pulledBack, true, 'pullback terdeteksi dari range impuls yang benar');
 });

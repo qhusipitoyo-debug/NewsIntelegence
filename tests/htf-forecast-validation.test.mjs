@@ -121,29 +121,36 @@ test('HTF Direction: RSI in strong trends acts as trend continuation, not contra
   assert.ok(res.notes.some(n => n.includes('bullish zone') || n.includes('EMA')), 'Notes must reflect bullish continuation');
 });
 
-test('HTF Alignment: Triple aligned (D/W/M) and Swing aligned (D/W with neutral M) are valid', () => {
+test('HTF Alignment: D/W adalah satu filter tren; Monthly hanya konteks', () => {
   const { ctx } = createTestSandbox();
 
-  // Case 1: Triple Aligned D/W/M
-  const tripleBuy = vm.runInContext(`
+  // Case 1: D/W/M searah
+  const aligned = vm.runInContext(`
     finalHtfAlignment({ dir: 'buy' }, { dir: 'buy' }, { dir: 'buy' }, null);
   `, ctx);
-  assert.equal(tripleBuy.dir, 'buy');
-  assert.match(tripleBuy.reason, /D\/W\/M aligned BUY/);
+  assert.equal(aligned.dir, 'buy');
+  assert.match(aligned.reason, /D\/W aligned BUY/);
 
-  // Case 2: Swing Aligned D/W with Monthly Neutral (WAIT)
+  // Case 2: Monthly WAIT tidak membatalkan D/W
   const swingBuy = vm.runInContext(`
     finalHtfAlignment({ dir: 'buy' }, { dir: 'buy' }, { dir: 'wait' }, null);
   `, ctx);
   assert.equal(swingBuy.dir, 'buy', 'D/W aligned with neutral Monthly must produce valid BUY');
   assert.match(swingBuy.reason, /D\/W aligned BUY/);
 
-  // Case 3: Counter-trend conflict (D/W Buy vs Monthly Sell) -> Blocked for safety
-  const conflict = vm.runInContext(`
+  // Case 3: Monthly SELL hanya konteks, TIDAK membalik/memblokir D/W BUY
+  const contextOnly = vm.runInContext(`
     finalHtfAlignment({ dir: 'buy' }, { dir: 'buy' }, { dir: 'sell' }, null);
   `, ctx);
-  assert.equal(conflict.dir, null, 'Counter-trend against Monthly must be WAIT');
-  assert.match(conflict.reason, /Konflik HTF/);
+  assert.equal(contextOnly.dir, 'buy', 'Monthly must not veto D/W alignment');
+  assert.match(contextOnly.reason, /konteks/);
+
+  // Case 4: veto tetap berlaku — katalis/actual berlawanan dengan HTF -> WAIT
+  const veto = vm.runInContext(`
+    finalHtfAlignment({ dir: 'buy' }, { dir: 'buy' }, { dir: 'buy' }, 'sell');
+  `, ctx);
+  assert.equal(veto.dir, null, 'news/reaksi yang melawan HTF harus WAIT');
+  assert.match(veto.reason, /vs katalis/);
 });
 
 test('Macro Veto: Blocks Gold BUY when Real Yield surges and DXY rallies', () => {

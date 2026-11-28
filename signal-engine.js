@@ -58,10 +58,16 @@
                                 // panjang; TTL 60m + retrace 0.382 = WR 66.7% train & test)
     holdMin: 240,               // posisi ditutup paksa (mark-to-market)
     cancelOnNewExtreme: true,   // harga lari melewati ujung impuls tanpa pullback
-    maxAssetsPerEvent: 3,       // klaster korelasi
+    maxAssetsPerEvent: 1,       // klaster korelasi
     defaultSpreadPct: 0.01,     // % bila spread broker tidak tersedia
     maxSpreadAtr: 0.6,          // spread > 0.6 x ATR(5m) = kondisi untradeable
     maxRetraceFrac: 0.85,       // harga sudah retrace > 85% impuls = setup batal
+    maxExtensionAtr: 3,
+    maxSlAtr15: 1.5,
+    maxSpreadRiskFrac: 0.2,
+    minSurpriseZ: 0.5,
+    extremeSurpriseZ: 2,
+    beAfterTp1R: 0.1,
   };
 
   /* Kategori event: tipe + selisih minimum |actual-forecast| (satuan data) */
@@ -146,6 +152,20 @@
     return a;
   }
 
+  /* ATR 15 menit dari bar SEBELUM rilis. Bars may be 1m or 5m; aggregate() buckets by t. */
+  function atr15mBefore(bars, ts, n) {
+    const pre = bars.filter(b => b.t < ts - 15 * MIN);
+    const a15 = aggregate(pre, 15);
+    return atr(a15.slice(-(n + 2)), n);
+  }
+
+  function waitMinutes(ev) {
+    const title = String((ev && (ev.title || ev.Event || ev.Category)) || '');
+    if (/\b(fomc|federal funds|powell|press conference)\b/i.test(title)) return 45;
+    if (/\b(cpi|pce|inflation|nfp|payroll)\b/i.test(title)) return 30;
+    return CONFIG.waitMin;
+  }
+
   function spreadFor(asset, price, quotes) {
     const q = quotes && quotes[asset];
     if (q && isFinite(q.spread) && q.spread > 0) return q.spread;           // satuan harga
@@ -184,25 +204,40 @@
   /* ------------------------------------------------------------------ */
   /* REAKSI HARGA                                                        */
   /* ------------------------------------------------------------------ */
-  function reaction(bars, releaseTs, now) {
-    const base = [...bars].reverse().find(b => b.t <= releaseTs);
+  function reaction(bars, releaseTs, now, waitMin = CONFIG.waitMin) {
+    const base = [...bars].reverse().find(b => b.t + MIN <= releaseTs);
     if (!base) return null;
+    const settleStart = releaseTs + waitMin * MIN;
     const end = Math.min(now, releaseTs + CONFIG.reactMaxMin * MIN);
     const after = bars.filter(b => b.t > releaseTs && b.t <= now);
     if (!after.length) return null;
-    const last = [...bars].reverse().find(b => b.t <= end);
-    if (!last || last.t < releaseTs + CONFIG.waitMin * MIN - MIN) return null;
+    const last = [...bars].reverse().find(b => b.t <= end && b.t >= settleStart - MIN);
+    if (!last || last.t < settleStart - MIN) return null;
 
-    const win = bars.filter(b => b.t >= releaseTs - MIN && b.t <= now);
+    // Base tetap bar yang SUDAH close sebelum rilis, tetapi impuls harus
+    // mencakup spike pasca-rilis sampai settle supaya retrace/struktur SL
+    // diukur dari highs/lows asli. Membuang spike membuat entry & SL salah.
+    const win = bars.filter(b => b.t >= base.t && b.t <= end);
+    if (!win.length) return null;
     const impulseHigh = Math.max(...win.map(b => b.h));
     const impulseLow  = Math.min(...win.map(b => b.l));
     const movePct = (last.c - base.c) / base.c * 100;
     const cur = [...bars].reverse().find(b => b.t <= now);
+    const range = impulseHigh - impulseLow;
+    const pulledBack = range > 0 && bars.some(b => {
+      if (b.t < settleStart) return false;
+      return movePct > 0
+        ? b.l <= impulseHigh - 0.2 * range
+        : movePct < 0
+          ? b.h >= impulseLow + 0.2 * range
+          : false;
+    });
     return {
       baseClose: base.c, lastClose: last.c, movePct,
       dir: movePct > 0 ? 1 : movePct < 0 ? -1 : 0,
       impulseHigh, impulseLow, price: cur.c,
       minutes: Math.round((last.t - releaseTs) / MIN),
+      waitMin, pulledBack,
     };
   }
 
@@ -212,27 +247,42 @@
   function tradeGate(ev, asset, ctx) {
     const cfg = CONFIG;
     const cat = categoryOf(ev.title);
+    const waitMin = ctx.waitMin || waitMinutes(ev);
     if (!cat)                               return no('kategori tidak di-whitelist');
     if ((ev.impact || 0) < cfg.minImpact)   return no('impact < ' + cfg.minImpact);
-    if (ctx.minsSince < cfg.waitMin)        return no('tunggu konfirmasi ' + cfg.waitMin + ' menit');
+    if (ctx.minsSince < waitMin)            return no('tunggu konfirmasi ' + waitMin + ' menit');
     if (ctx.minsSince > cfg.planUntilMin)   return no('jendela sinyal habis');
     if (!ctx.react || !ctx.react.dir)       return no('belum ada reaksi harga');
     if (!ctx.atr5)                          return no('ATR 5m tidak tersedia');
     const atrPct = ctx.atr5 / ctx.react.baseClose * 100;
     if (Math.abs(ctx.react.movePct) < cfg.minReactAtr * atrPct) return no('reaksi < ' + cfg.minReactAtr + ' ATR(5m)');
-    if (!ctx.fundDir)                       return no('Actual tidak ada / surprise kecil');
-    if (ctx.fundDir !== ctx.react.dir)      return no('Actual vs harga konflik (fakeout)');
-    return { ok: true, dir: ctx.react.dir, score: Math.abs(ctx.react.movePct) / atrPct };
+    const zAbs = Number.isFinite(ctx.zAbs) ? Math.abs(ctx.zAbs) : null;
+    if (zAbs != null && zAbs < cfg.minSurpriseZ) return no('surprise z < 0.5 = noise');
+    const score = Math.abs(ctx.react.movePct) / atrPct;
+    if (zAbs != null && zAbs >= 0.5 && zAbs < 1 && score < 1.5) return no('surprise z < 1 butuh reaksi kuat (score >= 1.5)');
+    const meta = ASSETS[asset];
+    const isCrypto = meta && meta.cls === 'crypto';
+    if (!isCrypto) {
+      if (!ctx.fundDir)                     return no('Actual tidak ada / surprise kecil');
+      if (ctx.fundDir !== ctx.react.dir)    return no('Actual vs harga konflik (fakeout)');
+    }
+    if (zAbs != null && zAbs >= cfg.extremeSurpriseZ && !(ctx.react && ctx.react.pulledBack)) {
+      return no('z>2 wajib retest');
+    }
+    return { ok: true, dir: ctx.react.dir, score };
     function no(why) { return { ok: false, why }; }
   }
 
   /* ------------------------------------------------------------------ */
   /* PEMBUATAN ORDER                                                     */
   /* ------------------------------------------------------------------ */
-  function buildOrder(ev, asset, dir, react, atr5, spread) {
+  function buildOrder(ev, asset, dir, react, atr5, spread, atr15 = null) {
     const cfg = CONFIG, d = dir;
     const range = react.impulseHigh - react.impulseLow;
     if (!(range > 0)) return null;
+    if (Math.abs(react.price - react.baseClose) > cfg.maxExtensionAtr * atr5 && !react.pulledBack) {
+      return { skip: 'harga >3 ATR dari T0 tanpa pullback' };
+    }
     const buf = cfg.slBufferAtr * atr5;
     // Spread melebar ekstrem pasca-rilis: RR riil hancur walau arah benar.
     if (atr5 > 0 && spread > cfg.maxSpreadAtr * atr5) return { skip: 'spread terlalu lebar (> ' + cfg.maxSpreadAtr + ' x ATR5m)' };
@@ -248,6 +298,8 @@
       sl = react.impulseHigh + buf;
     }
     const risk = d * (entry - sl);
+    if (spread > cfg.maxSpreadRiskFrac * risk) return { skip: 'spread > 20% SL' };
+    if (Number.isFinite(atr15) && atr15 > 0 && risk > cfg.maxSlAtr15 * atr15) return { skip: 'SL >1.5x ATR15m' };
     if (risk < cfg.minRiskAtr * atr5) return { skip: 'risiko < ' + cfg.minRiskAtr + ' ATR (SL terlalu rapat)' };
     if (risk > cfg.maxRiskAtr * atr5) return { skip: 'risiko > ' + cfg.maxRiskAtr + ' ATR (RR tidak layak)' };
     // harga sudah menembus asal impuls -> setup batal
@@ -272,6 +324,7 @@
   /* Satu event -> daftar order (maks N aset berperingkat). */
   function planEvent(ev, barsBySymbol, now, quotes) {
     const minsSince = (now - ev.ts) / MIN;
+    const waitMin = waitMinutes(ev);
     const cands = [], rejected = [];
 
     for (const asset of Object.keys(ASSETS)) {
@@ -279,12 +332,13 @@
       if (!bars || bars.length < 60) continue;
       const fundDir = fundamentalDir(ev, asset);
       if (!fundDir && !ASSETS[asset].legs?.[ev.currency] && ASSETS[asset].ccy !== ev.currency) continue; // aset tidak terdampak
-      const react = reaction(bars, ev.ts, now);
+      const react = reaction(bars, ev.ts, now, waitMin);
       const a5 = atr5mBefore(bars, ev.ts, CONFIG.atrPeriod);
-      const g = tradeGate(ev, asset, { minsSince, react, atr5: a5, fundDir });
+      const a15 = atr15mBefore(bars, ev.ts, CONFIG.atrPeriod);
+      const g = tradeGate(ev, asset, { minsSince, react, atr5: a5, fundDir, waitMin });
       if (!g.ok) { rejected.push({ asset, why: g.why }); continue; }
       const spread = spreadFor(asset, react.price, quotes);
-      const o = buildOrder(ev, asset, g.dir, react, a5, spread);
+      const o = buildOrder(ev, asset, g.dir, react, a5, spread, a15);
       if (!o || o.skip) { rejected.push({ asset, why: o ? o.skip : 'range 0' }); continue; }
       o.expiresAt = now + CONFIG.orderTtlMin * MIN;
       o.score = g.score;
@@ -335,13 +389,14 @@
         const px0 = d > 0 ? Math.min(sl, p.open) : Math.max(sl, p.open);
         const r = d * (px0 - entry) / risk;
         realized += remaining * r; closedAt = b.t;
-        exit = tp1Hit ? (sl === order.sl ? 'SL' : (Math.abs(sl - entry) < 1e-9 ? 'BE' : 'TRAIL')) : 'SL';
+        const beLevel = entry + d * ((cfg.beAfterTp1R || 0) * risk);
+        exit = tp1Hit ? (sl === order.sl ? 'SL' : (Math.abs(sl - beLevel) < 1e-9 ? 'BE' : 'TRAIL')) : 'SL';
         return res(exit, realized, true);
       }
       // 2) TP1
       if (!tp1Hit && d * (p.fav - order.tp1) >= 0) {
         realized += cfg.tp1Share * cfg.tp1R; remaining -= cfg.tp1Share; tp1Hit = true;
-        sl = entry;                                                         // BE
+        sl = entry + d * ((cfg.beAfterTp1R || 0) * risk);                 // BE + 0.1R
       }
       // 3) TP2
       if (tp1Hit && d * (p.fav - order.tp2) >= 0 && d * (p.adv - sl) > 0) {
@@ -443,7 +498,7 @@
 
   return {
     CONFIG, ASSETS, CATEGORIES,
-    parseNum, categoryOf, aggregate, atr, atr5mBefore, spreadFor, surprise,
+    parseNum, categoryOf, aggregate, atr, atr5mBefore, atr15mBefore, spreadFor, surprise, waitMinutes,
     fundamentalDir, reaction, tradeGate, buildOrder, planEvent,
     simulate, summarize, groupBy, eventClusterStats, backtest,
   };
@@ -455,12 +510,14 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
   const E = module.exports, MIN = 60000, T0 = Date.UTC(2026, 10, 18, 13, 30);
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-  // harga sintetis: flat 2 jam, spike naik 20 menit, pullback, lalu lanjut naik
+  // harga sintetis: flat 2 jam, spike naik, pullback, lalu lanjut naik setelah settle (CPI wait 30m)
   function path(minute) {
-    if (minute < 0) return 2000 + Math.sin(minute / 3) * 0.6;
-    if (minute <= 20) return 2000 + minute * 1.0;                          // 2000 -> 2020
-    if (minute <= 40) return 2020 - (minute - 20) * 0.6;                   // pullback ke ~2008
-    return 2008 + (minute - 40) * 0.5;                                     // lanjut naik
+    if (minute < 0) return 2000 + Math.sin(minute / 2) * 4;
+    if (minute <= 20) return 2000 + minute * 0.5;
+    if (minute <= 35) return 2010 - (minute - 20) * 0.2;
+    if (minute <= 45) return 2007 - (minute - 35) * 0.35;                 // pullback ke entry
+    if (minute <= 70) return 2003.5 + (minute - 45) * 0.8;                 // rally ke TP
+    return 2023.5 + (minute - 70) * 0.1;
   }
   const bars = [];
   for (let m = -150; m <= 260; m++) {
@@ -470,12 +527,12 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
   const ev = { id: 'cpi1', title: 'Core CPI m/m', currency: 'USD', impact: 3, ts: T0,
                actual: '0.5%', forecast: '0.3%', previous: '0.3%' };
   // USD kuat (CPI > forecast) -> emas turun; tapi harga naik => konflik -> harus DITOLAK
-  let plan = E.planEvent(ev, { 'XAU/USD': bars }, T0 + 20 * MIN);
+  let plan = E.planEvent(ev, { 'XAU/USD': bars }, T0 + 35 * MIN);
   console.log('Konflik Actual vs harga ->', plan.orders.length === 0 ? 'OK (ditolak)' : 'GAGAL', plan.rejected);
 
   // Actual lebih rendah -> USD lemah -> emas naik, searah harga -> harus lolos
   const ev2 = Object.assign({}, ev, { id: 'cpi2', actual: '0.1%' });
-  const bt = E.backtest([ev2], { 'XAU/USD': bars }, { planAtMin: 20 });
+  const bt = E.backtest([ev2], { 'XAU/USD': bars }, { planAtMin: 35 });
   console.log('Order:', bt.trades.length, '| exit:', bt.trades.map(t => t.exit + ' ' + t.r + 'R').join(', '));
   console.log(JSON.stringify(bt.summary));
   const ok = bt.trades.length === 1 && bt.trades[0].filled;

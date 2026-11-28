@@ -73,3 +73,54 @@ test('WITA & jendela 15 menit kebal DST AS/UK (offset IANA, bukan hardcode +8)',
     assert.equal(L.newsPhase({ Date: d }, t + L.NEWS_SETTLE_MS + 1000), 'post', d);
   }
 });
+
+test('DXY ICE: USD/SEK ikut bobot 4.2%, bukan dilipatkan ke CHF', () => {
+  const L = new Function([
+    extractConst(html, 'USD_WEIGHTS'),
+    'let FOREX_QUOTES = {};',
+    extractFn(html, 'usdBias'),
+    'return { USD_WEIGHTS, usdBias, set: q => { FOREX_QUOTES = q; } };'
+  ].join('\n'))();
+  assert.equal(L.USD_WEIGHTS['USD/SEK'], 0.042);
+  assert.equal(L.USD_WEIGHTS['USD/CHF'], 0.036);
+  L.set({ 'USD/SEK': { changePct: 0.8 } });
+  assert.ok(L.usdBias().changePct > 0, 'USD/SEK naik harus menguatkan DXY sintetis');
+});
+
+test('Fear & Greed basi (>24 jam) tidak dianggap segar', () => {
+  const L = new Function([
+    extractConst(html, 'FNG_MAX_AGE_MS'),
+    extractFn(html, 'fngTimestamp'),
+    extractFn(html, 'fngFresh'),
+    'return { fngFresh, FNG_MAX_AGE_MS };'
+  ].join('\n'))();
+  const now = Date.now();
+  assert.equal(L.FNG_MAX_AGE_MS, 24 * 60 * 60 * 1000);
+  assert.equal(L.fngFresh({ score: 42, generatedAt: new Date(now - 60 * 60000).toISOString() }), true);
+  assert.equal(L.fngFresh({ score: 42, generatedAt: new Date(now - 25 * 60 * 60000).toISOString() }), false);
+  assert.equal(L.fngFresh({ generatedAt: new Date(now - 60000).toISOString() }), false);
+});
+
+test('quote MT5 invalid/stale memblokir eksekusi', () => {
+  const L = new Function([
+    'let mt5StatusState = { connected: true, quotes: {}, quoteTs: 0 };',
+    extractConst(html, 'MT5_QUOTE_MAX_AGE_MS'),
+    extractFn(html, 'mt5QuoteKey'),
+    extractFn(html, 'mt5LiveQuote'),
+    extractFn(html, 'mt5QuotesReady'),
+    'return { mt5LiveQuote, mt5QuotesReady, setState: s => { mt5StatusState = s; } };'
+  ].join('\n'))();
+  const fresh = { connected: true, quoteTs: Date.now() - 1000, quotes: { XAUUSD: { bid: 3900, ask: 3900.2 } } };
+  L.setState(fresh);
+  assert.ok(L.mt5LiveQuote('XAU/USD'), 'quote segar harus dipakai');
+  assert.equal(L.mt5QuotesReady(['XAUUSD', 'EURUSD']), false, 'pair tanpa quote harus memblokir');
+
+  L.setState({ ...fresh, quoteTs: Date.now() - 2 * 60000 });
+  assert.equal(L.mt5LiveQuote('XAUUSD'), null, 'quote >60 detik harus ditolak');
+
+  L.setState({ ...fresh, quotes: { XAUUSD: { bid: 0, ask: 3900.2 } } });
+  assert.equal(L.mt5LiveQuote('XAUUSD'), null, 'bid invalid harus ditolak');
+
+  L.setState({ ...fresh, connected: false });
+  assert.equal(L.mt5LiveQuote('XAUUSD'), null, 'bridge offline harus memblokir');
+});

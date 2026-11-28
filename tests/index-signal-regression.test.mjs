@@ -1455,6 +1455,7 @@ assert.match(liveLoaderFn, /cache: 'no-store'/);
 // Wiring: two consecutive pulls of a moving price must reach the board as a pip delta.
 const applyFx = new Function(`
   let FOREX_QUOTES = {}, FOREX_RATES = {}, FOREX_META = {}, FOREX_TICK = {}, FOREX_LIVE = false;
+  let USD_SEK_QUOTE = null;
   let renders = 0;
   const render = () => { renders++; };
   const scheduleRender = () => { renders++; };
