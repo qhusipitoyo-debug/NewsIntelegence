@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T09:25:04.555Z",
+  "generatedAt": "2026-11-30T22:46:29.115Z",
   "cnn": null,
   "crypto": {
     "score": 19,
@@ -7,27 +7,27 @@
   },
   "drivers": {
     "yield": {
-      "tenYr": 4.935999870300293,
-      "tenYrChange1d": 1.8152,
-      "zNominal": -0.311,
-      "realTenYr": 2.79,
-      "realChange1d": 0.06,
-      "zReal": 0.351,
-      "date": "2026-11-27",
+      "tenYr": 4.922999858856201,
+      "tenYrChange1d": -0.2634,
+      "zNominal": -0.441,
+      "realTenYr": 2.78,
+      "realChange1d": -0.01,
+      "zReal": 0.199,
+      "date": "2026-11-30",
       "source": "US Treasury (yield riil) · Yahoo ^TNX (nominal)"
     },
     "dxy": {
-      "price": 104.14099884033203,
-      "change1d": 0.1259,
-      "change5d": 0.3189,
-      "z": 1.15,
+      "price": 104.4219970703125,
+      "change1d": 0.3961,
+      "change5d": 0.5895,
+      "z": 1.404,
       "date": "2026-11-30",
       "source": "Yahoo DX-Y.NYB"
     },
     "fed": {
-      "impliedRate": 4.38,
-      "change1d": -0.002,
-      "z": 0.947,
+      "impliedRate": 4.07,
+      "change1d": -0.006,
+      "z": 0.78,
       "inflation": {
         "cpi": {
           "event": "Core CPI m/m",
@@ -55,11 +55,11 @@
       "source": "Yahoo ZQ=F (Fed funds futures) · Yahoo ^IRX (T-bill) · kalender CPI/PCE"
     },
     "flows": {
-      "etfChange1d": 2.0887,
-      "etfChange5d": -0.2473,
-      "spotChange5d": 4.6652,
-      "basis5d": -4.9125,
-      "volumeRatio": 0.5655,
+      "etfChange1d": -0.6428,
+      "etfChange5d": 2.8639,
+      "spotChange5d": 3.9199,
+      "basis5d": -1.056,
+      "volumeRatio": 1.65,
       "sharesOutstanding": 1158450000,
       "sharesAsOf": "Nov 27, 2026",
       "sharesChange": null,
@@ -70,13 +70,13 @@
     }
   },
   "goldDrivers": {
-    "score": -30,
+    "score": -27,
     "label": "Bearish",
     "parts": {
-      "yield": -1,
-      "dxy": -39,
-      "fed": -32,
-      "flows": -61
+      "yield": 4,
+      "dxy": -48,
+      "fed": -27,
+      "flows": -48
     },
     "weights": {
       "yield": 0.3,
