@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T00:57:43.632Z",
+  "generatedAt": "2026-11-30T09:25:04.555Z",
   "cnn": null,
   "crypto": {
     "score": 19,
@@ -17,15 +17,15 @@
       "source": "US Treasury (yield riil) · Yahoo ^TNX (nominal)"
     },
     "dxy": {
-      "price": 104.11900329589844,
-      "change1d": 0.1048,
-      "change5d": 0.2977,
-      "z": 1.13,
+      "price": 104.14099884033203,
+      "change1d": 0.1259,
+      "change5d": 0.3189,
+      "z": 1.15,
       "date": "2026-11-30",
       "source": "Yahoo DX-Y.NYB"
     },
     "fed": {
-      "impliedRate": 4.15,
+      "impliedRate": 4.38,
       "change1d": -0.002,
       "z": 0.947,
       "inflation": {
@@ -57,8 +57,8 @@
     "flows": {
       "etfChange1d": 2.0887,
       "etfChange5d": -0.2473,
-      "spotChange5d": 5.1772,
-      "basis5d": -5.4245,
+      "spotChange5d": 4.6652,
+      "basis5d": -4.9125,
       "volumeRatio": 0.5655,
       "sharesOutstanding": 1158450000,
       "sharesAsOf": "Nov 27, 2026",
@@ -74,7 +74,7 @@
     "label": "Bearish",
     "parts": {
       "yield": -1,
-      "dxy": -38,
+      "dxy": -39,
       "fed": -32,
       "flows": -61
     },
