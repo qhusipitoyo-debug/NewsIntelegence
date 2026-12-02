@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T11:21:33.927Z",
+  "generatedAt": "2026-12-02T09:13:46.340Z",
   "cnn": null,
   "crypto": {
     "score": 12,
@@ -7,27 +7,27 @@
   },
   "drivers": {
     "yield": {
-      "tenYr": 4.922999858856201,
-      "tenYrChange1d": -0.2634,
-      "zNominal": -0.441,
-      "realTenYr": 2.78,
-      "realChange1d": -0.01,
-      "zReal": 0.199,
-      "date": "2026-11-30",
+      "tenYr": 5.053999900817871,
+      "tenYrChange1d": 2.661,
+      "zNominal": 0.817,
+      "realTenYr": null,
+      "realChange1d": null,
+      "zReal": null,
+      "date": "2026-12-01",
       "source": "US Treasury (yield riil) · Yahoo ^TNX (nominal)"
     },
     "dxy": {
-      "price": 104.18399810791016,
-      "change1d": -0.1973,
-      "change5d": -0.1304,
-      "z": 1.058,
-      "date": "2026-12-01",
+      "price": 104.74800109863281,
+      "change1d": 0.0267,
+      "change5d": 0.9036,
+      "z": 1.414,
+      "date": "2026-12-02",
       "source": "Yahoo DX-Y.NYB"
     },
     "fed": {
-      "impliedRate": 4.073,
-      "change1d": -0.006,
-      "z": 0.78,
+      "impliedRate": 4.33,
+      "change1d": 0.06,
+      "z": 1.624,
       "inflation": {
         "cpi": {
           "event": "Core CPI m/m",
@@ -51,17 +51,17 @@
           "surprise": 0
         }
       },
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "source": "Yahoo ZQ=F (Fed funds futures) · Yahoo ^IRX (T-bill) · kalender CPI/PCE"
     },
     "flows": {
-      "etfChange1d": -0.6428,
-      "etfChange5d": 2.8639,
-      "spotChange5d": 0.964,
-      "basis5d": 1.8999,
-      "volumeRatio": 1.658,
-      "sharesOutstanding": 1159250000,
-      "sharesAsOf": "Nov 30, 2026",
+      "etfChange1d": -0.4652,
+      "etfChange5d": -0.7337,
+      "spotChange5d": 2.5015,
+      "basis5d": -3.2352,
+      "volumeRatio": 0.8945,
+      "sharesOutstanding": 1160350000,
+      "sharesAsOf": "Dec 01, 2026",
       "sharesChange": null,
       "flowPct": null,
       "flowScore": null,
@@ -70,13 +70,13 @@
     }
   },
   "goldDrivers": {
-    "score": -8,
-    "label": "Netral",
+    "score": -44,
+    "label": "Bearish",
     "parts": {
-      "yield": 4,
-      "dxy": -36,
-      "fed": -27,
-      "flows": 34
+      "yield": -28,
+      "dxy": -48,
+      "fed": -55,
+      "flows": -47
     },
     "weights": {
       "yield": 0.3,
