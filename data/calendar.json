@@ -15153,7 +15153,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "127",
-    "Actual": ""
+    "Actual": "127"
   },
   {
     "Date": "2026-12-04T19:00:00.000Z",
@@ -15162,7 +15162,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "470",
-    "Actual": ""
+    "Actual": "470"
   },
   {
     "Date": "2026-12-07T02:00:00.000Z",
@@ -15709,7 +15709,7 @@
     "Event": "Balance of Trade",
     "Country": "CAD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "4.9",
     "Previous": "5.35",
     "Actual": ""
   },
@@ -15916,7 +15916,7 @@
     "Event": "Wholesale Inventories MoM",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "0.9%",
     "Previous": "0.7%",
     "Actual": ""
   },
@@ -16267,7 +16267,7 @@
     "Event": "CPI",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "335.96",
     "Previous": "337.51",
     "Actual": ""
   },
@@ -16619,7 +16619,7 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "127",
     "Actual": ""
   },
   {
@@ -16628,7 +16628,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "470",
     "Actual": ""
   },
   {

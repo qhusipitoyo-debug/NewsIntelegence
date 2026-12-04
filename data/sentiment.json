@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:10:39.471Z",
+  "generatedAt": "2026-12-04T23:13:30.462Z",
   "cnn": null,
   "crypto": {
     "score": 6,
@@ -7,9 +7,9 @@
   },
   "drivers": {
     "yield": {
-      "tenYr": 5.004000186920166,
-      "tenYrChange1d": -1.4184,
-      "zNominal": 0.067,
+      "tenYr": 5.022000312805176,
+      "tenYrChange1d": -1.0638,
+      "zNominal": 0.249,
       "realTenYr": 2.95,
       "realChange1d": 0.04,
       "zReal": 1.434,
@@ -17,17 +17,17 @@
       "source": "US Treasury (yield riil) · Yahoo ^TNX (nominal)"
     },
     "dxy": {
-      "price": 104.7979965209961,
-      "change1d": -0.2304,
-      "change5d": 0.7576,
-      "z": 1.244,
+      "price": 104.94499969482422,
+      "change1d": -0.0904,
+      "change5d": 0.8989,
+      "z": 1.386,
       "date": "2026-12-04",
       "source": "Yahoo DX-Y.NYB"
     },
     "fed": {
-      "impliedRate": 4.165,
-      "change1d": 0,
-      "z": 1.382,
+      "impliedRate": 4.305,
+      "change1d": 0.005,
+      "z": 1.463,
       "inflation": {
         "cpi": {
           "event": "Core CPI m/m",
@@ -55,11 +55,11 @@
       "source": "Yahoo ZQ=F (Fed funds futures) · Yahoo ^IRX (T-bill) · kalender CPI/PCE"
     },
     "flows": {
-      "etfChange1d": 0.2318,
-      "etfChange5d": 2.766,
-      "spotChange5d": 3.3493,
-      "basis5d": -0.5833,
-      "volumeRatio": 0.3025,
+      "etfChange1d": 1.2012,
+      "etfChange5d": 3.7599,
+      "spotChange5d": 4.9593,
+      "basis5d": -1.1994,
+      "volumeRatio": 0.915,
       "sharesOutstanding": 1148700000,
       "sharesAsOf": "Dec 03, 2026",
       "sharesChange": null,
@@ -70,13 +70,13 @@
     }
   },
   "goldDrivers": {
-    "score": -37,
+    "score": -41,
     "label": "Bearish",
     "parts": {
-      "yield": -26,
-      "dxy": -42,
-      "fed": -47,
-      "flows": -35
+      "yield": -29,
+      "dxy": -47,
+      "fed": -50,
+      "flows": -38
     },
     "weights": {
       "yield": 0.3,
