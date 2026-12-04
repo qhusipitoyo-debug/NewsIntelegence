@@ -1,33 +1,33 @@
 {
-  "generatedAt": "2026-12-03T11:36:35.051Z",
+  "generatedAt": "2026-12-04T07:23:58.219Z",
   "cnn": null,
   "crypto": {
-    "score": 13,
+    "score": 6,
     "rating": "Extreme Fear"
   },
   "drivers": {
     "yield": {
       "tenYr": 5.076000213623047,
-      "tenYrChange1d": 0.4353,
-      "zNominal": 0.956,
-      "realTenYr": null,
-      "realChange1d": null,
-      "zReal": null,
-      "date": "2026-12-02",
+      "tenYrChange1d": 0,
+      "zNominal": 0.865,
+      "realTenYr": 2.95,
+      "realChange1d": 0.04,
+      "zReal": 1.434,
+      "date": "2026-12-03",
       "source": "US Treasury (yield riil) · Yahoo ^TNX (nominal)"
     },
     "dxy": {
-      "price": 104.86000061035156,
-      "change1d": 0.0191,
-      "change5d": 1.1479,
-      "z": 1.406,
-      "date": "2026-12-03",
+      "price": 105.18900299072266,
+      "change1d": 0.1419,
+      "change5d": 1.1335,
+      "z": 1.611,
+      "date": "2026-12-04",
       "source": "Yahoo DX-Y.NYB"
     },
     "fed": {
-      "impliedRate": 4.325,
-      "change1d": 0.008,
-      "z": 1.578,
+      "impliedRate": 4.175,
+      "change1d": -0.002,
+      "z": 1.409,
       "inflation": {
         "cpi": {
           "event": "Core CPI m/m",
@@ -51,17 +51,17 @@
           "surprise": 0
         }
       },
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "source": "Yahoo ZQ=F (Fed funds futures) · Yahoo ^IRX (T-bill) · kalender CPI/PCE"
     },
     "flows": {
-      "etfChange1d": 1.4619,
-      "etfChange5d": 3.0812,
-      "spotChange5d": 6.5219,
-      "basis5d": -3.4407,
-      "volumeRatio": 0.6985,
-      "sharesOutstanding": 1149850000,
-      "sharesAsOf": "Dec 02, 2026",
+      "etfChange1d": 2.1802,
+      "etfChange5d": 4.6697,
+      "spotChange5d": 0.6154,
+      "basis5d": 4.0543,
+      "volumeRatio": 1.234,
+      "sharesOutstanding": 1148700000,
+      "sharesAsOf": "Dec 03, 2026",
       "sharesChange": null,
       "flowPct": null,
       "flowScore": null,
@@ -70,13 +70,13 @@
     }
   },
   "goldDrivers": {
-    "score": -47,
-    "label": "Bearish Kuat",
+    "score": -26,
+    "label": "Bearish",
     "parts": {
-      "yield": -33,
-      "dxy": -48,
-      "fed": -54,
-      "flows": -58
+      "yield": -39,
+      "dxy": -55,
+      "fed": -48,
+      "flows": 56
     },
     "weights": {
       "yield": 0.3,
