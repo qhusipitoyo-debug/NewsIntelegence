@@ -1,140 +1,5 @@
 [
   {
-    "Date": "2026-10-06T06:00:00.000Z",
-    "Event": "Factory Orders Consumer Goods",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "115.4",
-    "Actual": "107.3"
-  },
-  {
-    "Date": "2026-10-06T06:00:00.000Z",
-    "Event": "Manufacturing Output at Current Prices YoY",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "17.57%",
-    "Actual": "7.68%"
-  },
-  {
-    "Date": "2026-10-06T06:45:00.000Z",
-    "Event": "Industrial Production MoM",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "0.2%",
-    "Previous": "-0.6%",
-    "Actual": "-0.4%"
-  },
-  {
-    "Date": "2026-10-06T07:00:00.000Z",
-    "Event": "Industrial Production YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "2.3%",
-    "Actual": "1.3%"
-  },
-  {
-    "Date": "2026-10-06T07:30:00.000Z",
-    "Event": "S&P Global Construction PMI",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-06T08:30:00.000Z",
-    "Event": "S&P Global All-Sector PMI",
-    "Country": "GBP",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-06T08:30:00.000Z",
-    "Event": "S&P Global Construction PMI",
-    "Country": "GBP",
-    "Importance": 2,
-    "Forecast": "44.8",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-06T09:00:00.000Z",
-    "Event": "Retail Sales MoM",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "0.2%",
-    "Previous": "-0.7%",
-    "Actual": "0.4%"
-  },
-  {
-    "Date": "2026-10-06T09:00:00.000Z",
-    "Event": "Retail Sales YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "1%",
-    "Previous": "0.4%",
-    "Actual": "1.3%"
-  },
-  {
-    "Date": "2026-10-06T10:00:00.000Z",
-    "Event": "Industrial Production MoM",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0.1%",
-    "Actual": "0.4%"
-  },
-  {
-    "Date": "2026-10-06T10:00:00.000Z",
-    "Event": "Industrial Production YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "-0.3%",
-    "Actual": "0.6%"
-  },
-  {
-    "Date": "2026-10-06T12:15:00.000Z",
-    "Event": "ADP Employment Change Weekly",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "22.5K",
-    "Actual": "25.25K"
-  },
-  {
-    "Date": "2026-10-06T12:30:00.000Z",
-    "Event": "Goods Trade Balance",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "-102",
-    "Previous": "-118.86",
-    "Actual": "-132.07"
-  },
-  {
-    "Date": "2026-10-06T12:30:00.000Z",
-    "Event": "Balance of Trade",
-    "Country": "CAD",
-    "Importance": 2,
-    "Forecast": "1.55",
-    "Previous": "0.91",
-    "Actual": "4.95"
-  },
-  {
-    "Date": "2026-10-06T12:30:00.000Z",
-    "Event": "Exports",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "310.72",
-    "Actual": "315.18"
-  },
-  {
     "Date": "2026-10-06T14:00:00.000Z",
     "Event": "Ivey PMI",
     "Country": "CAD",
@@ -21165,6 +21030,294 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T07:00:00.000Z",
+    "Event": "PPI MoM",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T07:00:00.000Z",
+    "Event": "PPI YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T07:45:00.000Z",
+    "Event": "Inflation Rate MoM Prel",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-0.7%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T07:45:00.000Z",
+    "Event": "Inflation Rate YoY Prel",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "2.9%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T07:45:00.000Z",
+    "Event": "France-Consumer spending-Consumer Spending MM*",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "0%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T08:30:00.000Z",
+    "Event": "S&P Global Construction PMI",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T08:50:00.000Z",
+    "Event": "S&P Global Composite PMI Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T08:50:00.000Z",
+    "Event": "S&P Global Services PMI Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T08:55:00.000Z",
+    "Event": "Unemployed Persons NSA",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "2.94",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T08:55:00.000Z",
+    "Event": "Unemployment Rate",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "6.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T08:55:00.000Z",
+    "Event": "Unemployment Change",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "9",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:00:00.000Z",
+    "Event": "Saxony CPI YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.7%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:00:00.000Z",
+    "Event": "Saxony CPI MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-0.3%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:00:00.000Z",
+    "Event": "North Rhine Westphalia CPI Yoy",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.5%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:00:00.000Z",
+    "Event": "North Rhine Westphalia CPI MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-0.5%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:00:00.000Z",
+    "Event": "Baden Wuerttemberg CPI YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.5%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:00:00.000Z",
+    "Event": "Baden Wuerttemberg CPI MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-0.5%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:00:00.000Z",
+    "Event": "Public Deficit to GDP",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:30:00.000Z",
+    "Event": "BoE Consumer Credit",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "1.92",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:30:00.000Z",
+    "Event": "Money Supply M4",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "3.31K",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:30:00.000Z",
+    "Event": "Mortgage Approvals",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "54.42",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:30:00.000Z",
+    "Event": "Mortgage Lending",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "3.99",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:30:00.000Z",
+    "Event": "S&P Global Composite PMI Final",
+    "Country": "GBP",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:30:00.000Z",
+    "Event": "S&P Global Services PMI Final",
+    "Country": "GBP",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:30:00.000Z",
+    "Event": "S&P Global All-Sector PMI",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T09:30:00.000Z",
+    "Event": "S&P Global Construction PMI",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T10:00:00.000Z",
+    "Event": "Money Supply M3",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "215.99K",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T10:00:00.000Z",
+    "Event": "PPI MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "1.7%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T10:00:00.000Z",
+    "Event": "PPI YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "13.1%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T13:00:00.000Z",
+    "Event": "Inflation Rate MoM Prel",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-0.5%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T13:00:00.000Z",
+    "Event": "Inflation Rate YoY Prel",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "2.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T13:00:00.000Z",
+    "Event": "HICP Prel",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "103.2",
     "Actual": ""
   },
   {
