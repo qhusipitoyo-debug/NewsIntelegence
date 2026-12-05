@@ -1,14 +1,5 @@
 [
   {
-    "Date": "2026-10-05T23:30:00.000Z",
-    "Event": "Consumer Confidence MoM",
-    "Country": "AUD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "-5.2%",
-    "Actual": "-4.7%"
-  },
-  {
     "Date": "2026-10-06T06:00:00.000Z",
     "Event": "Factory Orders Consumer Goods",
     "Country": "EUR",
@@ -21162,6 +21153,15 @@
     "Date": "2027-01-04T15:30:00.000Z",
     "Event": "BoC Business Outlook Future Sales",
     "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-04T23:30:00.000Z",
+    "Event": "Consumer Confidence MoM",
+    "Country": "AUD",
     "Importance": 2,
     "Forecast": "",
     "Previous": "",
