@@ -1,77 +1,5 @@
 [
   {
-    "Date": "2026-10-06T14:00:00.000Z",
-    "Event": "Ivey PMI",
-    "Country": "CAD",
-    "Importance": 3,
-    "Forecast": "",
-    "Previous": "62.7",
-    "Actual": "61.9"
-  },
-  {
-    "Date": "2026-10-06T17:00:00.000Z",
-    "Event": "3-Year Note Auction Allotted at High",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "29.35%",
-    "Actual": "8.35%"
-  },
-  {
-    "Date": "2026-10-06T17:00:00.000Z",
-    "Event": "3-Year Note Auction Bid-to-Cover",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "2.72",
-    "Actual": "2.62"
-  },
-  {
-    "Date": "2026-10-06T17:00:00.000Z",
-    "Event": "3-Year Note Auction Total Accepted",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "58",
-    "Actual": "58"
-  },
-  {
-    "Date": "2026-10-06T20:30:00.000Z",
-    "Event": "API Crude Oil Stock Change",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "1.72",
-    "Previous": "1.02",
-    "Actual": "-2.09"
-  },
-  {
-    "Date": "2026-10-06T20:30:00.000Z",
-    "Event": "API Distillate Stocks",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "-1.9",
-    "Previous": "-0.29",
-    "Actual": "0.46"
-  },
-  {
-    "Date": "2026-10-06T20:30:00.000Z",
-    "Event": "API Heating Oil",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "-0.46",
-    "Actual": "0.9"
-  },
-  {
-    "Date": "2026-10-06T20:30:00.000Z",
-    "Event": "API Crude Imports",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "-0.25",
-    "Actual": "1.2"
-  },
-  {
     "Date": "2026-10-06T23:00:00.000Z",
     "Event": "Reuters Tankan Non-Manufacturers Index",
     "Country": "JPY",
@@ -21321,12 +21249,39 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-05T14:45:00.000Z",
+    "Event": "S&P Global Composite PMI Final",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T14:45:00.000Z",
+    "Event": "S&P Global Services PMI Final",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-05T15:00:00.000Z",
     "Event": "JOLTs Job Quits",
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
     "Previous": "3.3",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T15:00:00.000Z",
+    "Event": "JOLTs Job Openings",
+    "Country": "USD",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "7.74",
     "Actual": ""
   },
   {
