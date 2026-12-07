@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T09:14:01.123Z",
+  "generatedAt": "2026-12-07T22:51:54.823Z",
   "cnn": null,
   "crypto": {
     "score": 6,
@@ -7,27 +7,27 @@
   },
   "drivers": {
     "yield": {
-      "tenYr": 5.021999835968018,
-      "tenYrChange1d": -1.0638,
-      "zNominal": 0.249,
-      "realTenYr": 2.95,
-      "realChange1d": 0.04,
-      "zReal": 1.434,
-      "date": "2026-12-03",
+      "tenYr": 5.004000186920166,
+      "tenYrChange1d": -0.3584,
+      "zNominal": -0.021,
+      "realTenYr": 2.89,
+      "realChange1d": -0.01,
+      "zReal": 0.703,
+      "date": "2026-12-07",
       "source": "US Treasury (yield riil) · Yahoo ^TNX (nominal)"
     },
     "dxy": {
-      "price": 104.68699645996094,
-      "change1d": -0.2031,
-      "change5d": 0.2845,
-      "z": 1.012,
+      "price": 104.66999816894531,
+      "change1d": -0.2193,
+      "change5d": 0.2682,
+      "z": 0.994,
       "date": "2026-12-07",
       "source": "Yahoo DX-Y.NYB"
     },
     "fed": {
       "impliedRate": 4.31,
-      "change1d": 0.005,
-      "z": 1.463,
+      "change1d": 0.014,
+      "z": 1.747,
       "inflation": {
         "cpi": {
           "event": "Core CPI m/m",
@@ -55,11 +55,11 @@
       "source": "Yahoo ZQ=F (Fed funds futures) · Yahoo ^IRX (T-bill) · kalender CPI/PCE"
     },
     "flows": {
-      "etfChange1d": 1.2012,
-      "etfChange5d": 3.7599,
-      "spotChange5d": 4.1437,
-      "basis5d": -0.3838,
-      "volumeRatio": 0.933,
+      "etfChange1d": -0.1326,
+      "etfChange5d": 4.2927,
+      "spotChange5d": 3.8164,
+      "basis5d": 0.4763,
+      "volumeRatio": 0.8475,
       "sharesOutstanding": 1147100000,
       "sharesAsOf": "Dec 04, 2026",
       "sharesChange": null,
@@ -70,13 +70,13 @@
     }
   },
   "goldDrivers": {
-    "score": -32,
+    "score": -23,
     "label": "Bearish",
     "parts": {
-      "yield": -29,
+      "yield": -12,
       "dxy": -34,
-      "fed": -50,
-      "flows": -13
+      "fed": -59,
+      "flows": 18
     },
     "weights": {
       "yield": 0.3,
