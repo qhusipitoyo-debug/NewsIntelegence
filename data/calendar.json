@@ -1,77 +1,5 @@
 [
   {
-    "Date": "2026-10-08T23:30:00.000Z",
-    "Event": "Household Spending MoM",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "0.5%",
-    "Previous": "0.5%",
-    "Actual": "0.1%"
-  },
-  {
-    "Date": "2026-10-08T23:30:00.000Z",
-    "Event": "Household Spending YoY",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "-3.6%",
-    "Previous": "-3.6%",
-    "Actual": "-3.1%"
-  },
-  {
-    "Date": "2026-10-09T03:00:00.000Z",
-    "Event": "Overall Comprehensive Risk",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "9.12",
-    "Actual": "9.16"
-  },
-  {
-    "Date": "2026-10-09T03:00:00.000Z",
-    "Event": "Overall Comprehensive Risk",
-    "Country": "NZD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "9.42",
-    "Actual": "9.43"
-  },
-  {
-    "Date": "2026-10-09T04:30:00.000Z",
-    "Event": "Manufacturing Production MoM",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "2.1%",
-    "Actual": "3%"
-  },
-  {
-    "Date": "2026-10-09T06:00:00.000Z",
-    "Event": "PPI MoM",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "14.9%",
-    "Actual": "19.1%"
-  },
-  {
-    "Date": "2026-10-09T06:00:00.000Z",
-    "Event": "PPI YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "13.6%",
-    "Actual": "17.7%"
-  },
-  {
-    "Date": "2026-10-09T07:00:00.000Z",
-    "Event": "Industrial Production YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "-0.1%",
-    "Actual": "-0.2%"
-  },
-  {
     "Date": "2026-10-09T08:00:00.000Z",
     "Event": "Industrial Production MoM",
     "Country": "EUR",
@@ -14685,7 +14613,7 @@
     "Importance": 2,
     "Forecast": "0.5%",
     "Previous": "-2.8%",
-    "Actual": ""
+    "Actual": "1.9%"
   },
   {
     "Date": "2026-12-07T23:30:00.000Z",
@@ -14694,7 +14622,7 @@
     "Importance": 2,
     "Forecast": "-2.1%",
     "Previous": "-6.8%",
-    "Actual": ""
+    "Actual": "-1.5%"
   },
   {
     "Date": "2026-12-07T23:50:00.000Z",
@@ -14703,7 +14631,7 @@
     "Importance": 1,
     "Forecast": "2.4%",
     "Previous": "2.4%",
-    "Actual": ""
+    "Actual": "2.5%"
   },
   {
     "Date": "2026-12-07T23:50:00.000Z",
@@ -14712,7 +14640,7 @@
     "Importance": 2,
     "Forecast": "1.7%",
     "Previous": "-0.9%",
-    "Actual": ""
+    "Actual": "1.8%"
   },
   {
     "Date": "2026-12-07T23:50:00.000Z",
@@ -14721,7 +14649,7 @@
     "Importance": 2,
     "Forecast": "0%",
     "Previous": "1.4%",
-    "Actual": ""
+    "Actual": "-0.8%"
   },
   {
     "Date": "2026-12-07T23:50:00.000Z",
@@ -14730,7 +14658,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "0%",
-    "Actual": ""
+    "Actual": "-0.2%"
   },
   {
     "Date": "2026-12-07T23:50:00.000Z",
@@ -14739,7 +14667,7 @@
     "Importance": 2,
     "Forecast": "0%",
     "Previous": "0.4%",
-    "Actual": ""
+    "Actual": "-0.2%"
   },
   {
     "Date": "2026-12-07T23:50:00.000Z",
@@ -14757,7 +14685,7 @@
     "Importance": 2,
     "Forecast": "2.77K",
     "Previous": "1.82K",
-    "Actual": ""
+    "Actual": "1.18K"
   },
   {
     "Date": "2026-12-07T23:50:00.000Z",
@@ -14766,7 +14694,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "-701.94",
-    "Actual": ""
+    "Actual": "-896.35"
   },
   {
     "Date": "2026-12-07T23:50:00.000Z",
@@ -14775,7 +14703,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.6%",
-    "Actual": ""
+    "Actual": "-0.7%"
   },
   {
     "Date": "2026-12-08T00:01:00.000Z",
@@ -14784,7 +14712,7 @@
     "Importance": 1,
     "Forecast": "1.3%",
     "Previous": "1.1%",
-    "Actual": ""
+    "Actual": "0.2%"
   },
   {
     "Date": "2026-12-08T00:30:00.000Z",
@@ -14793,7 +14721,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "-2",
-    "Actual": ""
+    "Actual": "-11"
   },
   {
     "Date": "2026-12-08T01:01:00.000Z",
@@ -14811,7 +14739,7 @@
     "Importance": 3,
     "Forecast": "4.85%",
     "Previous": "4.85%",
-    "Actual": ""
+    "Actual": "4.85%"
   },
   {
     "Date": "2026-12-07T22:30:00-05:00",
@@ -14847,7 +14775,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.7%",
-    "Actual": ""
+    "Actual": "-1.2%"
   },
   {
     "Date": "2026-12-08T05:30:00.000Z",
@@ -14856,7 +14784,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "105.13",
-    "Actual": ""
+    "Actual": "103.92"
   },
   {
     "Date": "2026-12-08T05:30:00.000Z",
@@ -14865,7 +14793,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "3.7%",
-    "Actual": ""
+    "Actual": "3.4%"
   },
   {
     "Date": "2026-12-08T07:00:00.000Z",
@@ -14874,7 +14802,7 @@
     "Importance": 1,
     "Forecast": "-0.1%",
     "Previous": "0.7%",
-    "Actual": ""
+    "Actual": "-2.8%"
   },
   {
     "Date": "2026-12-08T07:00:00.000Z",
@@ -14883,7 +14811,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.2%",
-    "Actual": ""
+    "Actual": "0.3%"
   },
   {
     "Date": "2026-12-08T07:00:00.000Z",
@@ -14892,7 +14820,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "107.1",
-    "Actual": ""
+    "Actual": "107.43"
   },
   {
     "Date": "2026-12-08T07:00:00.000Z",
@@ -14901,7 +14829,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "0.55%",
-    "Actual": ""
+    "Actual": "-2.29%"
   },
   {
     "Date": "2026-12-08T07:00:00.000Z",
@@ -14910,7 +14838,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "6.7%",
-    "Actual": ""
+    "Actual": "6.6%"
   },
   {
     "Date": "2026-12-08T07:45:00.000Z",
@@ -14919,7 +14847,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "-2.7",
-    "Actual": ""
+    "Actual": "-3.4"
   },
   {
     "Date": "2026-12-08T07:45:00.000Z",
@@ -14928,7 +14856,7 @@
     "Importance": 1,
     "Forecast": "-6.4B",
     "Previous": "-7.3B",
-    "Actual": ""
+    "Actual": "-7.7"
   },
   {
     "Date": "2026-12-08T11:00:00.000Z",
@@ -20201,7 +20129,7 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-3.4",
     "Actual": ""
   },
   {
@@ -20372,7 +20300,7 @@
     "Country": "AUD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-11",
     "Actual": ""
   },
   {
@@ -20399,7 +20327,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "0.3%",
     "Actual": ""
   },
   {
@@ -20408,7 +20336,7 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "107.43",
     "Actual": ""
   },
   {
@@ -20417,7 +20345,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "6.6%",
     "Actual": ""
   },
   {
@@ -21227,7 +21155,7 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-7.7",
     "Actual": ""
   },
   {
@@ -21660,6 +21588,177 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-07T23:30:00.000Z",
+    "Event": "Household Spending MoM",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "1.9%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-07T23:30:00.000Z",
+    "Event": "Household Spending YoY",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-1.5%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T03:00:00.000Z",
+    "Event": "Overall Comprehensive Risk",
+    "Country": "NZD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "9.43",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T03:00:00.000Z",
+    "Event": "Overall Comprehensive Risk",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "9.16",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T05:00:00.000Z",
+    "Event": "Coincident Index Prel",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "0.4",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T05:00:00.000Z",
+    "Event": "Leading Economic Index Prel",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "0.4",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T05:30:00.000Z",
+    "Event": "Inflation Rate MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-1.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T05:30:00.000Z",
+    "Event": "Consumer Price Index",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "103.92",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T05:30:00.000Z",
+    "Event": "Inflation Rate YoY Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "3.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T06:00:00.000Z",
+    "Event": "Inflation Rate MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T06:00:00.000Z",
+    "Event": "Consumer Price Index",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T06:00:00.000Z",
+    "Event": "Inflation Rate YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T07:00:00.000Z",
+    "Event": "Exports MoM",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T07:00:00.000Z",
+    "Event": "Balance of Trade",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T07:00:00.000Z",
+    "Event": "Factory Orders Consumer Goods",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "106",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T07:00:00.000Z",
+    "Event": "Manufacturing Output at Current Prices YoY",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "3.92%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T07:00:00.000Z",
+    "Event": "House Price Index MoM",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "0.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T07:00:00.000Z",
+    "Event": "Lloyds House Price Index YoY",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-0.7%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T07:45:00.000Z",
+    "Event": "Industrial Production MoM",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "1.7%",
     "Actual": ""
   },
   {
