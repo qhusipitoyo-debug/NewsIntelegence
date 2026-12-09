@@ -14865,7 +14865,7 @@
     "Importance": 2,
     "Forecast": "1.5",
     "Previous": "-1.19",
-    "Actual": ""
+    "Actual": "2.23"
   },
   {
     "Date": "2026-12-08T21:30:00.000Z",
@@ -14874,7 +14874,7 @@
     "Importance": 1,
     "Forecast": "1.62",
     "Previous": "1.6",
-    "Actual": ""
+    "Actual": "5.06"
   },
   {
     "Date": "2026-12-08T21:30:00.000Z",
@@ -14883,7 +14883,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.11",
-    "Actual": ""
+    "Actual": "-0.65"
   },
   {
     "Date": "2026-12-08T21:30:00.000Z",
@@ -14892,7 +14892,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "-0.84",
-    "Actual": ""
+    "Actual": "1.2"
   },
   {
     "Date": "2026-12-08T23:00:00.000Z",
@@ -14901,7 +14901,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "35",
-    "Actual": ""
+    "Actual": "35"
   },
   {
     "Date": "2026-12-08T23:50:00.000Z",
@@ -14910,7 +14910,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "2.34K",
-    "Actual": ""
+    "Actual": "2.35K"
   },
   {
     "Date": "2026-12-08T23:50:00.000Z",
@@ -14919,7 +14919,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "1.3K",
-    "Actual": ""
+    "Actual": "1.3K"
   },
   {
     "Date": "2026-12-09T01:00:00.000Z",
@@ -14927,8 +14927,8 @@
     "Country": "NZD",
     "Importance": 2,
     "Forecast": "3%",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "2.75%",
+    "Actual": "3%"
   },
   {
     "Date": "2026-12-08T20:00:00-05:00",
@@ -15601,7 +15601,7 @@
     "Event": "Natural Gas Storage",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "-27B",
     "Previous": "-24B",
     "Actual": ""
   },
@@ -16583,7 +16583,7 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "2.23",
     "Actual": ""
   },
   {
@@ -16592,7 +16592,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "5.06",
     "Actual": ""
   },
   {
@@ -16601,7 +16601,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-0.65",
     "Actual": ""
   },
   {
@@ -16610,7 +16610,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "1.2",
     "Actual": ""
   },
   {
@@ -20523,6 +20523,33 @@
     "Date": "2027-01-04T15:30:00.000Z",
     "Event": "BoC Business Outlook Future Sales",
     "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-04T16:30:00.000Z",
+    "Event": "3-Month Bill Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-04T16:30:00.000Z",
+    "Event": "3-Month Bill Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-04T16:30:00.000Z",
+    "Event": "3-Month Bill Auction Total Accepted",
+    "Country": "USD",
     "Importance": 2,
     "Forecast": "",
     "Previous": "",
