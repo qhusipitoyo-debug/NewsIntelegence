@@ -15224,8 +15224,8 @@
     "Country": "USD",
     "Importance": 3,
     "Forecast": "4.25%",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "4%",
+    "Actual": "4.25%"
   },
   {
     "Date": "2026-12-09T19:00:00.000Z",
@@ -15233,8 +15233,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "3.9%",
+    "Actual": "4.15%"
   },
   {
     "Date": "2026-12-09T19:00:00.000Z",
@@ -15243,7 +15243,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "4.1%",
-    "Actual": ""
+    "Actual": "4.6%"
   },
   {
     "Date": "2026-12-09T14:00:00-05:00",
@@ -15288,7 +15288,7 @@
     "Importance": 1,
     "Forecast": "0.4%",
     "Previous": "0.7%",
-    "Actual": ""
+    "Actual": "0.6%"
   },
   {
     "Date": "2026-12-09T23:50:00.000Z",
@@ -15297,7 +15297,7 @@
     "Importance": 1,
     "Forecast": "7.1%",
     "Previous": "7.1%",
-    "Actual": ""
+    "Actual": "7.7%"
   },
   {
     "Date": "2026-12-09T23:50:00.000Z",
@@ -15306,7 +15306,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "7.6%",
-    "Actual": ""
+    "Actual": "7.5%"
   },
   {
     "Date": "2026-12-09T23:50:00.000Z",
@@ -15315,7 +15315,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "128.6",
-    "Actual": ""
+    "Actual": "1.94K"
   },
   {
     "Date": "2026-12-09T23:50:00.000Z",
@@ -15324,7 +15324,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "305.5",
-    "Actual": ""
+    "Actual": "682.6"
   },
   {
     "Date": "2026-12-09T18:50:00-05:00",
@@ -15342,7 +15342,7 @@
     "Importance": 2,
     "Forecast": "-38",
     "Previous": "-36",
-    "Actual": ""
+    "Actual": "-41"
   },
   {
     "Date": "2026-12-10T05:30:00.000Z",
@@ -15351,7 +15351,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.2%",
-    "Actual": ""
+    "Actual": "1.1%"
   },
   {
     "Date": "2026-12-10T06:00:00.000Z",
@@ -15360,7 +15360,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "4.5%",
-    "Actual": ""
+    "Actual": "1.7%"
   },
   {
     "Date": "2026-12-10T07:00:00.000Z",
@@ -15369,7 +15369,7 @@
     "Importance": 1,
     "Forecast": "-0.5%",
     "Previous": "-0.5%",
-    "Actual": ""
+    "Actual": "-0.5%"
   },
   {
     "Date": "2026-12-10T07:00:00.000Z",
@@ -15378,7 +15378,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "126.4",
-    "Actual": ""
+    "Actual": "125.9"
   },
   {
     "Date": "2026-12-10T07:00:00.000Z",
@@ -15387,7 +15387,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "103.8",
-    "Actual": ""
+    "Actual": "103.2"
   },
   {
     "Date": "2026-12-10T07:00:00.000Z",
@@ -15396,7 +15396,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "2.8%",
-    "Actual": ""
+    "Actual": "2.6%"
   },
   {
     "Date": "2026-12-10T07:00:00.000Z",
@@ -15405,7 +15405,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "-0.1%",
-    "Actual": ""
+    "Actual": "-0.6%"
   },
   {
     "Date": "2026-12-10T08:00:00.000Z",
@@ -17285,7 +17285,7 @@
     "Country": "JPY",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "1.94K",
     "Actual": ""
   },
   {
@@ -17294,7 +17294,7 @@
     "Country": "JPY",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "682.6",
     "Actual": ""
   },
   {
@@ -18096,6 +18096,24 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "89.5",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-21T00:30:00.000Z",
+    "Event": "Money Supply M3",
+    "Country": "AUD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "3.51K",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-21T00:30:00.000Z",
+    "Event": "Housing Credit MoM",
+    "Country": "AUD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "0.4%",
     "Actual": ""
   },
   {
@@ -20403,6 +20421,15 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-04T09:30:00.000Z",
+    "Event": "S&P Global Manufacturing PMI Final",
+    "Country": "GBP",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-04T10:00:00.000Z",
     "Event": "Retail Sales MoM",
     "Country": "EUR",
@@ -21155,7 +21182,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "1.1%",
     "Actual": ""
   },
   {
@@ -21164,7 +21191,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "1.7%",
     "Actual": ""
   },
   {
@@ -21318,6 +21345,51 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-06T15:00:00.000Z",
+    "Event": "ISM Services New Orders",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "61.9",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-06T15:00:00.000Z",
+    "Event": "ISM Services Employment",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "48.9",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-06T15:00:00.000Z",
+    "Event": "ISM Services PMI",
+    "Country": "USD",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "55.8",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-06T15:00:00.000Z",
+    "Event": "ISM Services Business Activity",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "59.4",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-06T15:00:00.000Z",
+    "Event": "ISM Services Prices",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "68.5",
     "Actual": ""
   },
   {
