@@ -15738,7 +15738,7 @@
     "Importance": 2,
     "Forecast": "0.6%",
     "Previous": "0.7%",
-    "Actual": ""
+    "Actual": "0.6%"
   },
   {
     "Date": "2026-12-11T07:00:00.000Z",
@@ -15747,7 +15747,7 @@
     "Importance": 3,
     "Forecast": "0.1%",
     "Previous": "0.2%",
-    "Actual": ""
+    "Actual": "0%"
   },
   {
     "Date": "2026-12-11T07:00:00.000Z",
@@ -15756,7 +15756,7 @@
     "Importance": 1,
     "Forecast": "2.4%",
     "Previous": "2.1%",
-    "Actual": ""
+    "Actual": "2.2%"
   },
   {
     "Date": "2026-12-11T07:00:00.000Z",
@@ -15765,7 +15765,7 @@
     "Importance": 1,
     "Forecast": "-0.1%",
     "Previous": "0.3%",
-    "Actual": ""
+    "Actual": "0.3%"
   },
   {
     "Date": "2026-12-11T07:00:00.000Z",
@@ -15774,7 +15774,7 @@
     "Importance": 1,
     "Forecast": "3.9%",
     "Previous": "4.4%",
-    "Actual": ""
+    "Actual": "3.6%"
   },
   {
     "Date": "2026-12-11T07:00:00.000Z",
@@ -15783,7 +15783,7 @@
     "Importance": 1,
     "Forecast": "-21.0B",
     "Previous": "-22.3B",
-    "Actual": ""
+    "Actual": "-9.77"
   },
   {
     "Date": "2026-12-11T07:00:00.000Z",
@@ -15792,7 +15792,7 @@
     "Importance": 2,
     "Forecast": "0.1%",
     "Previous": "0.2%",
-    "Actual": ""
+    "Actual": "-0.1%"
   },
   {
     "Date": "2026-12-11T07:00:00.000Z",
@@ -15801,7 +15801,7 @@
     "Importance": 1,
     "Forecast": "1.4%",
     "Previous": "3.1%",
-    "Actual": ""
+    "Actual": "1.8%"
   },
   {
     "Date": "2026-12-11T07:00:00.000Z",
@@ -15810,7 +15810,7 @@
     "Importance": 1,
     "Forecast": "0.0%",
     "Previous": "0.7%",
-    "Actual": ""
+    "Actual": "-0.4%"
   },
   {
     "Date": "2026-12-11T07:00:00.000Z",
@@ -15819,7 +15819,7 @@
     "Importance": 2,
     "Forecast": "2.7%",
     "Previous": "2.2%",
-    "Actual": ""
+    "Actual": "2.5%"
   },
   {
     "Date": "2026-12-11T07:45:00.000Z",
@@ -15828,7 +15828,7 @@
     "Importance": 1,
     "Forecast": "-0.7%",
     "Previous": "-0.7%",
-    "Actual": ""
+    "Actual": "-0.7%"
   },
   {
     "Date": "2026-12-11T07:45:00.000Z",
@@ -15837,7 +15837,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "103.46",
-    "Actual": ""
+    "Actual": "102.72"
   },
   {
     "Date": "2026-12-11T07:45:00.000Z",
@@ -15846,7 +15846,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "3.7%",
-    "Actual": ""
+    "Actual": "2.8%"
   },
   {
     "Date": "2026-12-11T07:45:00.000Z",
@@ -15855,7 +15855,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "103.46",
-    "Actual": ""
+    "Actual": "102.71"
   },
   {
     "Date": "2026-12-11T07:45:00.000Z",
@@ -15864,7 +15864,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "3.4%",
-    "Actual": ""
+    "Actual": "2.8%"
   },
   {
     "Date": "2026-12-11T07:45:00.000Z",
@@ -15873,7 +15873,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.4%",
-    "Actual": ""
+    "Actual": "-0.8%"
   },
   {
     "Date": "2026-12-11T09:00:00.000Z",
@@ -15882,7 +15882,7 @@
     "Importance": 1,
     "Forecast": "-0.2%",
     "Previous": "1.2%",
-    "Actual": ""
+    "Actual": "0.2%"
   },
   {
     "Date": "2026-12-11T09:00:00.000Z",
@@ -15891,7 +15891,7 @@
     "Importance": 1,
     "Forecast": "0.8%",
     "Previous": "-0.1%",
-    "Actual": ""
+    "Actual": "1.2%"
   },
   {
     "Date": "2026-12-11T09:00:00.000Z",
@@ -15979,7 +15979,7 @@
     "Event": "Tankan Large Manufacturers Index",
     "Country": "JPY",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "26",
     "Previous": "24",
     "Actual": ""
   },
@@ -15988,7 +15988,7 @@
     "Event": "Tankan Large Non-Manufacturing Index",
     "Country": "JPY",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "35",
     "Previous": "35",
     "Actual": ""
   },
@@ -15997,7 +15997,7 @@
     "Event": "Tankan Small Manufacturing Outlook",
     "Country": "JPY",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "23",
     "Previous": "12",
     "Actual": ""
   },
@@ -16006,7 +16006,7 @@
     "Event": "Tankan Small Non-Manufacturing Outlook",
     "Country": "JPY",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "9",
     "Previous": "10",
     "Actual": ""
   },
@@ -16240,7 +16240,7 @@
     "Event": "Current Account",
     "Country": "NZD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "-9.5",
     "Previous": "-1.67",
     "Actual": ""
   },
@@ -16249,7 +16249,7 @@
     "Event": "Current Account to GDP",
     "Country": "NZD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "-3.7%",
     "Previous": "-3.2%",
     "Actual": ""
   },
@@ -16276,7 +16276,7 @@
     "Event": "Average Earnings incl. Bonus (3Mo/Yr)",
     "Country": "GBP",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "3.4%",
     "Previous": "3.6%",
     "Actual": ""
   },
@@ -16285,7 +16285,7 @@
     "Event": "Average Earnings Excluding Bonus",
     "Country": "GBP",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "3.4%",
     "Previous": "3.5%",
     "Actual": ""
   },
@@ -16303,7 +16303,7 @@
     "Event": "Unemployment Rate",
     "Country": "GBP",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "4.6%",
     "Previous": "4.6%",
     "Actual": ""
   },
@@ -16420,7 +16420,7 @@
     "Event": "ZEW Economic Sentiment Index",
     "Country": "EUR",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "31",
     "Previous": "35.6",
     "Actual": ""
   },
@@ -16429,7 +16429,7 @@
     "Event": "Industrial Production MoM",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "-0.3%",
     "Previous": "0.2%",
     "Actual": ""
   },
@@ -16438,7 +16438,7 @@
     "Event": "Industrial Production YoY",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "-1.6%",
     "Previous": "-1.5%",
     "Actual": ""
   },
@@ -16654,7 +16654,7 @@
     "Event": "Exports YoY",
     "Country": "JPY",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "15.1%",
     "Previous": "20.5%",
     "Actual": ""
   },
@@ -16663,7 +16663,7 @@
     "Event": "Balance of Trade",
     "Country": "JPY",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "-602.1",
     "Previous": "-476.5",
     "Actual": ""
   },
@@ -16672,7 +16672,7 @@
     "Event": "Machinery Orders MoM",
     "Country": "JPY",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "1.3%",
     "Previous": "-0.3%",
     "Actual": ""
   },
@@ -16681,7 +16681,7 @@
     "Event": "Machinery Orders YoY",
     "Country": "JPY",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "9.5%",
     "Previous": "13.4%",
     "Actual": ""
   },
@@ -16753,7 +16753,7 @@
     "Event": "Services Inflation YoY",
     "Country": "GBP",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "3.8%",
     "Previous": "3.7%",
     "Actual": ""
   },
@@ -16762,7 +16762,7 @@
     "Event": "Core Inflation Rate MoM",
     "Country": "GBP",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "-0.1%",
     "Previous": "0.3%",
     "Actual": ""
   },
@@ -16771,7 +16771,7 @@
     "Event": "Inflation Rate MoM",
     "Country": "GBP",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "-0.2%",
     "Previous": "0.5%",
     "Actual": ""
   },
@@ -16834,7 +16834,7 @@
     "Event": "Core Inflation Rate YoY",
     "Country": "GBP",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "2.9%",
     "Previous": "2.8%",
     "Actual": ""
   },
@@ -16888,7 +16888,7 @@
     "Event": "S&P Global Composite PMI Flash",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "55.4",
     "Previous": "",
     "Actual": ""
   },
@@ -16897,7 +16897,7 @@
     "Event": "S&P Global Manufacturing PMI Flash",
     "Country": "EUR",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "54.7",
     "Previous": "",
     "Actual": ""
   },
@@ -16906,7 +16906,7 @@
     "Event": "S&P Global Services PMI Flash",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "54.8",
     "Previous": "",
     "Actual": ""
   },
@@ -16915,7 +16915,7 @@
     "Event": "S&P Global Composite PMI Flash",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "52",
     "Previous": "",
     "Actual": ""
   },
@@ -16924,7 +16924,7 @@
     "Event": "S&P Global Manufacturing PMI Flash",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "53",
     "Previous": "",
     "Actual": ""
   },
@@ -16933,7 +16933,7 @@
     "Event": "S&P Global Services PMI Flash",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "51.5",
     "Previous": "",
     "Actual": ""
   },
@@ -16951,7 +16951,7 @@
     "Event": "Harmonised Inflation Rate YoY Final",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "5.6%",
     "Previous": "5.6%",
     "Actual": ""
   },
@@ -16978,7 +16978,7 @@
     "Event": "S&P Global Composite PMI Flash",
     "Country": "GBP",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "52.6",
     "Previous": "",
     "Actual": ""
   },
@@ -16987,7 +16987,7 @@
     "Event": "S&P Global Manufacturing PMI Flash",
     "Country": "GBP",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "53",
     "Previous": "",
     "Actual": ""
   },
@@ -16996,7 +16996,7 @@
     "Event": "S&P Global Services PMI Flash",
     "Country": "GBP",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "52.7",
     "Previous": "",
     "Actual": ""
   },
@@ -17248,7 +17248,7 @@
     "Event": "GDP Growth Rate YoY",
     "Country": "NZD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "2.1%",
     "Previous": "2.6%",
     "Actual": ""
   },
@@ -17257,7 +17257,7 @@
     "Event": "GDP Annual Average Growth",
     "Country": "NZD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "2%",
     "Previous": "1.7%",
     "Actual": ""
   },
@@ -17266,7 +17266,7 @@
     "Event": "GDP Expenditure QoQ",
     "Country": "NZD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "0.5%",
     "Previous": "0.4%",
     "Actual": ""
   },
@@ -17275,7 +17275,7 @@
     "Event": "GDP Growth Rate QoQ",
     "Country": "NZD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "0.5%",
     "Previous": "0.2%",
     "Actual": ""
   },
@@ -17320,7 +17320,7 @@
     "Event": "Employment Change",
     "Country": "AUD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "25",
     "Previous": "-43.5",
     "Actual": ""
   },
@@ -17329,7 +17329,7 @@
     "Event": "Unemployment Rate",
     "Country": "AUD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "4.9%",
     "Previous": "4.9%",
     "Actual": ""
   },
@@ -17401,7 +17401,7 @@
     "Event": "Ifo Business Climate",
     "Country": "EUR",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "90.7",
     "Previous": "90.6",
     "Actual": ""
   },
@@ -17500,7 +17500,7 @@
     "Event": "BoE MPC Vote Cut",
     "Country": "GBP",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "0",
     "Previous": "0",
     "Actual": ""
   },
@@ -17833,7 +17833,7 @@
     "Event": "Core Inflation Rate YoY",
     "Country": "JPY",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "2.6%",
     "Previous": "2.2%",
     "Actual": ""
   },
@@ -17896,7 +17896,7 @@
     "Event": "Interest Rate",
     "Country": "JPY",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "1.5%",
     "Previous": "",
     "Actual": ""
   },
@@ -17905,7 +17905,7 @@
     "Event": "Retail Sales MoM",
     "Country": "GBP",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "-0.3%",
     "Previous": "0.7%",
     "Actual": ""
   },
@@ -17914,7 +17914,7 @@
     "Event": "Retail Sales ex Fuel YoY",
     "Country": "GBP",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "2.7%",
     "Previous": "2.5%",
     "Actual": ""
   },
@@ -17923,7 +17923,7 @@
     "Event": "PPI MoM",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "-0.2%",
     "Previous": "1.4%",
     "Actual": ""
   },
@@ -17932,7 +17932,7 @@
     "Event": "PPI YoY",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "8%",
     "Previous": "8.1%",
     "Actual": ""
   },
@@ -17941,7 +17941,7 @@
     "Event": "GfK Consumer Confidence",
     "Country": "EUR",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "-29",
     "Previous": "-30.2",
     "Actual": ""
   },
@@ -17950,7 +17950,7 @@
     "Event": "Retail Sales YoY",
     "Country": "GBP",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "2.4%",
     "Previous": "2.3%",
     "Actual": ""
   },
@@ -17959,7 +17959,7 @@
     "Event": "Retail Sales ex Fuel MoM",
     "Country": "GBP",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "-0.5%",
     "Previous": "0.9%",
     "Actual": ""
   },
@@ -21474,6 +21474,24 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-07T06:00:00.000Z",
+    "Event": "Industrial Production MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "3.4%",
+    "Actual": "3.4%"
+  },
+  {
+    "Date": "2027-01-07T06:00:00.000Z",
+    "Event": "Industrial Production YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "8.1%",
+    "Actual": "8.1%"
+  },
+  {
     "Date": "2027-01-07T07:00:00.000Z",
     "Event": "Retail Sales MoM Real",
     "Country": "EUR",
@@ -22317,6 +22335,24 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "7.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-11T07:00:00.000Z",
+    "Event": "Industrial Production MoM",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-2.8%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-11T07:00:00.000Z",
+    "Event": "Industrial Production YoY",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-2.29%",
     "Actual": ""
   },
   {
