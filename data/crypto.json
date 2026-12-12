@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-11T15:56:23.272Z",
+  "generatedAt": "2026-12-12T07:58:00.065Z",
   "source": "CoinGecko",
   "pairs": {
-    "BTC/USD": 46793,
-    "ETH/USD": 1441.93
+    "BTC/USD": 47461,
+    "ETH/USD": 1458.8
   },
   "changePct": {
-    "BTC/USD": -1.37,
-    "ETH/USD": -1.32
+    "BTC/USD": 2.6,
+    "ETH/USD": 1.83
   }
 }
