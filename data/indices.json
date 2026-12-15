@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-14T17:17:28.043Z",
+  "generatedAt": "2026-12-15T13:23:38.081Z",
   "items": [
     {
       "symbol": "US500",
       "name": "S&P 500",
       "yahoo": "^GSPC",
-      "price": 7020.74,
+      "price": 6984.58,
       "previousClose": 7066.17,
-      "changePct": -0.64
+      "changePct": -1.15
     }
   ]
 }

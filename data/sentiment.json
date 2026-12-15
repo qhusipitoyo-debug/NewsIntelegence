@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-14T17:17:27.919Z",
+  "generatedAt": "2026-12-15T13:23:37.804Z",
   "cnn": null,
   "crypto": {
-    "score": 6,
+    "score": 5,
     "rating": "Extreme Fear"
   },
   "drivers": {
     "yield": {
-      "tenYr": 4.85099983215332,
-      "tenYrChange1d": -0.6553,
-      "zNominal": -1.544,
-      "realTenYr": 2.79,
+      "tenYr": 4.859000205993652,
+      "tenYrChange1d": -0.4915,
+      "zNominal": -1.464,
+      "realTenYr": 2.78,
       "realChange1d": -0.01,
-      "zReal": -0.928,
-      "date": "2026-12-11",
+      "zReal": -0.987,
+      "date": "2026-12-14",
       "source": "US Treasury (yield riil) · Yahoo ^TNX (nominal)"
     },
     "dxy": {
-      "price": 105.95700073242188,
-      "change1d": 0.4237,
-      "change5d": 1.2586,
-      "z": 2.115,
-      "date": "2026-12-14",
+      "price": 106.03700256347656,
+      "change1d": 0.1105,
+      "change5d": 1.2383,
+      "z": 1.941,
+      "date": "2026-12-15",
       "source": "Yahoo DX-Y.NYB"
     },
     "fed": {
-      "impliedRate": 4.345,
+      "impliedRate": 4.355,
       "change1d": 0.018,
       "z": 1.606,
       "inflation": {
@@ -51,17 +51,17 @@
           "surprise": 0
         }
       },
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "source": "Yahoo ZQ=F (Fed funds futures) · Yahoo ^IRX (T-bill) · kalender CPI/PCE"
     },
     "flows": {
-      "etfChange1d": -1.7481,
-      "etfChange5d": -3.3498,
-      "spotChange5d": -2.6316,
-      "basis5d": -0.7182,
-      "volumeRatio": 0.321,
-      "sharesOutstanding": 1128100000,
-      "sharesAsOf": "Dec 11, 2026",
+      "etfChange1d": -1.5909,
+      "etfChange5d": -3.1953,
+      "spotChange5d": -1.7619,
+      "basis5d": -1.4334,
+      "volumeRatio": 0.5695,
+      "sharesOutstanding": 1116000000,
+      "sharesAsOf": "Dec 14, 2026",
       "sharesChange": null,
       "flowPct": null,
       "flowScore": null,
@@ -70,13 +70,13 @@
     }
   },
   "goldDrivers": {
-    "score": -20,
+    "score": -24,
     "label": "Bearish",
     "parts": {
       "yield": 42,
-      "dxy": -72,
+      "dxy": -66,
       "fed": -55,
-      "flows": -5
+      "flows": -32
     },
     "weights": {
       "yield": 0.3,

@@ -1,275 +1,5 @@
 [
   {
-    "Date": "2026-10-15T20:30:00.000Z",
-    "Event": "Fed Balance Sheet",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "6.75",
-    "Actual": "6.76"
-  },
-  {
-    "Date": "2026-10-15T21:30:00.000Z",
-    "Event": "Business NZ PMI",
-    "Country": "NZD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "53.2",
-    "Actual": "56.5"
-  },
-  {
-    "Date": "2026-10-15T23:50:00.000Z",
-    "Event": "Bond Investment by Foreigners",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "608.1",
-    "Actual": "1.08K"
-  },
-  {
-    "Date": "2026-10-15T23:50:00.000Z",
-    "Event": "Foreign Stock Investment",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "1.33K",
-    "Actual": "-760.1"
-  },
-  {
-    "Date": "2026-10-16T07:00:00.000Z",
-    "Event": "Inflation Rate MoM Final",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0.58%",
-    "Actual": "0.19%"
-  },
-  {
-    "Date": "2026-10-16T07:00:00.000Z",
-    "Event": "Austria-CPI-CPI NSA*",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "103.7",
-    "Actual": "103.9"
-  },
-  {
-    "Date": "2026-10-16T07:00:00.000Z",
-    "Event": "Harmonised Inflation Rate YoY Final",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "2.9%",
-    "Actual": "3.6%"
-  },
-  {
-    "Date": "2026-10-16T07:00:00.000Z",
-    "Event": "Harmonised Inflation Rate MoM",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "0.2%",
-    "Previous": "0%",
-    "Actual": "0.1%"
-  },
-  {
-    "Date": "2026-10-16T07:00:00.000Z",
-    "Event": "Harmonised Inflation Rate YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "3.1%",
-    "Previous": "3.1%",
-    "Actual": "3%"
-  },
-  {
-    "Date": "2026-10-16T09:00:00.000Z",
-    "Event": "Balance of Trade",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "8.1",
-    "Actual": "-16.6"
-  },
-  {
-    "Date": "2026-10-16T09:00:00.000Z",
-    "Event": "Core Inflation Rate MoM Final",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "0.2%",
-    "Previous": "0.2%",
-    "Actual": "0.2%"
-  },
-  {
-    "Date": "2026-10-16T09:00:00.000Z",
-    "Event": "HICP Excluding Tobacco",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "103.66",
-    "Actual": "104.29"
-  },
-  {
-    "Date": "2026-10-16T09:00:00.000Z",
-    "Event": "Inflation Rate MoM Final",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "0.6%",
-    "Previous": "0.4%",
-    "Actual": "0.6%"
-  },
-  {
-    "Date": "2026-10-16T09:00:00.000Z",
-    "Event": "HICP ex Food & Energy MoM",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0.2%",
-    "Actual": "0.2%"
-  },
-  {
-    "Date": "2026-10-16T09:00:00.000Z",
-    "Event": "HICP ex Food & Energy YoY Final",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "2.2%",
-    "Previous": "2.1%",
-    "Actual": "2.2%"
-  },
-  {
-    "Date": "2026-10-16T09:00:00.000Z",
-    "Event": "Euro Zone-Inflation-HICP Ex-Tobacco Revised*",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "103.66",
-    "Actual": "104.3"
-  },
-  {
-    "Date": "2026-10-16T09:00:00.000Z",
-    "Event": "Harmonised Inflation Rate YoY Final",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "4.1%",
-    "Previous": "3.2%",
-    "Actual": "4.2%"
-  },
-  {
-    "Date": "2026-10-16T09:00:00.000Z",
-    "Event": "Inflation Rate ex Tobacco MoM",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "3.4%",
-    "Actual": "4.1%"
-  },
-  {
-    "Date": "2026-10-16T09:00:00.000Z",
-    "Event": "Core Inflation Rate YoY Final",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "2.5%",
-    "Previous": "2.4%",
-    "Actual": "2.5%"
-  },
-  {
-    "Date": "2026-10-16T09:00:00.000Z",
-    "Event": "CPI ex Tobacco",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "103.7",
-    "Actual": "104.3"
-  },
-  {
-    "Date": "2026-10-16T10:00:00.000Z",
-    "Event": "Balance of Trade EU",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "1.26",
-    "Actual": "-0.28"
-  },
-  {
-    "Date": "2026-10-16T12:15:00.000Z",
-    "Event": "Housing Starts",
-    "Country": "CAD",
-    "Importance": 2,
-    "Forecast": "232.5",
-    "Previous": "242",
-    "Actual": "250.1"
-  },
-  {
-    "Date": "2026-10-16T12:30:00.000Z",
-    "Event": "United States-Imports/Exports-Export Prices YY *",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "9.15%",
-    "Actual": "11.63%"
-  },
-  {
-    "Date": "2026-10-16T12:30:00.000Z",
-    "Event": "Export Prices MoM",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "1%",
-    "Previous": "1.1%",
-    "Actual": "2.4%"
-  },
-  {
-    "Date": "2026-10-16T12:30:00.000Z",
-    "Event": "United States-ExportSales-Soybn Oil Exp Sls Nxt Yr Net *",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0",
-    "Actual": "0"
-  },
-  {
-    "Date": "2026-10-16T12:30:00.000Z",
-    "Event": "USDA Soybean Oil Net Export Sales",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "9.3",
-    "Actual": "1.2"
-  },
-  {
-    "Date": "2026-10-16T12:30:00.000Z",
-    "Event": "USDA Pork Gross Export Sales",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "32.5",
-    "Actual": "38.1"
-  },
-  {
-    "Date": "2026-10-16T13:15:00.000Z",
-    "Event": "Manufacturing Production MoM",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "0.3%",
-    "Previous": "-0.2%",
-    "Actual": "0.3%"
-  },
-  {
-    "Date": "2026-10-16T13:15:00.000Z",
-    "Event": "Industrial Production MoM",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "0.4%",
-    "Previous": "-0.1%",
-    "Actual": "0.7%"
-  },
-  {
-    "Date": "2026-10-16T13:15:00.000Z",
-    "Event": "Industrial Production YoY",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "1.45%",
-    "Actual": "2.14%"
-  },
-  {
     "Date": "2026-10-16T18:00:00.000Z",
     "Event": "Baker Hughes Gas Rig Count",
     "Country": "USD",
@@ -15180,7 +14910,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "-2.7%",
-    "Actual": ""
+    "Actual": "6.7%"
   },
   {
     "Date": "2026-12-15T07:00:00.000Z",
@@ -15189,7 +14919,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "3.1%",
-    "Actual": ""
+    "Actual": "3%"
   },
   {
     "Date": "2026-12-15T07:00:00.000Z",
@@ -15198,7 +14928,7 @@
     "Importance": 2,
     "Forecast": "3.4%",
     "Previous": "3.6%",
-    "Actual": ""
+    "Actual": "3.3%"
   },
   {
     "Date": "2026-12-15T07:00:00.000Z",
@@ -15207,7 +14937,7 @@
     "Importance": 2,
     "Forecast": "3.4%",
     "Previous": "3.5%",
-    "Actual": ""
+    "Actual": "3.4%"
   },
   {
     "Date": "2026-12-15T07:00:00.000Z",
@@ -15216,7 +14946,7 @@
     "Importance": 2,
     "Forecast": "165",
     "Previous": "156",
-    "Actual": ""
+    "Actual": "114"
   },
   {
     "Date": "2026-12-15T07:00:00.000Z",
@@ -15225,7 +14955,7 @@
     "Importance": 3,
     "Forecast": "4.6%",
     "Previous": "4.6%",
-    "Actual": ""
+    "Actual": "4.7%"
   },
   {
     "Date": "2026-12-15T07:00:00.000Z",
@@ -15234,7 +14964,7 @@
     "Importance": 1,
     "Forecast": "-10K",
     "Previous": "-34K",
-    "Actual": ""
+    "Actual": "1K"
   },
   {
     "Date": "2026-12-15T07:00:00.000Z",
@@ -15243,7 +14973,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "0.4%",
-    "Actual": ""
+    "Actual": "-0.4%"
   },
   {
     "Date": "2026-12-15T07:00:00.000Z",
@@ -15252,7 +14982,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "8.8%",
-    "Actual": ""
+    "Actual": "8%"
   },
   {
     "Date": "2026-12-15T02:00:00-05:00",
@@ -15270,7 +15000,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "3.1%",
-    "Actual": ""
+    "Actual": "2.6%"
   },
   {
     "Date": "2026-12-15T08:00:00.000Z",
@@ -15279,7 +15009,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "105.65",
-    "Actual": ""
+    "Actual": "105.02"
   },
   {
     "Date": "2026-12-15T08:00:00.000Z",
@@ -15288,7 +15018,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.6%",
-    "Actual": ""
+    "Actual": "-0.6%"
   },
   {
     "Date": "2026-12-15T08:00:00.000Z",
@@ -15297,7 +15027,7 @@
     "Importance": 1,
     "Forecast": "4.1%",
     "Previous": "4.9%",
-    "Actual": ""
+    "Actual": "4%"
   },
   {
     "Date": "2026-12-15T08:00:00.000Z",
@@ -15306,7 +15036,7 @@
     "Importance": 1,
     "Forecast": "-0.4%",
     "Previous": "0%",
-    "Actual": ""
+    "Actual": "-0.4%"
   },
   {
     "Date": "2026-12-15T08:00:00.000Z",
@@ -15324,7 +15054,7 @@
     "Importance": 1,
     "Forecast": "-0.4%",
     "Previous": "0.3%",
-    "Actual": ""
+    "Actual": "-0.3%"
   },
   {
     "Date": "2026-12-15T08:00:00.000Z",
@@ -15333,7 +15063,7 @@
     "Importance": 1,
     "Forecast": "2.4%",
     "Previous": "3%",
-    "Actual": ""
+    "Actual": "2.4%"
   },
   {
     "Date": "2026-12-15T08:00:00.000Z",
@@ -15342,7 +15072,7 @@
     "Importance": 1,
     "Forecast": "1.1%",
     "Previous": "1.8%",
-    "Actual": ""
+    "Actual": "1.2%"
   },
   {
     "Date": "2026-12-15T10:00:00.000Z",
@@ -15351,16 +15081,16 @@
     "Importance": 3,
     "Forecast": "31",
     "Previous": "35.6",
-    "Actual": ""
+    "Actual": "24"
   },
   {
     "Date": "2026-12-15T10:00:00.000Z",
     "Event": "Industrial Production m/m",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "-0.3%",
+    "Forecast": "-0.1%",
     "Previous": "0.2%",
-    "Actual": ""
+    "Actual": "0.2%"
   },
   {
     "Date": "2026-12-15T10:00:00.000Z",
@@ -15369,7 +15099,34 @@
     "Importance": 1,
     "Forecast": "-1.6%",
     "Previous": "-1.5%",
-    "Actual": ""
+    "Actual": "-0.2%"
+  },
+  {
+    "Date": "2026-12-15T10:00:00.000Z",
+    "Event": "Inflation Rate MoM Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "0.7%",
+    "Actual": "-0.3%"
+  },
+  {
+    "Date": "2026-12-15T10:00:00.000Z",
+    "Event": "Consumer Price Index",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "106.2",
+    "Actual": "105.9"
+  },
+  {
+    "Date": "2026-12-15T10:00:00.000Z",
+    "Event": "Inflation Rate YoY Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "4.9%",
+    "Actual": "4%"
   },
   {
     "Date": "2026-12-15T11:00:00.000Z",
@@ -15377,8 +15134,8 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "19.11K",
+    "Actual": "19.15K"
   },
   {
     "Date": "2026-12-15T11:00:00.000Z",
@@ -15387,7 +15144,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "1.76K",
-    "Actual": ""
+    "Actual": "1.71K"
   },
   {
     "Date": "2026-12-15T07:00:00-05:00",
@@ -15403,9 +15160,9 @@
     "Event": "Housing Starts",
     "Country": "CAD",
     "Importance": 1,
-    "Forecast": "245K",
+    "Forecast": "248K",
     "Previous": "245K",
-    "Actual": ""
+    "Actual": "258.4"
   },
   {
     "Date": "2026-12-15T13:15:00.000Z",
@@ -15414,7 +15171,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "9.0K",
-    "Actual": ""
+    "Actual": "1250K"
   },
   {
     "Date": "2026-12-15T13:30:00.000Z",
@@ -15439,7 +15196,7 @@
     "Event": "Empire State Manufacturing Index",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "10.3",
+    "Forecast": "10.4",
     "Previous": "7.8",
     "Actual": ""
   },
@@ -15466,7 +15223,7 @@
     "Event": "PPI m/m",
     "Country": "USD",
     "Importance": 3,
-    "Forecast": "-0.2%",
+    "Forecast": "-0.1%",
     "Previous": "0.3%",
     "Actual": ""
   },
@@ -15588,6 +15345,24 @@
     "Actual": ""
   },
   {
+    "Date": "2026-12-15T21:45:00.000Z",
+    "Event": "Current Account",
+    "Country": "NZD",
+    "Importance": 2,
+    "Forecast": "-9.5",
+    "Previous": "-1.67",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-15T21:45:00.000Z",
+    "Event": "Current Account to GDP",
+    "Country": "NZD",
+    "Importance": 1,
+    "Forecast": "-3.7%",
+    "Previous": "-3.2%",
+    "Actual": ""
+  },
+  {
     "Date": "2026-12-15T22:00:00.000Z",
     "Event": "S&P Global Composite PMI Flash",
     "Country": "AUD",
@@ -15628,7 +15403,7 @@
     "Event": "Trade Balance",
     "Country": "JPY",
     "Importance": 1,
-    "Forecast": "-0.81T",
+    "Forecast": "-0.78T",
     "Previous": "-0.77T",
     "Actual": ""
   },
@@ -15835,7 +15610,7 @@
     "Event": "French Flash Manufacturing PMI",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "48.0",
+    "Forecast": "47.9",
     "Previous": "47.9",
     "Actual": ""
   },
@@ -15871,7 +15646,7 @@
     "Event": "German Flash Services PMI",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "54.7",
+    "Forecast": "54.6",
     "Previous": "54.0",
     "Actual": ""
   },
@@ -16114,7 +15889,7 @@
     "Event": "Business Inventories m/m",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "0.6%",
+    "Forecast": "0.7%",
     "Previous": "0.5%",
     "Actual": ""
   },
@@ -16132,7 +15907,7 @@
     "Event": "NAHB Housing Market Index",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "25",
+    "Forecast": "26",
     "Previous": "25",
     "Actual": ""
   },
@@ -16321,7 +16096,7 @@
     "Event": "Employment Change",
     "Country": "AUD",
     "Importance": 3,
-    "Forecast": "20.5K",
+    "Forecast": "23.0K",
     "Previous": "-43.5K",
     "Actual": ""
   },
@@ -16609,7 +16384,7 @@
     "Event": "IPPI m/m",
     "Country": "CAD",
     "Importance": 1,
-    "Forecast": "-0.2%",
+    "Forecast": "-0.1%",
     "Previous": "0.3%",
     "Actual": ""
   },
@@ -16654,7 +16429,7 @@
     "Event": "Philly Fed Manufacturing Index",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "11.8",
+    "Forecast": "12.3",
     "Previous": "6.3",
     "Actual": ""
   },
@@ -16798,7 +16573,7 @@
     "Event": "Pending Home Sales m/m",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "1.0%",
+    "Forecast": "-0.1%",
     "Previous": "-4.7%",
     "Actual": ""
   },
@@ -17005,7 +16780,7 @@
     "Event": "Retail Sales m/m",
     "Country": "GBP",
     "Importance": 2,
-    "Forecast": "-0.2%",
+    "Forecast": "-0.3%",
     "Previous": "0.7%",
     "Actual": ""
   },
@@ -17158,7 +16933,7 @@
     "Event": "Retail Sales m/m",
     "Country": "CAD",
     "Importance": 1,
-    "Forecast": "-1.2%",
+    "Forecast": "-1.4%",
     "Previous": "0.8%",
     "Actual": ""
   },
@@ -18558,6 +18333,15 @@
     "Actual": ""
   },
   {
+    "Date": "2026-12-28T21:30:00.000Z",
+    "Event": "Fed Balance Sheet",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "6.74",
+    "Actual": ""
+  },
+  {
     "Date": "2026-12-29T07:00:00.000Z",
     "Event": "Industrial Production MoM",
     "Country": "EUR",
@@ -19386,12 +19170,30 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-04T00:00:00.000Z",
+    "Event": "New Zealand-Budget balance-Budget Cash Balance*",
+    "Country": "NZD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-04T00:30:00.000Z",
     "Event": "NAB Business Conditions",
     "Country": "AUD",
     "Importance": 2,
     "Forecast": "",
     "Previous": "-11",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-04T00:30:00.000Z",
+    "Event": "S&P Global Manufacturing PMI Final",
+    "Country": "JPY",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
     "Actual": ""
   },
   {
@@ -19548,6 +19350,15 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-04T09:00:00.000Z",
+    "Event": "S&P Global Manufacturing PMI Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-04T09:30:00.000Z",
     "Event": "Sentix Investor Confidence",
     "Country": "EUR",
@@ -19608,6 +19419,15 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "123.5K",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-04T14:30:00.000Z",
+    "Event": "S&P Global Manufacturing PMI",
+    "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
     "Actual": ""
   },
   {
@@ -20583,6 +20403,15 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-06T15:30:00.000Z",
+    "Event": "EIA Ethanol Production",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-06T17:00:00.000Z",
     "Event": "Overall Comprehensive Risk",
     "Country": "CAD",
@@ -20907,6 +20736,15 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-07T13:30:00.000Z",
+    "Event": "Balance of Trade",
+    "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "4.55",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-07T15:00:00.000Z",
     "Event": "Durable Goods Orders ex Defense MoM Final",
     "Country": "USD",
@@ -20956,6 +20794,33 @@
     "Event": "EIA Natural Gas Stocks Change",
     "Country": "USD",
     "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-07T16:30:00.000Z",
+    "Event": "4-Week Bill Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-07T16:30:00.000Z",
+    "Event": "4-Week Bill Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-07T16:30:00.000Z",
+    "Event": "4-Week Bill Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
     "Forecast": "",
     "Previous": "",
     "Actual": ""
@@ -21564,6 +21429,15 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-11T23:30:00.000Z",
+    "Event": "Consumer Confidence MoM",
+    "Country": "AUD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "6.7%",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-11T23:50:00.000Z",
     "Event": "Current Account s.a",
     "Country": "JPY",
@@ -21906,6 +21780,15 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-13T15:30:00.000Z",
+    "Event": "EIA Ethanol Production",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-13T16:00:00.000Z",
     "Event": "Consumer Confidence Index",
     "Country": "CAD",
@@ -21987,12 +21870,48 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-14T08:00:00.000Z",
+    "Event": "Core Inflation Rate YoY Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-14T08:00:00.000Z",
+    "Event": "CPI Final",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "105.02",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-14T08:00:00.000Z",
+    "Event": "Inflation Rate MoM Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-0.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-14T08:00:00.000Z",
+    "Event": "Inflation Rate YoY Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "4%",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-14T10:00:00.000Z",
     "Event": "Inflation Rate MoM Final",
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-0.3%",
     "Actual": ""
   },
   {
@@ -22001,7 +21920,7 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "105.9",
     "Actual": ""
   },
   {
@@ -22010,7 +21929,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "4%",
     "Actual": ""
   },
   {
@@ -22019,7 +21938,7 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "0.2%",
     "Actual": ""
   },
   {
@@ -22028,7 +21947,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-0.2%",
     "Actual": ""
   },
   {
@@ -22209,6 +22128,366 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-14T16:30:00.000Z",
+    "Event": "4-Week Bill Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-14T16:30:00.000Z",
+    "Event": "4-Week Bill Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-14T16:30:00.000Z",
+    "Event": "4-Week Bill Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-14T21:30:00.000Z",
+    "Event": "Business NZ PMI",
+    "Country": "NZD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "54.1",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-14T23:50:00.000Z",
+    "Event": "Bond Investment by Foreigners",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-14T23:50:00.000Z",
+    "Event": "Foreign Stock Investment",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T00:01:00.000Z",
+    "Event": "Consumer Confidence Index",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:00:00.000Z",
+    "Event": "GDP 3-Month Avg",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "0.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:00:00.000Z",
+    "Event": "GDP MoM",
+    "Country": "GBP",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "0%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:00:00.000Z",
+    "Event": "GDP YoY",
+    "Country": "GBP",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:00:00.000Z",
+    "Event": "Industrial Production MoM",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "0.3%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:00:00.000Z",
+    "Event": "Industrial Production YoY",
+    "Country": "GBP",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "1.8%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:00:00.000Z",
+    "Event": "Manufacturing Production MoM",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-0.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:00:00.000Z",
+    "Event": "Manufacturing Production YoY",
+    "Country": "GBP",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "3.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:00:00.000Z",
+    "Event": "Goods Trade Balance Non-EU",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-9.77",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:00:00.000Z",
+    "Event": "Services Output MoM",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-0.1%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:00:00.000Z",
+    "Event": "Services Output YoY",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "2.5%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:00:00.000Z",
+    "Event": "Wholesale Prices MoM",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-0.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:00:00.000Z",
+    "Event": "Wholesale Prices YoY",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "8%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:45:00.000Z",
+    "Event": "Inflation Rate MoM Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-0.7%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:45:00.000Z",
+    "Event": "Consumer Price Index Final",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "102.72",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:45:00.000Z",
+    "Event": "Inflation Rate YoY Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.8%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:45:00.000Z",
+    "Event": "France-Inflation Final-Inflation Ex-Tobacco Idx",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "102.71",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T07:45:00.000Z",
+    "Event": "Inflation Rate ex Tobacco YoY Final",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "2.8%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T08:00:00.000Z",
+    "Event": "Harmonised Inflation Rate MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T08:00:00.000Z",
+    "Event": "Harmonised Inflation Rate YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T09:00:00.000Z",
+    "Event": "Balance of Trade EU",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T09:00:00.000Z",
+    "Event": "Inflation Rate ex Tobacco MoM",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T09:00:00.000Z",
+    "Event": "CPI ex Tobacco",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T09:00:00.000Z",
+    "Event": "Inflation Rate MoM Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T09:00:00.000Z",
+    "Event": "Inflation Rate YoY Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T09:00:00.000Z",
+    "Event": "Industrial Production MoM",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "0.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T09:00:00.000Z",
+    "Event": "Industrial Production YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "1.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T10:00:00.000Z",
+    "Event": "Consumer Confidence",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T10:00:00.000Z",
+    "Event": "Balance of Trade",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T11:00:00.000Z",
+    "Event": "CBI Business Optimism Index",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-27",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T11:00:00.000Z",
+    "Event": "Foreign Exchange Reserves",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "19.15K",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T11:00:00.000Z",
+    "Event": "CBI Industrial Trends Orders",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T11:00:00.000Z",
+    "Event": "Reserve Assets",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "1.71K",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-15T13:15:00.000Z",
+    "Event": "Housing Starts",
+    "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "258.4",
     "Actual": ""
   }
 ]
