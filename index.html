@@ -267,7 +267,7 @@
     <div>
       <div class="eyebrow">Forex watch</div>
       <h3>Forex Majors &amp; JPY Crosses</h3>
-      <p>Sebelum rilis <b>NO TRADE</b> — bias Forecast vs Previous hanya skenario. Harga memakai feed OANDA/TradingView dengan cross-check multi-broker; bid/ask broker FBS dipakai untuk sisi entry hanya bila bridge MT5 aktif dan segar (jika tidak, harga ditandai <b>estimasi</b> dan order diblokir). Pasca-rilis, SignalEngine menunggu 15/30/45 menit sesuai tipe event, lalu order LIMIT di pullback. Entry/SL/TP dikunci.</p>
+      <p>Sebelum rilis <b>NO TRADE</b> — bias Forecast vs Previous hanya skenario. Harga memakai feed OANDA/TradingView dengan cross-check multi-broker; bid/ask broker FBS dipakai untuk sisi entry hanya bila bridge MT5 aktif dan segar (jika tidak, harga ditandai <b>estimasi</b> dan order diblokir). Pasca-rilis, SignalEngine menunggu 15/30/45 menit sesuai tipe event, lalu order LIMIT di pullback. Entry/SL/TP dikunci. Arah kartu berasal dari engine (reaksi/kalibrasi intraday); bila arah engine berbeda dari tren D/W, kartu menampilkan peringatan eksplisit dengan arah panel Market forecast — dua panah berlawanan tidak pernah tampil tanpa konteks.</p>
     </div>
     <div class="fx-grid" id="fxGrid"></div>
   </section>
@@ -291,7 +291,7 @@
     <div>
       <div class="eyebrow">Analisa Dampak per Pair</div>
       <h3>Pair yang Terdampak Makro/Mikro</h3>
-      <p>Konteks per instrumen: katalis ±12 jam (Imp ≥ 2) dan satu <b>Risk Composite</b> (DXY/F&amp;G/regime saling berkorelasi) plus struktur 5m–15m. Bar 1m hanya dipakai untuk spike, bukan FVG/BOS. <b>Satu aturan arah</b>: SignalEngine — Actual dan reaksi harus searah; konflik = NO TRADE. Selama jeda event (15/30/45 menit) kartu menahan entry.</p>
+      <p>Konteks per instrumen: katalis ±12 jam (Imp ≥ 2) dan satu <b>Risk Composite</b> (DXY/F&amp;G/regime saling berkorelasi) plus struktur 5m–15m. Bar 1m hanya dipakai untuk spike, bukan FVG/BOS. <b>Satu aturan arah</b>: SignalEngine — Actual dan reaksi harus searah; konflik = NO TRADE. Selama jeda event (15/30/45 menit) kartu menahan entry. <b>Badge arah mengikuti objek final yang sama dengan panel Market forecast</b> (tren D/W + veto katalis), sehingga kartu tidak pernah menampilkan panah berlawanan dengan Daily/Weekly/Monthly; skor/faktor watch tetap tampil dan kandidat yang berlawanan menjadi catatan veto.</p>
     </div>
     <div class="tech-grid" id="macroImpactGrid"></div>
   </section>
@@ -1451,7 +1451,10 @@ function evaluateSignalHistory({
                     const pdBar = bars[Math.max(0, entryIdx - (bars.length > 350 ? 288 : 60))];
                     const rollG = pdBar && pdBar.c > 0 ? ((pxG - pdBar.c) / pdBar.c) * 100 : null;
                     const snapG = calibratedWatchSignal({
-                        kind, asset, event: null, now: entryMs, price: pxG, changePct: rollG,
+                        kind, asset, event: null, now: entryMs, price: pxG,
+                        // Replay historis: tanpa bar kemarin, netral (0) — jangan
+                        // jatuh ke fallback quote live di calibratedWatchSignal.
+                        changePct: Number.isFinite(rollG) ? rollG : 0,
                         bars: bars.slice(Math.max(0, entryIdx - 120), entryIdx + 1),
                         fg: null, cryptoFg: null, usdChgPct: null,
                         riskRegime: { regime: 'MIXED', score: 0 },
@@ -1536,7 +1539,9 @@ function evaluateSignalHistory({
                 event: (relevantEv && relevantEv.raw) || null,
                 now: tMs,
                 price: px,
-                changePct: rollChg,
+                // Replay historis: netral (0) bila bar kemarin tidak ada, supaya
+                // tidak terbaca sebagai "pakai perubahan live hari ini".
+                changePct: Number.isFinite(rollChg) ? rollChg : 0,
                 bars: slice,
                 fg: recentWindow && typeof SENTIMENT !== 'undefined' && SENTIMENT ? SENTIMENT.score : null,
                 cryptoFg: recentWindow && typeof SENTIMENT_CRYPTO !== 'undefined' && SENTIMENT_CRYPTO ? SENTIMENT_CRYPTO.score : null,
@@ -2657,7 +2662,18 @@ function forexSourceText(meta) {
 }
 
 function forexBoardState(now = Date.now()) {
+    // Satu sumber arah untuk peringatan: objek final panel Market forecast.
+    // Kartu tetap memakai engine (reaksi berita / kalibrasi intraday — time
+    // frame berbeda dari D/W), tetapi bila arah engine berbeda dari tren D/W
+    // kartu wajib memberi peringatan eksplisit, supaya dua panah berlawanan
+    // tidak terbaca tanpa konteks (polanya sama dengan peringatan lock di panel IPO).
+    const fc = typeof forecastState === 'function' ? forecastState(now) : null;
+    const finalDirOf = pair => {
+        const row = fc && Array.isArray(fc.items) ? fc.items.find(x => x.asset === pair) : null;
+        return row && row.htfReady && row.final && row.final.dir ? row.final.dir : null;
+    };
     const items = FOREX_PAIRS.map(pair => {
+        const finDir = finalDirOf(pair);
         const broker = brokerQuoteFor(pair, now);
         const brokerMid = broker && !broker.stale && Number.isFinite(Number(broker.bid)) && Number.isFinite(Number(broker.ask))
             ? (Number(broker.bid) + Number(broker.ask)) / 2
@@ -2735,6 +2751,8 @@ function forexBoardState(now = Date.now()) {
             levels, locked, lockedAt, missed, conflict, stopped, tpReached, basis,
             orderFilled, pnlPct, pnlPoints, pnlPips, reverseSetup,
             conf, factors, spike, modeLabel,
+            finalDir: finDir,
+            syncConflict: Boolean(dir && finDir && (dir === 'long' ? 'buy' : 'sell') !== finDir),
             source: quote && quote.source,
             tick: FOREX_TICK[pair] || null,
             crossCheckPct: quote && quote.crossCheckPct,
@@ -2809,6 +2827,10 @@ function forexBoardHtml(state) {
         }
         const statusBadge = orderStatusBadgeHtml(it, it.pair, 'forex');
         const warn = statusBadge || (it.missed ? `<div class="warning-badge">⚠️ Entry terlewat — tunggu pullback.</div>` : '');
+        const syncWarn = it.syncConflict && it.finalDir
+            ? `⚠️ Arah engine ${label} berbeda dari tren D/W — panel Market forecast menampilkan ${String(it.finalDir).toUpperCase()} (time frame berbeda: intraday vs HTF), evaluasi manual.`
+            : '';
+        const noteTxt = [it.note, syncWarn].filter(Boolean).join(' ');
         return `<div class="fx-card ${dir}">
             <div class="pair"><span>${esc(it.pair)}</span><span><span class="fx-badge ${dir}">${label}${suffix}</span>${confHtml}</span></div>
             <div class="fx-price">${fmt(rate, dec)}${fxTickHtml(it.tick)}</div>
@@ -2818,7 +2840,7 @@ function forexBoardHtml(state) {
             ${levels}
             <div class="fx-event">${it.eventLabel ? esc(it.eventLabel) : 'Tidak ada katalis aktif'}</div>
             ${factorsHtml}
-            ${it.note ? `<div class="fx-note">${esc(it.note)}${lockNote}${it.phase === 'post' && it.validUntil ? ` • valid s/d ${esc(it.validUntil)}` : ''}</div>` : ''}
+            ${noteTxt ? `<div class="fx-note">${esc(noteTxt)}${lockNote}${it.phase === 'post' && it.validUntil ? ` • valid s/d ${esc(it.validUntil)}` : ''}</div>` : ''}
         </div>`;
     }).join('');
 }
@@ -4262,6 +4284,17 @@ function macroImpactCatalyst(kind, asset, now = Date.now()) {
     return pick ? { e: pick.e, phase: newsPhase(pick.e, now) } : null;
 }
 
+// Katalis yang dipakai KARTU board (kartu forex memakai nextPairCatalyst tanpa
+// filter importance). forecastState() dan forecastShock() harus memakai katalis
+// YANG SAMA dengan kartu: kalau tidak, lean pra-rilis / reaksi pasca-rilis yang
+// tampil di kartu tidak pernah ikut veto dan dua panel bisa menampilkan arah
+// berlawanan (terukur pada data live: kartu USD/JPY SELL vs forecast BUY).
+// Untuk non-forex semua kartu juga memakai jalur nextUsdCatalyst.
+function boardCatalyst(kind, asset, now = Date.now()) {
+    if (kind === 'forex' && typeof nextPairCatalyst === 'function') return nextPairCatalyst(asset, now);
+    return typeof macroImpactCatalyst === 'function' ? macroImpactCatalyst(kind, asset, now) : null;
+}
+
 function macroImpactAnalysis(now = Date.now()) {
     const risk = typeof riskSentimentSnapshot === 'function' ? riskSentimentSnapshot() : { regime: 'MIXED', avgPct: 0 };
     const usd = typeof usdBias === 'function' ? usdBias() : null;
@@ -4293,11 +4326,28 @@ function macroImpactAnalysis(now = Date.now()) {
 }
 
 function macroImpactHtml(items, now = Date.now()) {
+    // Satu sumber arah: objek final panel Market forecast (tren D/W + veto
+    // katalis) — aturan yang sama dengan panel IPO. Kandidat watch tetap tampil
+    // sebagai pill skor + faktor; bila berlawanan ia menjadi catatan veto,
+    // sehingga kartu tidak pernah menampilkan arah berbeda dengan
+    // Daily/Weekly/Monthly (terukur: USD/JPY SELL di sini vs BUY di forecast).
+    const fc = typeof forecastState === 'function' ? forecastState(now) : null;
+    const finalOf = asset => {
+        const row = fc && Array.isArray(fc.items) ? fc.items.find(x => x.asset === asset) : null;
+        return row && row.htfReady && row.final ? row.final : null;
+    };
+    // Arah tampilan per instrumen: final bila HTF siap, kalau tidak kandidat watch.
+    const dirOf = it => {
+        const fin = finalOf(it.asset);
+        if (fin) return fin.dir || null;
+        const w = it.watch;
+        return w && w.dir === 'long' ? 'buy' : w && w.dir === 'short' ? 'sell' : null;
+    };
     const risk = items[0] && items[0].risk ? items[0].risk : { regime: 'MIXED', avgPct: 0 };
     const usd = items[0] && items[0].usd != null ? items[0].usd : null;
     const fgScore = items[0] && items[0].fg != null ? items[0].fg : null;
-    const buys = items.filter(i => i.watch && i.watch.dir === 'long').length;
-    const sells = items.filter(i => i.watch && i.watch.dir === 'short').length;
+    const buys = items.filter(i => dirOf(i) === 'buy').length;
+    const sells = items.filter(i => dirOf(i) === 'sell').length;
     const waits = items.length - buys - sells;
     const usdTxt = usd == null ? 'DXY n/a' : `DXY ${usd >= 0 ? '+' : ''}${usd.toFixed(2)}%`;
     const fgTxt = fgScore == null ? 'F&G n/a' : `F&G ${Math.round(fgScore)}`;
@@ -4309,8 +4359,19 @@ function macroImpactHtml(items, now = Date.now()) {
     </div>`;
     const cards = items.map(it => {
         const w = it.watch;
-        const dir = w && w.dir === 'long' ? 'buy' : w && w.dir === 'short' ? 'sell' : 'wait';
-        const badgeTxt = dir === 'buy' ? 'BUY' : dir === 'sell' ? 'SELL' : (w && w.modeLabel === 'FAKEOUT' ? 'FAKEOUT' : 'WAIT');
+        const cand = w && w.dir === 'long' ? 'buy' : w && w.dir === 'short' ? 'sell' : null;
+        const fin = finalOf(it.asset);
+        const dir = fin ? (fin.dir || null) : cand;
+        const conflict = Boolean(dir && cand && dir !== cand);
+        const badgeTxt = dir === 'buy' ? 'BUY' : dir === 'sell' ? 'SELL'
+            : (w && w.modeLabel === 'FAKEOUT' && !fin ? 'FAKEOUT' : 'WAIT');
+        const syncTxt = !fin
+            ? 'HTF belum tersedia — arah sementara dari kalibrasi watch, belum diverifikasi tren D/W/M.'
+            : conflict
+                ? `Kandidat ${String(cand).toUpperCase()} di-veto tren D/W — arah mengikuti panel Forecast (${String(dir || 'wait').toUpperCase()}).`
+                : dir
+                    ? `Searah tren D/W/M — sama dengan panel Forecast (${String(dir).toUpperCase()}).`
+                    : 'Tren D/W netral atau diveto katalis — final WAIT, sama dengan panel Forecast.';
         const conf = w && w.conf ? `<span class="conf-pill">${w.conf}%</span>` : '';
         const score = w && Number.isFinite(Number(w.netScore))
             ? `<span class="conf-pill" style="background:rgba(145,174,184,.14);color:var(--muted)">skor ${w.netScore >= 0 ? '+' : ''}${Number(w.netScore).toFixed(2)}</span>` : '';
@@ -4324,9 +4385,10 @@ function macroImpactHtml(items, now = Date.now()) {
         const dec = it.price > 100 ? 2 : it.price > 10 ? 3 : 5;
         const chgTxt = Number.isFinite(it.changePct) ? ` · 24h ${it.changePct >= 0 ? '+' : ''}${it.changePct.toFixed(2)}%` : '';
         const sub = `${it.price && it.price > 0 ? Number(it.price).toFixed(dec) : '—'}${chgTxt}`;
-        return `<div class="tech-card ${dir}">
+        return `<div class="tech-card ${dir || 'wait'}">
             <div class="head"><span>${esc(it.label)}</span><span class="tech-dir">${badgeTxt}${conf}${score}</span></div>
             <div class="sub">${catLine}<br>${esc(sub)}</div>
+            <div class="sub" style="margin-top:4px">${esc(syncTxt)}</div>
             ${spikeHtml}
             <div class="tech-tags">${tags}</div>
         </div>`;
@@ -4551,7 +4613,7 @@ function finalHtfAlignment(daily, weekly, monthly, desiredDir = null) {
 // nyata muncul. Faded spike dibaca sebagai pembalikan arah spike awal.
 function forecastShock(asset, kind, now = Date.now(), price = null) {
     const px = Number(price) > 0 ? Number(price) : (typeof assetPrice === 'function' ? assetPrice(kind, asset) : null);
-    const cat = typeof macroImpactCatalyst === 'function' ? macroImpactCatalyst(kind, asset, now) : null;
+    const cat = typeof boardCatalyst === 'function' ? boardCatalyst(kind, asset, now) : null;
     let newsDir = null, newsMove = null, newsLabel = '', block = null, basis = '';
     if (cat && cat.e) {
         try {
@@ -4645,8 +4707,18 @@ function forecastState(now = Date.now()) {
     const fgEff = typeof effectiveFearGreed === 'function' ? effectiveFearGreed() : null;
     const items = MACRO_IMPACT_ASSETS.map(cfg => {
         const price = typeof assetPrice === 'function' ? assetPrice(cfg.kind, cfg.asset) : null;
+        // Kandidat dihitung dengan katalis yang SAMA dengan kartu board
+        // (boardCatalyst), termasuk lean pra-rilis. Tanpa event ini veto hanya
+        // melihat kandidat polos, sementara kartu forex & panel makro
+        // menampilkan kandidat sadar-event → arah kartu SELL sementara forecast
+        // BUY (terukur pada USD/JPY, data 2026-12-16). Kandidat yang berlawanan
+        // dengan D/W hanya MENUNGGU (veto), tidak pernah membalik arah.
+        const cat = typeof boardCatalyst === 'function' ? boardCatalyst(cfg.kind, cfg.asset, now) : null;
         const sentiment = typeof calibratedWatchSignal === 'function'
-            ? calibratedWatchSignal({ kind: cfg.kind, asset: cfg.asset, now, price, scoreOnly: true })
+            ? calibratedWatchSignal({
+                kind: cfg.kind, asset: cfg.asset, now, price,
+                event: cat ? cat.e : null, scoreOnly: true
+            })
             : null;
         const shock = forecastShock(cfg.asset, cfg.kind, now, price);
         const dailyBars = HTF && HTF.pairs && HTF.pairs[cfg.asset] && HTF.pairs[cfg.asset].bars;
@@ -5476,7 +5548,13 @@ function calibratedWatchSignal({
         factors.push(`Mikro: ${emaFast && emaSlow ? (emaFast > emaSlow ? 'EMA↑' : 'EMA↓') : ''}${rsi != null ? ` RSI ${Math.round(rsi)}` : ''}`.trim());
     }
 
-    let chg = Number(changePct);
+    // Number(null) === 0: parameter changePct yang tidak diisi (null) tidak boleh
+    // terbaca sebagai "perubahan 0%" — fallback ke feed live di bawah jadi kode
+    // mati. Akibatnya panel yang tidak mengirim changePct (forecastState, gerbang
+    // skor pair, panel makro saat quote hilang) menghitung kandidat TANPA
+    // komponen perubahan harga, sementara kartu board mengirim perubahan nyata →
+    // kandidat dua panel bisa berbeda arah untuk pair yang sama.
+    let chg = (changePct === null || changePct === undefined) ? NaN : Number(changePct);
     if (!Number.isFinite(chg)) {
         if (kind === 'crypto' && typeof CRYPTO_CHANGE !== 'undefined') chg = Number(CRYPTO_CHANGE[asset]);
         else if (kind === 'index' && typeof INDEX_CHANGE !== 'undefined') chg = Number(INDEX_CHANGE[asset]);

@@ -32,6 +32,8 @@ function createTestSandbox() {
   elements.set('#ipoBody', makeEl('ipoBody'));
   elements.set('#macroBody', makeEl('macroBody'));
   elements.set('#forecastGrid', makeEl('forecastGrid'));
+  elements.set('#macroImpactGrid', makeEl('macroImpactGrid'));
+  elements.set('#fxGrid', makeEl('fxGrid'));
 
   const sandbox = {
     document: {
@@ -318,4 +320,119 @@ test('ipoSentimentBias: feed Fear & Greed yang gagal tidak dianggap Extreme Fear
   const bias = vm.runInContext('_biasNoFg', ctx);
   assert.equal(bias, 0,
     'Number(null) === 0 dulu membuat F&G hilang terbaca skor 0 (<=25) dan menekan bias -0.6 tanpa data');
+});
+
+// ── Regresi: satu sumber arah lintas panel (Forex & Macro Impact) ──────────────
+// Keluhan nyata (data live 2026-12-16): panel Macro Impact menampilkan USD/JPY
+// SELL sementara panel Market forecast menampilkan BUY. Akarnya lean pra-rilis
+// masuk ke kandidat kartu tetapi tidak dihitung sama oleh forecastState.
+
+function eurusdTrendBars() {
+  // 300 bar harian downtrend → EMA/RSI vote D/W = SELL (butuh slow+15 bar).
+  const rows = [];
+  for (let i = 0; i < 300; i++) {
+    const t = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10);
+    const c = 1.1 - i * 0.0005;
+    rows.push({ t, o: c + 0.001, h: c + 0.002, l: c - 0.002, c });
+  }
+  return rows;
+}
+
+const WATCH_STUB_BUY = `
+  calibratedWatchSignal = () => ({
+    dir: 'long', candidateDir: 'long', basis: 'watch-calibrated',
+    conf: 70, netScore: 1.2, aligned: 3, macroScore: 0.6, fgScore: 0,
+    microScore: 0.4, spikeScore: 0.2, modeLabel: 'WATCH',
+    note: 'Kalibrasi Watch BUY',
+    factors: ['RISK-OFF', 'DXY -0.20%', 'Mikro: EMA↑ RSI 58'],
+    spike: { state: 'NONE', dir: null, fadedDir: null, label: 'Normal' }
+  });
+`;
+
+test('calibratedWatchSignal: changePct kosong membaca feed live, bukan 0%', () => {
+  const { ctx } = createTestSandbox();
+
+  vm.runInContext(`
+    FOREX_QUOTES = { 'EUR/USD': { price: 1.05, changePct: -0.5 } };
+    assetPrice = () => 1.05;
+    assetBars = () => [];
+    // Tanpa changePct (null) → wajib jatuh ke feed live FOREX_QUOTES.
+    var snapFallback = calibratedWatchSignal({
+      kind: 'forex', asset: 'EUR/USD', now: Date.now(), price: 1.05, scoreOnly: true
+    });
+    // changePct eksplisit 0 → netral, TIDAK membaca feed live.
+    var snapExplicit = calibratedWatchSignal({
+      kind: 'forex', asset: 'EUR/USD', now: Date.now(), price: 1.05, changePct: 0, scoreOnly: true
+    });
+  `, ctx);
+
+  const fallback = vm.runInContext('snapFallback', ctx);
+  const explicit = vm.runInContext('snapExplicit', ctx);
+
+  assert.ok(fallback.factors.some(f => f.startsWith('24h/Day')),
+    'changePct null harus membaca perubahan live dari FOREX_QUOTES — dulu Number(null) === 0 membuat fallback jadi kode mati');
+  assert.ok(!explicit.factors.some(f => f.startsWith('24h/Day')),
+    'changePct eksplisit 0 harus netral dan tidak boleh menarik angka dari feed live');
+  assert.ok(Number(fallback.netScore) < Number(explicit.netScore),
+    'perubahan live -0.5% harus menurunkan skor (−0.45) dibanding input 0 yang netral');
+});
+
+test('Panel Macro Impact tidak boleh berbeda arah dengan panel Forecast (D/W/M)', () => {
+  const { ctx, elements } = createTestSandbox();
+  const rows = eurusdTrendBars();
+
+  vm.runInContext(`
+    HTF = { asOf: '2026-10-27', pairs: { 'EUR/USD': { symbol: 'EURUSD=X', bars: ${JSON.stringify(rows)} } } };
+    FOREX_QUOTES = { 'EUR/USD': { price: 0.9505, changePct: -0.2 } };
+    // Kandidat watch sengaja dibuat berlawanan (BUY) untuk membuktikan badge
+    // mengikuti objek final, bukan kandidat.
+    ${WATCH_STUB_BUY}
+    renderMacroImpact();
+  `, ctx);
+
+  const html = elements.get('#macroImpactGrid').innerHTML;
+  const finalDir = vm.runInContext(
+    `forecastState(Date.now()).items.find(x => x.asset === 'EUR/USD').final.dir`, ctx);
+  assert.equal(finalDir, 'sell', 'D/W downtrend EUR/USD harus menghasilkan final SELL');
+
+  const labelAt = html.indexOf('<span>EUR/USD</span>');
+  assert.ok(labelAt > 0, 'kartu EUR/USD harus dirender di panel Macro Impact');
+  const start = html.lastIndexOf('tech-card', labelAt);
+  const next = html.indexOf('tech-card', labelAt + 1);
+  const card = html.slice(start, next === -1 ? labelAt + 900 : next);
+
+  assert.match(card, /tech-card sell/,
+    'badge EUR/USD harus SELL — sama dengan Daily/Weekly/Monthly, bukan BUY dari kandidat');
+  assert.ok(card.includes('di-veto tren D/W'),
+    'kandidat BUY yang berlawanan harus tampil sebagai catatan veto, bukan arah');
+});
+
+test('Kartu Forex memperingatkan bila arah engine berbeda dari tren D/W', () => {
+  const { ctx, elements } = createTestSandbox();
+  const rows = eurusdTrendBars();
+
+  vm.runInContext(`
+    HTF = { asOf: '2026-10-27', pairs: { 'EUR/USD': { symbol: 'EURUSD=X', bars: ${JSON.stringify(rows)} } } };
+    FOREX_QUOTES = { 'EUR/USD': { price: 0.9505, changePct: -0.2 } };
+    // Engine intraday memberi BUY sementara tren D/W EUR/USD jelas SELL.
+    ${WATCH_STUB_BUY}
+    renderForexBoard();
+  `, ctx);
+
+  const state = vm.runInContext('forexBoardState(Date.now())', ctx);
+  const it = state.items.find(x => x.pair === 'EUR/USD');
+  assert.equal(it.finalDir, 'sell', 'final EUR/USD harus SELL dari tren D/W');
+  assert.equal(it.syncConflict, true, 'arah engine BUY vs final SELL harus ditandai konflik');
+
+  const html = elements.get('#fxGrid').innerHTML;
+  const start = html.indexOf('<span>EUR/USD</span>');
+  assert.ok(start > 0, 'kartu EUR/USD harus dirender di panel Forex');
+  const card = html.slice(start, html.indexOf('fx-card', start + 1) === -1 ? start + 1500 : html.indexOf('fx-card', start + 1));
+
+  assert.ok(html.includes('fx-badge buy'),
+    'kartu tetap memakai arah engine (time frame intraday), tidak disembunyikan');
+  assert.ok(card.includes('berbeda dari tren D/W'),
+    'kartu wajib menampilkan peringatan eksplisit saat arah engine ≠ final');
+  assert.ok(card.includes('menampilkan SELL'),
+    'peringatan harus menyebut arah panel Market forecast (SELL)');
 });
