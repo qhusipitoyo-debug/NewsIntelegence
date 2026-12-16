@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-16T11:48:54.112Z",
+ "generatedAt": "2026-12-16T12:14:50.524Z",
  "windowDays": 60,
  "range": "60d",
  "sourceLabel": "Backtest Yahoo 60d (5m OHLC + Kalender Rilis)",
  "rangeStart": 1790204400000,
- "rangeEnd": 1797421500000,
+ "rangeEnd": 1797423000000,
  "method": "Engine-only post-release (SignalEngine): reaksi Actual+price searah, wait event-spesifik, z tiers, struktur 5m/15m, anti-chase, spread & SL filter, BE +0.1R, TP1/TP2, satu order per event. Isi LIMIT semantik benar (harga menyentuh level, TTL orderTtlMin), pairGate OFF (negatif pada walk-forward 60 hari), sesi UTC 07-21 + cooldown 45 menit. Watch terpisah; NOFILL bukan trade; early confirm OFF.",
  "overall": {
   "total": 35,
