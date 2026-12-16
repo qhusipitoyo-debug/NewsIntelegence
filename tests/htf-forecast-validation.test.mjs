@@ -436,3 +436,73 @@ test('Kartu Forex memperingatkan bila arah engine berbeda dari tren D/W', () => 
   assert.ok(card.includes('menampilkan SELL'),
     'peringatan harus menyebut arah panel Market forecast (SELL)');
 });
+
+// ── Regresi: data/htf.json gagal dimuat → panel forecast jangan menyesatkan ────
+// Keluhan nyata: di laman #forecastBoard kartu XAU/USD menampilkan
+// "Data daily kurang (0/65 bar)" untuk D/W/M. Penyebabnya HTF = null karena
+// fetch data/htf.json gagal/belum selesai — beban 2,5 MB yang hanya ditarik
+// SEKALI saat boot, tanpa percobaan ulang.
+test('Panel forecast: HTF belum termuat ≠ "data harian kurang"', () => {
+  const { ctx, elements } = createTestSandbox();
+
+  vm.runInContext(`
+    HTF = null;
+    renderForecastBoard();
+  `, ctx);
+
+  const xau = vm.runInContext(
+    `forecastState(Date.now()).items.find(x => x.asset === 'XAU/USD')`, ctx);
+  assert.equal(xau.htfReady, false, 'tanpa HTF, htfReady harus false');
+  assert.equal(xau.final.dir, null, 'tanpa HTF final harus WAIT');
+  assert.match(xau.final.reason, /HTF belum termuat/,
+    'alasan final harus menyebut muat data, bukan "HTF netral"');
+  assert.equal(xau.finalLevels, null, 'WAIT tidak boleh punya Final target');
+  assert.equal(xau.tfs.daily.levels, null,
+    'target TF tidak boleh diisi dari kandidat sentimen saat HTF kosong');
+
+  const html = elements.get('#forecastGrid').innerHTML;
+  assert.ok(html.includes('HTF belum termuat — menarik ulang otomatis'),
+    'banner status HTF harus tampil di ringkasan');
+  assert.ok(!html.includes('Data daily kurang') && !html.includes('Data weekly kurang')
+    && !html.includes('Data monthly kurang'),
+    'pesan "Data … kurang (0/N bar)" tidak boleh muncul saat file HTF memang belum ditarik');
+  assert.ok(html.includes('HTF belum termuat — data/htf.json belum ditarik, bukan data kurang'),
+    'setiap kotak TF harus menjelaskan kondisi sebenarnya');
+});
+
+test('loadHtf: kegagalan jaringan dicoba ulang sampai data masuk', async () => {
+  const { ctx } = createTestSandbox();
+
+  // Biarkan loadHtf() saat boot (fetch sandbox selalu gagal) selesai dulu.
+  await new Promise(r => setImmediate(r));
+  await new Promise(r => setImmediate(r));
+
+  vm.runInContext(`
+    htfAttempt = 0; htfRetryTimer = null; htfRetryRun = null; HTF = null;
+    var htfCalls = 0, htfQueue = [];
+    setTimeout = (fn) => { htfQueue.push(fn); return htfQueue.length; };
+    fetch = () => {
+      htfCalls += 1;
+      if (htfCalls < 3) return Promise.reject(new Error('jaringan gagal'));
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({
+        pairs: { 'XAU/USD': { symbol: 'GC=F', bars: [{ t: '2026-01-01', o: 1, h: 1, l: 1, c: 1 }] } }
+      }) });
+    };
+  `, ctx);
+
+  await vm.runInContext('loadHtf()', ctx);
+  assert.equal(vm.runInContext('htfCalls', ctx), 1, 'percobaan pertama memang gagal');
+  assert.equal(vm.runInContext('HTF', ctx), null, 'HTF masih kosong setelah kegagalan pertama');
+  assert.equal(vm.runInContext('htfQueue.length', ctx), 1,
+    'kegagalan harus menjadwalkan percobaan ulang (dulu: diam selamanya)');
+
+  vm.runInContext('htfQueue.shift()()', ctx);
+  await vm.runInContext('htfRetryRun', ctx);
+  assert.equal(vm.runInContext('htfCalls', ctx), 2, 'percobaan ulang pertama benar-benar dijalankan');
+
+  vm.runInContext('htfQueue.shift()()', ctx);
+  await vm.runInContext('htfRetryRun', ctx);
+  assert.ok(vm.runInContext('HTF !== null', ctx), 'HTF harus terisi setelah percobaan ulang berhasil');
+  assert.equal(vm.runInContext('htfAttempt', ctx), 0, 'penghitung percobaan direset setelah sukses');
+  assert.equal(vm.runInContext('htfQueue.length', ctx), 0, 'tidak ada percobaan ulang tersisa setelah sukses');
+});

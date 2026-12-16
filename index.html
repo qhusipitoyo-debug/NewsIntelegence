@@ -4416,6 +4416,10 @@ function renderMacroImpact() {
 // teks block tidak boleh hanya menjadi hiasan sementara alignment lolos.
 // ═════════════════════════════════════════════════════════════════════════════
 let HTF = null;
+// Status pencarian data/htf.json: percobaan ulang berjenjang saat fetch gagal
+// (lihat loadHtf) supaya panel forecast tidak kosong selamanya karena satu
+// kegagalan jaringan.
+let htfAttempt = 0, htfRetryTimer = null, htfRetryRun = null;
 const HTF_TFS = ['daily', 'weekly', 'monthly'];
 const MIN_HTF_BARS = { daily: 65, weekly: 35, monthly: 30 };
 const HTF_CFG = {
@@ -4722,24 +4726,31 @@ function forecastState(now = Date.now()) {
             : null;
         const shock = forecastShock(cfg.asset, cfg.kind, now, price);
         const dailyBars = HTF && HTF.pairs && HTF.pairs[cfg.asset] && HTF.pairs[cfg.asset].bars;
+        // HTF belum termuat (fetch data/htf.json gagal/belum selesai) = BUKAN
+        // "data kurang". Tanpa pembeda ini kartu menampilkan "Data daily kurang
+        // (0/65 bar)" yang menyesatkan, dan target bisa terhitung dari kandidat
+        // sentimen padahal TF-nya sendiri WAIT.
+        const htfReady = Array.isArray(dailyBars) && dailyBars.length > 0;
         const desired = shock.block ? null : fcNormDir(shock.dir || (sentiment && sentiment.candidateDir) || null);
         const tfs = {};
         HTF_TFS.forEach(tf => {
             const v = htfDirection(dailyBars, tf, price, { kind: cfg.kind, now });
-            v.levels = forecastTargets(cfg.asset, cfg.kind, tf, v, price, v.dir || desired, shock);
+            v.levels = htfReady ? forecastTargets(cfg.asset, cfg.kind, tf, v, price, v.dir || desired, shock) : null;
             tfs[tf] = v;
         });
         // Veto HTF hanya dari reaksi NEWS terkonfirmasi. Spike 1 menit / skor
         // sentimen mikro beda skala waktu dengan D/W/M — hanya melebarkan target.
         const vetoDir = shock && shock.source === 'news' ? fcNormDir(shock.dir) : null;
         // Guard keras: teks "tunggu 15 menit" harus benar-benar mengunci final.
-        const final = shock.block
-            ? { dir: null, aligned: null, reason: shock.block + ' Final WAIT — konfirmasi 15 menit belum selesai.' }
-            : finalHtfAlignment(tfs.daily, tfs.weekly, tfs.monthly, vetoDir);
+        const final = !htfReady
+            ? { dir: null, aligned: null, reason: 'Data HTF belum termuat (data/htf.json) — arah D/W/M belum bisa dihitung; ini masalah muat data, bukan data harian yang kurang.' }
+            : shock.block
+                ? { dir: null, aligned: null, reason: shock.block + ' Final WAIT — konfirmasi 15 menit belum selesai.' }
+                : finalHtfAlignment(tfs.daily, tfs.weekly, tfs.monthly, vetoDir);
         return {
             ...cfg, price, sentiment, shock, tfs, final,
             finalLevels: final.dir ? forecastTargets(cfg.asset, cfg.kind, 'daily', tfs.daily, price, final.dir, shock) : null,
-            htfReady: Array.isArray(dailyBars) && dailyBars.length > 0
+            htfReady
         };
     });
     const state = {
@@ -4770,6 +4781,7 @@ function forecastHtml(state) {
         <span class="fx-badge sell">↓ ${c.sell} ALIGNED SELL</span>
         <span class="fx-badge wait">■ ${c.wait} WAIT</span>
         ${(() => { const t = Date.parse(state.asOf); const age = Number.isFinite(t) ? (Date.now() - t) / 86400000 : null; return age !== null && age > 3 ? `<span class="fx-badge wait">⚠ HTF basi ${Math.floor(age)} hari</span>` : ''; })()}
+        ${state.asOf ? '' : '<span class="fx-badge wait">⏳ HTF belum termuat — menarik ulang otomatis</span>'}
         <span class="watch-factors">${esc(state.asOf ? 'HTF ' + state.asOf : 'HTF menunggu data')} · ${esc(state.risk && state.risk.label ? state.risk.label : 'RISK n/a')} · ${esc(state.fg)}</span>
     </div>`;
     const cards = state.items.map(it => {
@@ -4782,15 +4794,26 @@ function forecastHtml(state) {
             : '';
         const tfs = HTF_TFS.map(tf => {
             const v = it.tfs[tf];
-            const targetDir = it.shock.block ? null : (v.dir || fcNormDir(it.shock.dir || (it.sentiment && it.sentiment.candidateDir)));
+            // HTF belum termuat: jangan menampilkan "Data … kurang (0/N bar)" —
+            // itu membaca sebagai data harian tidak lengkap, padahal file-nya
+            // memang belum ditarik. Arah & target juga ditahan, bukan diisi
+            // dari kandidat sentimen.
+            const noHtf = !it.htfReady;
+            const targetDir = noHtf || it.shock.block ? null : (v.dir || fcNormDir(it.shock.dir || (it.sentiment && it.sentiment.candidateDir)));
             const cls = targetDir === 'buy' ? 'buy' : targetDir === 'sell' ? 'sell' : 'wait';
-            const lv = v.levels;
-            const dirTxt = v.dir === 'buy' ? '↑ BUY' : v.dir === 'sell' ? '↓ SELL' : 'WAIT';
+            const lv = noHtf ? null : v.levels;
+            const dirTxt = noHtf ? '—' : v.dir === 'buy' ? '↑ BUY' : v.dir === 'sell' ? '↓ SELL' : 'WAIT';
+            const subTxt = noHtf
+                ? 'HTF belum termuat — data/htf.json belum ditarik, bukan data kurang'
+                : (lv ? `Entry ${fcFmt(lv.entry, it.price)} · SL ${fcFmt(lv.sl, it.price)}` : (v.reason || 'Data belum cukup'));
+            const metaTxt = noHtf
+                ? 'Percobaan ulang otomatis berjalan — klik Refresh bila lama'
+                : (v.notes && v.notes.length ? esc(v.notes.join(' · ')) : 'Konfluensi netral');
             return `<div class="fc-tf ${cls}">
-                <div class="fc-tf-head"><b>${HTF_CFG[tf].label}</b><span>${dirTxt}${v.dir ? '' : ' · skenario'}</span></div>
+                <div class="fc-tf-head"><b>${HTF_CFG[tf].label}</b><span>${dirTxt}${!noHtf && !v.dir ? ' · skenario' : ''}</span></div>
                 <div class="fc-tf-price">${lv ? `Target ${fcFmt(lv.tp, it.price)}${lv.illustrative ? ' <small>ilustrasi</small>' : ''}` : 'Target —'}</div>
-                <div class="fc-tf-sub">${lv ? `Entry ${fcFmt(lv.entry, it.price)} · SL ${fcFmt(lv.sl, it.price)}` : (v.reason || 'Data belum cukup')}</div>
-                <div class="fc-tf-meta">${v.notes && v.notes.length ? esc(v.notes.join(' · ')) : 'Konfluensi netral'}${lv && lv.shockBoost > 0 ? ` · news/spike +${lv.shockBoost.toFixed(2)}` : ''}</div>
+                <div class="fc-tf-sub">${subTxt}</div>
+                <div class="fc-tf-meta">${metaTxt}${lv && lv.shockBoost > 0 ? ` · news/spike +${lv.shockBoost.toFixed(2)}` : ''}</div>
             </div>`;
         }).join('');
         const finalTxt = it.finalLevels
@@ -4816,13 +4839,21 @@ function renderForecastBoard() {
     grid.innerHTML = forecastHtml(forecastState());
 }
 
-async function loadHtf() {
+async function loadHtf(manual = false) {
+    if (manual) htfAttempt = 0;
+    let failed = false;
     try {
         const r = await fetch(`data/htf.json?v=${Date.now()}`, { cache: 'no-store' });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const j = await r.json();
-        if (j && j.pairs && Object.keys(j.pairs).length) HTF = j;
+        if (j && j.pairs && Object.keys(j.pairs).length) {
+            HTF = j;
+            htfAttempt = 0;
+        } else {
+            throw new Error('payload kosong');
+        }
     } catch (e) {
+        failed = true;
         console.log('Data HTF gagal dimuat', e.message || e);
     }
     // HTF hanya dipakai panel forecast & panel IPO — cukup gambar ulang dua panel
@@ -4830,6 +4861,31 @@ async function loadHtf() {
     // kalender (dan memicu analisis berat) tiap kali data HTF di-refresh.
     renderForecastBoard();
     if (typeof renderIpoBoard === 'function') renderIpoBoard();
+
+    // htf.json ~2,5 MB. Dulu dipanggil TEPAT SATU KALI saat boot: satu kegagalan
+    // jaringan membuat panel forecast kosong selamanya sampai user klik Refresh,
+    // dan yang tampil "Data daily kurang (0/65 bar)" seolah-olah data memang
+    // kurang. Sekarang dicoba ulang berjenjang sampai data masuk.
+    if (failed && !HTF) {
+        htfAttempt += 1;
+        if (htfAttempt <= 5 && !htfRetryTimer) {
+            const delay = Math.min(15000, 1500 * htfAttempt);
+            htfRetryTimer = setTimeout(() => {
+                htfRetryTimer = null;
+                htfRetryRun = loadHtf();
+            }, delay);
+        }
+    }
+}
+
+// Jaringan pulih atau tab aktif kembali → tarik ulang HTF bila masih kosong.
+if (typeof window.addEventListener === 'function') {
+    window.addEventListener('online', () => { if (!HTF) loadHtf(true); });
+}
+if (typeof document.addEventListener === 'function') {
+    document.addEventListener('visibilitychange', () => {
+        if (!HTF && typeof document.visibilityState === 'string' && document.visibilityState === 'visible') loadHtf(true);
+    });
 }
 
 // ─── IPO WATCH · Anthropic Sentiment Impact ─────────────────────────────────────────────────────────────────
@@ -7456,7 +7512,7 @@ document.querySelector('.filters').addEventListener('click', ev => {
     renderNow();
 });
 
-$('#refresh').onclick = () => { load(); loadBrokerForex(); loadForex(); loadUsdSek(); loadCrypto(); loadIndices(); loadPreNews(); loadReaction(); loadMarkets(); loadHistoryBars(); loadBacktestStats(); loadLiveBarsFallback(true); loadTradeStats(); renderTradeStats(); loadSentiment(); loadHtf(); };
+$('#refresh').onclick = () => { load(); loadBrokerForex(); loadForex(); loadUsdSek(); loadCrypto(); loadIndices(); loadPreNews(); loadReaction(); loadMarkets(); loadHistoryBars(); loadBacktestStats(); loadLiveBarsFallback(true); loadTradeStats(); renderTradeStats(); loadSentiment(); loadHtf(true); };
 renderGoldBoard();
 renderCryptoBoard();
 renderForexBoard();
