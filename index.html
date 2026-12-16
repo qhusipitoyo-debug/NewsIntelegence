@@ -299,7 +299,7 @@
     <div>
       <div class="eyebrow">Risk Composite</div>
       <h3>Risk Composite &amp; Konteks IPO Anthropic</h3>
-      <p>Ini bukan skor IPO: angkanya adalah <b>Risk Composite</b> dari regime risk, F&amp;G, dan DXY — input yang sama dengan panel lain, jadi tidak menambah konfirmasi independen. Konteks IPO Anthropic hanya narasi, bukan pendorong sinyal.</p>
+      <p>Ini bukan skor IPO: angkanya adalah <b>Risk Composite</b> dari regime risk, F&amp;G, dan DXY — input yang sama dengan panel lain, jadi tidak menambah konfirmasi independen. Konteks IPO Anthropic hanya narasi, bukan pendorong sinyal. <b>Arah kartu mengikuti objek final yang sama dengan panel Market forecast</b> (tren D/W + veto katalis), sehingga arah "Dampak IPO" tidak pernah berbeda dengan Daily/Weekly/Monthly; kandidat sentimen yang berlawanan hanya ditampilkan sebagai catatan veto.</p>
     </div>
     <div class="macro-body" id="ipoBody"></div>
   </section>
@@ -4512,24 +4512,37 @@ function fcNormDir(d) {
 }
 
 function finalHtfAlignment(daily, weekly, monthly, desiredDir = null) {
-    const d = daily && daily.dir;
-    const w = weekly && weekly.dir;
-    const m = monthly && monthly.dir;
-    const dirs = [d, w, m];
-    const txt = dirs.map(x => x === 'buy' ? 'B' : x === 'sell' ? 'S' : 'W').join('/');
+    // 'wait' (netral / data kurang) BUKAN arah: tanpa normalisasi ini D/W yang
+    // sama-sama 'wait' lolos sebagai "aligned", lalu final.dir = 'wait' (truthy)
+    // dipakai forecastTargets() yang mengartikannya SELL — kartu menampilkan
+    // badge WAIT tetapi Final target arah jual, dan item tidak masuk hitungan
+    // counts.wait (ringkasan 0/0/0). 'wait' dinormalkan jadi null.
+    const norm = v => (v === 'buy' || v === 'sell') ? v : null;
+    const raw = [daily && daily.dir, weekly && weekly.dir, monthly && monthly.dir];
+    const [d, w, m] = raw.map(norm);
+    const txt = raw.map(x => x === 'buy' ? 'B' : x === 'sell' ? 'S' : 'W').join('/');
     // D/W/M berasal dari SATU seri harga: bukan tiga suara independen.
     // Monthly hanya konteks; HTF dipakai sebagai VETO arah (news/reaksi yang
     // berlawanan membuat final WAIT), bukan pemicu dan bukan pembalik arah.
-    const mNote = m ? `Monthly ${m.toUpperCase()} = konteks` : 'Monthly belum tersedia';
+    // desiredDir boleh string atau array (mis. arah katalis + kandidat IPO).
+    const mNote = m ? `Monthly ${m.toUpperCase()} = konteks`
+        : raw[2] === 'wait' ? 'Monthly WAIT = konteks'
+            : 'Monthly belum tersedia';
+    const wants = (Array.isArray(desiredDir) ? desiredDir : (desiredDir ? [desiredDir] : []))
+        .filter(x => x === 'buy' || x === 'sell');
 
     if (d && w && d === w) {
-        if (desiredDir && desiredDir !== d) {
-            return { dir: null, aligned: d, reason: `HTF ${d.toUpperCase()} vs katalis ${desiredDir.toUpperCase()} (D/W = ${d}/${w}, ${txt}; ${mNote}) — final WAIT sampai searah` };
+        const clash = wants.find(x => x !== d);
+        if (clash) {
+            return { dir: null, aligned: d, reason: `HTF ${d.toUpperCase()} vs katalis ${clash.toUpperCase()} (D/W = ${d}/${w}, ${txt}; ${mNote}) — final WAIT sampai searah` };
         }
         return { dir: d, aligned: d, reason: `D/W aligned ${d.toUpperCase()} (${txt}) • ${mNote}, bukan suara independen` };
     }
     if (d && w && d !== w) {
         return { dir: null, aligned: null, reason: `D/W konflik (${txt}) — ${mNote}; final WAIT` };
+    }
+    if (!d && !w) {
+        return { dir: null, aligned: null, reason: `HTF netral (${txt}) — ${mNote}; final WAIT` };
     }
     return { dir: null, aligned: null, reason: `HTF belum aligned (${txt}) — ${mNote}; final WAIT` };
 }
@@ -4740,10 +4753,11 @@ async function loadHtf() {
     } catch (e) {
         console.log('Data HTF gagal dimuat', e.message || e);
     }
-    // HTF hanya dipakai panel forecast — cukup gambar ulang panel itu saja.
-    // Memanggil scheduleRender() di sini akan menggambar ulang seluruh kalender
-    // (dan memicu analisis berat) tiap kali data HTF di-refresh.
+    // HTF hanya dipakai panel forecast & panel IPO — cukup gambar ulang dua panel
+    // itu saja. Memanggil scheduleRender() di sini akan menggambar ulang seluruh
+    // kalender (dan memicu analisis berat) tiap kali data HTF di-refresh.
     renderForecastBoard();
+    if (typeof renderIpoBoard === 'function') renderIpoBoard();
 }
 
 // ─── IPO WATCH · Anthropic Sentiment Impact ─────────────────────────────────────────────────────────────────
@@ -4751,58 +4765,99 @@ async function loadHtf() {
 // Blend: rezim risk + Fear & Greed ekstrem + DXY sintetis (sumber sentimen
 // pasar yang dipakai board makro). Skor ini = alat kalibrasi; arah akhir tetap
 // dari feed/reaksi aktual pasca-rilis.
+//
+// SINKRONISASI DENGAN PANEL MARKET FORECAST: kandidat arah sentimen di sini
+// BUKAN arah final. Panel IPO membaca objek `final` yang SAMA dengan
+// forecastState() (arah D/W + veto katalis), sehingga "Dampak IPO" tidak bisa
+// lagi menampilkan BUY saat Daily/Weekly/Monthly menampilkan SELL. Kandidat
+// yang berlawanan hanya muncul sebagai catatan veto, dan lock baru tidak dibuat
+// saat konflik (lock lama tetap ditampilkan dengan peringatan). Bila data HTF
+// belum ada, panel jatuh ke kandidat sentimen dan ditandai "belum diverifikasi
+// tren" — pada kondisi itu panel forecast juga menampilkan WAIT.
+function ipoSentimentBias() {
+    const risk = typeof riskSentimentSnapshot === 'function' ? riskSentimentSnapshot() : { regime: 'MIXED' };
+    const fgEff = typeof effectiveFearGreed === 'function' ? effectiveFearGreed() : null;
+    const usd = typeof usdBias === 'function' ? usdBias() : null;
+    let bias = 0;
+    if (risk.regime === 'RISK-OFF') bias -= 1;
+    else if (risk.regime === 'RISK-ON') bias += 1;
+    // Hanya skor F&G yang benar-benar ada. Number(null) === 0 membuat feed F&G
+    // yang gagal dimuat terbaca "Extreme Fear" (0 <= 25) dan menekan bias -0.6
+    // tanpa dasar — arah IPO lompat hanya karena satu feed gagal.
+    const rawFg = fgEff ? fgEff.primaryScore : null;
+    const fgn = (rawFg === null || rawFg === undefined) ? NaN : Number(rawFg);
+    if (Number.isFinite(fgn)) { if (fgn <= 25) bias -= 0.6; else if (fgn >= 75) bias += 0.6; }
+    const usdChg = usd ? Number(usd.changePct) : NaN;
+    const usdMlemah = !Number.isFinite(usdChg) || usdChg <= -0.08;
+    if (!usdMlemah) bias -= 0.5;
+    return { bias, risk, fg: fgEff, usd };
+}
+
+// Bobot arah kandidat IPO per aset (XAU terbalik: risk-on menekan emas).
+const IPO_ASSET_MULT = { 'XAU/USD': -0.8, 'US500': 0.75, 'BTC/USD': 0.65 };
+
 function renderIpoBoard() {
     const body = $('#ipoBody');
     if (!body) return;
-    const risk = riskSentimentSnapshot();
-    const usd = usdBias();
-    const fgEff = effectiveFearGreed();
-    const fgScore = fgEff ? fgEff.primaryScore : null;
-    let ipoBias = 0;
-    if (risk.regime === 'RISK-OFF') ipoBias -= 1;
-    else if (risk.regime === 'RISK-ON') ipoBias += 1;
-    const fgn = Number(fgScore);
-    if (Number.isFinite(fgn)) { if (fgn <= 25) ipoBias -= 0.6; else if (fgn >= 75) ipoBias += 0.6; }
-    const usdMlemah = !usd || !Number.isFinite(usd.changePct) || usd.changePct <= -0.08;
-    if (!usdMlemah) ipoBias -= 0.5;
-    const dirOf = v => (v > 0.25 ? 'buy' : v < -0.25 ? 'sell' : 'wait');
+    const now = Date.now();
+    const { bias } = ipoSentimentBias();
+    // Satu sumber arah: forecastState() sudah menghitung D/W/M + veto katalis.
+    const fc = typeof forecastState === 'function' ? forecastState(now) : null;
     const cards = [
-        { h: 'XAU/USD (Gold) · Dampak IPO', kind: 'gold', asset: 'XAU/USD', v: -ipoBias * 0.8, note: 'Rotasi Safe-Haven vs Risk: Emas tertekan saat euforia Risk-On IPO, didukung saat Risk-Off.' },
-        { h: 'US500 (Index) · Dampak IPO', kind: 'index', asset: 'US500', v: ipoBias * 0.75, note: 'Ekuitas & AI bereaksi langsung terhadap risk appetite sentimen IPO Anthropic.' },
-        { h: 'BTC/USD (Crypto) · Dampak IPO', kind: 'crypto', asset: 'BTC/USD', v: ipoBias * 0.65, note: 'Aset berisiko & kripto mengikuti likuiditas spekulatif IPO.' }
+        { h: 'XAU/USD (Gold) · Dampak IPO', kind: 'gold', asset: 'XAU/USD', note: 'Rotasi Safe-Haven vs Risk: Emas tertekan saat euforia Risk-On IPO, didukung saat Risk-Off.' },
+        { h: 'US500 (Index) · Dampak IPO', kind: 'index', asset: 'US500', note: 'Ekuitas & AI bereaksi langsung terhadap risk appetite sentimen IPO Anthropic.' },
+        { h: 'BTC/USD (Crypto) · Dampak IPO', kind: 'crypto', asset: 'BTC/USD', note: 'Aset berisiko & kripto mengikuti likuiditas spekulatif IPO.' }
     ];
     let html = '';
-    const now = Date.now();
     for (const c of cards) {
-        const candDir = dirOf(c.v);
+        const v = bias * (IPO_ASSET_MULT[c.asset] || 0);
+        const candDir = v > 0.25 ? 'buy' : v < -0.25 ? 'sell' : null;
+        const item = fc && Array.isArray(fc.items) ? fc.items.find(x => x.asset === c.asset) : null;
+        const htfReady = Boolean(item && item.htfReady);
+        // Arah tampilan = arah final panel Forecast (sinkron). Tanpa HTF: kandidat.
+        const dir = htfReady ? (item.final && item.final.dir ? item.final.dir : null) : candDir;
+        const conflict = Boolean(dir && candDir && dir !== candDir);
+        const cls = dir || 'wait';
+        const act = dir === 'buy' ? 'BUY' : dir === 'sell' ? 'SELL' : 'WAIT';
+
         let lv = null;
-        if (candDir === 'buy' || candDir === 'sell') {
+        if (dir || candDir) {
             // Event sintetis bertanggal stabil (00:00 UTC) → kunci level tidak
             // berubah tiap render. Entry/SL/TP tidak lagi mengambang mengikuti
             // harga live; memakai lock yang sama dengan board Gold/Crypto/Index/Forex.
+            // Saat veto/konflik arah dikirim null: resolveSignalLevels hanya membaca
+            // lock lama, tidak membuat order baru arah yang sedang diveto.
             const ev = syntheticWatchEvent(c.asset, now);
             ev.Event = 'IPO Anthropic';
+            const sigDir = dir && !conflict ? (dir === 'buy' ? 'long' : 'short') : null;
             const sig = {
-                dir: candDir === 'buy' ? 'long' : 'short', phase: 'watch', basis: 'ipo-watch',
-                movePct: Math.abs(c.v) * 25, conf: 78
+                dir: sigDir, phase: 'watch', basis: 'ipo-watch',
+                movePct: Math.abs(v) * 25, conf: 78
             };
             const resolved = resolveSignalLevels(ev, c.asset, c.kind, sig, now);
             if (resolved && resolved.levels && Number(resolved.levels.entry) > 0) lv = resolved;
         }
-        // Arah tampilan mengikuti lock (bukan kandidat baru) supaya order yang
-        // sudah terpasang tidak berubah saat sentimen berubah arah.
-        const dir = lv && lv.dir ? (lv.dir === 'long' ? 'buy' : 'sell') : candDir;
-        const act = dir === 'buy' ? 'BUY' : dir === 'sell' ? 'SELL' : 'WAIT';
-        const lockInfo = lv
-            ? (lv.conflict
-                ? '⚠️ arah kandidat berubah — order lama tetap ditampilkan, evaluasi ulang manual'
-                : `Entry terkunci ${lv.lockedAt ? fmtTime(new Date(lv.lockedAt)) : '—'} (watch ${Math.round(WATCH_LOCK_TTL_MS / 3600000)} jam, tidak di-gambar ulang)`)
-            : 'Menunggu konfluensi IPO untuk membuka level.';
+        const lvDir = lv && lv.dir ? (lv.dir === 'long' ? 'buy' : 'sell') : null;
+        const lockMismatch = Boolean(lv && dir && lvDir && lvDir !== dir);
+        // Badge arah mengikuti `dir` (sama dengan panel Forecast), bukan arah lock:
+        // order lama tetap ditampilkan dengan peringatan supaya tidak hilang diam-diam.
+        const lockInfo = !lv ? ''
+            : lockMismatch
+                ? `⚠️ arah lock lama ${lvDir.toUpperCase()} berbeda dari arah sekarang ${dir.toUpperCase()} — order lama tetap ditampilkan, evaluasi ulang manual`
+                : `Entry terkunci ${lv.lockedAt ? fmtTime(new Date(lv.lockedAt)) : '—'} (watch ${Math.round(WATCH_LOCK_TTL_MS / 3600000)} jam, tidak di-gambar ulang)`;
+        const syncTxt = !htfReady
+            ? 'HTF belum tersedia — arah dari sentimen IPO saja, belum diverifikasi tren D/W/M.'
+            : conflict
+                ? `Kandidat IPO ${candDir.toUpperCase()} di-veto tren D/W — arah mengikuti panel Forecast (${dir.toUpperCase()}).`
+                : dir
+                    ? `Searah tren D/W/M — sama dengan panel Forecast (${dir.toUpperCase()}).`
+                    : 'Tren D/W netral/konflik atau diveto katalis — final WAIT, sama dengan panel Forecast.';
         const lvHtml = lv ? `<div class="tpsl"><div><b>Entry:</b> ${Number(lv.levels.entry).toFixed(2)}</div><div><b>SL:</b> ${Number(lv.levels.sl).toFixed(2)}</div><div><b>TP:</b> ${Number(lv.levels.tp).toFixed(2)}</div><div><b>TP1:</b> ${Number(lv.levels.tp1).toFixed(2)}</div></div><div class="oco-note">${lockInfo}</div>` : '';
         html += `<div class="macro-card">
 <h5>${c.h}</h5>
-<div class="big ${dir}">${act}</div>
-<div class="meta">Sentimen IPO Anthropic: skor ${c.v.toFixed(2)} — ${c.note}</div>
+<div class="big ${cls}">${act}</div>
+<div class="meta">Sentimen IPO Anthropic: skor ${v.toFixed(2)} — ${c.note}</div>
+<div class="meta">${syncTxt}</div>
 ${lvHtml}
 </div>`;
     }

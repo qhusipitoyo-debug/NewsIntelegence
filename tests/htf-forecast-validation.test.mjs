@@ -209,3 +209,113 @@ test('Calibrated Watch Signal integrates Yield into macroScore for Gold and Indi
   assert.ok(goldSnap.factors.some(f => f.includes('Driver Emas')), 'Gold drivers must be present in factors');
   assert.ok(goldSnap.netScore < 0, 'High real yield must push Gold net score into negative/bearish territory');
 });
+
+// ── Regresi: sinkronisasi panel IPO dengan panel Market forecast ──────────────
+// Keluhan nyata (data 2026-12-16): panel "Dampak IPO" XAU/USD menampilkan BUY
+// (kandidat sentimen risk-off) sementara Daily/Weekly/Monthly menampilkan SELL.
+// Kedua panel kini membaca objek `final` yang sama.
+test('Panel IPO tidak boleh berbeda arah dengan panel Forecast (D/W/M)', () => {
+  const { ctx, elements } = createTestSandbox();
+
+  // Bar harian downtrend → vote D/W = SELL untuk XAU/USD.
+  // 300 bar ≈ 43 pekan, cukup untuk EMA20 weekly + RSI14 (butuh slow+15 = 35).
+  const rows = [];
+  for (let i = 0; i < 300; i++) {
+    const t = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10);
+    const c = 3000 - i * 8;
+    rows.push({ t, o: c + 5, h: c + 6, l: c - 6, c });
+  }
+  vm.runInContext(`
+    HTF = { asOf: '2026-10-27', pairs: { 'XAU/USD': { symbol: 'GC=F', bars: ${JSON.stringify(rows)} } } };
+    // Risk-off ekstrem → kandidat sentimen IPO untuk emas = BUY (melawan tren).
+    riskSentimentSnapshot = () => ({ regime: 'RISK-OFF', score: -0.9, avgPct: -0.6 });
+    effectiveFearGreed = () => ({ primaryScore: 12, label: 'Extreme Fear' });
+    usdBias = () => ({ changePct: 0.35 });
+    assetPrice = () => 2700;
+    execEntries = () => null;
+    renderIpoBoard();
+  `, ctx);
+
+  const ipoHtml = elements.get('#ipoBody').innerHTML;
+  const finalDir = vm.runInContext(
+    `forecastState(Date.now()).items.find(x => x.asset === 'XAU/USD').final.dir`, ctx);
+
+  assert.equal(finalDir, 'sell', 'D/W downtrend harus menghasilkan final SELL');
+  assert.match(ipoHtml, /XAU\/USD \(Gold\) · Dampak IPO[\s\S]*?big sell[\s\S]*?SELL/,
+    'Badge IPO XAU/USD harus SELL — sama dengan Daily/Weekly/Monthly');
+  assert.ok(ipoHtml.includes('Kandidat IPO BUY di-veto tren D/W'),
+    'Kandidat sentimen yang berlawanan harus ditampilkan sebagai veto, bukan arah');
+});
+
+test('finalHtfAlignment: D/W netral bukan arah (tanpa level jual tersembunyi)', () => {
+  const { ctx } = createTestSandbox();
+
+  // Dulu: 'wait' === 'wait' dianggap "aligned" → dir = 'wait' (truthy) →
+  // forecastTargets() membacanya SELL, sehingga kartu badge WAIT tapi Final
+  // target arah jual, dan item tidak masuk counts.wait.
+  const neutral = vm.runInContext(
+    `finalHtfAlignment({ dir: 'wait' }, { dir: 'wait' }, { dir: 'wait' }, null)`, ctx);
+  assert.equal(neutral.dir, null, 'D/W netral harus WAIT, bukan arah truthy');
+  assert.match(neutral.reason, /HTF netral/);
+
+  const oneSide = vm.runInContext(
+    `finalHtfAlignment({ dir: 'wait' }, { dir: 'wait' }, { dir: 'buy' }, null)`, ctx);
+  assert.equal(oneSide.dir, null, 'Monthly buy tidak bisa jadi arah saat D/W netral');
+
+  // desiredDir kini boleh array (katalis news + kandidat IPO).
+  const clash = vm.runInContext(
+    `finalHtfAlignment({ dir: 'buy' }, { dir: 'buy' }, { dir: 'buy' }, ['buy', 'sell'])`, ctx);
+  assert.equal(clash.dir, null, 'satu katalis yang berlawanan tetap mem-veto');
+  const agree = vm.runInContext(
+    `finalHtfAlignment({ dir: 'buy' }, { dir: 'buy' }, { dir: 'buy' }, ['buy', 'buy'])`, ctx);
+  assert.equal(agree.dir, 'buy', 'katalis searah tidak mem-veto');
+});
+
+test('forecastState: bar sideways → final WAIT tanpa Final target & jumlah kartu terhitung', () => {
+  const { ctx } = createTestSandbox();
+
+  const flat = [];
+  for (let i = 1099; i >= 0; i--) {
+    const t = new Date(Date.UTC(2026, 10, 20) - i * 86400000).toISOString().slice(0, 10);
+    const c = 2000 + 40 * Math.sin(i / 3) + (i % 7) * 3;
+    flat.push({ t, o: c, h: c + 6, l: c - 6, c });
+  }
+  vm.runInContext(`
+    HTF = { asOf: '2026-11-20', pairs: { 'XAU/USD': { symbol: 'GC=F', bars: ${JSON.stringify(flat)} } } };
+    assetPrice = () => 2000;
+    execEntries = () => null;
+    const st = forecastState(Date.now());
+    var fcXau = st.items.find(x => x.asset === 'XAU/USD');
+    var fcCounts = st.counts;
+    var fcTotal = st.items.length;
+  `, ctx);
+
+  const xau = vm.runInContext('fcXau', ctx);
+  const counts = vm.runInContext('fcCounts', ctx);
+  const total = vm.runInContext('fcTotal', ctx);
+
+  assert.equal(xau.final.dir, null, 'vote D/W netral → final WAIT');
+  assert.equal(xau.finalLevels, null, 'WAIT tidak boleh punya Final target (dulu terbaca SELL)');
+  assert.equal(counts.buy + counts.sell + counts.wait, total,
+    'setiap kartu harus masuk salah satu hitungan ringkasan');
+});
+
+test('ipoSentimentBias: feed Fear & Greed yang gagal tidak dianggap Extreme Fear', () => {
+  const { ctx } = createTestSandbox();
+
+  // Simpan & kembalikan fungsi asli: loader async masih memanggil
+  // effectiveFearGreed().cnn (macroPanelHtml) setelah test selesai.
+  vm.runInContext(`
+    var _riskOrig = riskSentimentSnapshot, _fgOrig = effectiveFearGreed, _usdOrig = usdBias;
+    riskSentimentSnapshot = () => ({ regime: 'MIXED' });
+    effectiveFearGreed = () => null;
+    usdBias = () => null;
+    var _biasNoFg = ipoSentimentBias().bias;
+    riskSentimentSnapshot = _riskOrig;
+    effectiveFearGreed = _fgOrig;
+    usdBias = _usdOrig;
+  `, ctx);
+  const bias = vm.runInContext('_biasNoFg', ctx);
+  assert.equal(bias, 0,
+    'Number(null) === 0 dulu membuat F&G hilang terbaca skor 0 (<=25) dan menekan bias -0.6 tanpa data');
+});
