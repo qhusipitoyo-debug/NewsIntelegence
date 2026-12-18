@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 
-function createTestSandbox() {
+function createTestSandbox({ persistentLocks = false } = {}) {
   const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
   const match = html.match(/<script>([\s\S]*?)<\/script>/);
   assert.ok(match, 'inline <script> block must exist');
@@ -35,6 +35,20 @@ function createTestSandbox() {
   elements.set('#macroImpactGrid', makeEl('macroImpactGrid'));
   elements.set('#fxGrid', makeEl('fxGrid'));
 
+  // Store lock sungguhan (per-sandbox) bila test perlu membuktikan Entry/SL/TP
+  // benar-benar terkunci; default tetap no-op supaya test lama tidak berubah.
+  const lockStore = new Map();
+  const localStorage = persistentLocks
+    ? {
+        getItem: k => (lockStore.has(k) ? lockStore.get(k) : null),
+        setItem: (k, v) => lockStore.set(k, String(v)),
+        removeItem: k => lockStore.delete(k),
+        clear: () => lockStore.clear(),
+        key: i => Array.from(lockStore.keys())[i] ?? null,
+        get length() { return lockStore.size; }
+      }
+    : { getItem: () => null, setItem: () => {} };
+
   const sandbox = {
     document: {
       getElementById: (id) => elements.get('#' + id) || dummyEl,
@@ -44,10 +58,7 @@ function createTestSandbox() {
         return el ? [el] : [];
       }
     },
-    localStorage: {
-      getItem: () => null,
-      setItem: () => {}
-    },
+    localStorage,
     fetch: () => Promise.reject(new Error('offline')),
     console: { log: () => {}, warn: () => {}, error: () => {} },
     setInterval: () => {},
@@ -67,7 +78,7 @@ function createTestSandbox() {
   sandbox.window = sandbox;
   const ctx = vm.createContext(sandbox);
   vm.runInContext(match[1], ctx);
-  return { ctx, elements };
+  return { ctx, elements, lockStore };
 }
 
 test('IPO Anthropic: XAU/USD exhibits correct Safe-Haven inverse correlation to Risk-On / Risk-Off', () => {
@@ -582,4 +593,108 @@ test('Panel IPO: sub-blok Market Forex Terdampak — arah dari final, kandidat j
   const neutral = elements.get('#ipoBody').innerHTML;
   assert.ok(neutral.includes('Belum ada pair forex yang terdampak signifikan'),
     'saat semua komponen netral harus tampil empty state, bukan daftar pair');
+});
+
+// ── Entry/SL/TP terkunci di baris pair sub-blok ───────────────────────────────
+// Keluhan nyata (data live 2026-12-18): pair sudah muncul tetapi Entry/SL/TP
+// belum tampil. Level wajib dikunci (tidak repaint saat harga bergerak) dan
+// arahnya mengikuti objek final — bukan kandidat sentimen.
+function fxRowLevels(html, pair) {
+  const row = ipoFxRow(html, pair);
+  assert.ok(row, `${pair} harus tampil di sub-blok`);
+  const num = tag => {
+    const m = row.match(new RegExp(`<b>${tag}:<\\/b> ([\\d.]+)`));
+    return m ? Number(m[1]) : NaN;
+  };
+  return { row, entry: num('Entry'), sl: num('SL'), tp: num('TP'), tp1: num('TP1') };
+}
+
+test('Panel IPO: baris pair sub-blok menampilkan Entry/SL/TP terkunci dari arah final', () => {
+  const { ctx, elements, lockStore } = createTestSandbox({ persistentLocks: true });
+  const down = trendBars(1.1, -0.0005);   // EUR/USD downtrend → final SELL
+  const up = trendBars(150, 0.2);         // USD/JPY uptrend  → final BUY
+
+  // Risk-On + F&G greed + DXY naik: kandidat EUR/USD = SELL, USD/JPY = BUY —
+  // searah dengan final, jadi keduanya berhak mendapat lock baru.
+  vm.runInContext(`
+    HTF = { asOf: '2026-10-27', pairs: {
+      'EUR/USD': { symbol: 'EURUSD=X', bars: ${JSON.stringify(down)} },
+      'USD/JPY': { symbol: 'USDJPY=X', bars: ${JSON.stringify(up)} }
+    }};
+    FOREX_QUOTES = {
+      'EUR/USD': { price: 0.95, changePct: -0.2 },
+      'USD/JPY': { price: 156, changePct: 0.1 }
+    };
+    riskSentimentSnapshot = () => ({ regime: 'RISK-ON', score: 0.8, avgPct: 0.45 });
+    effectiveFearGreed = () => ({ primaryScore: 82, label: 'Extreme Greed' });
+    usdBias = () => ({ changePct: 0.21 });
+    renderIpoBoard();
+  `, ctx);
+
+  const html1 = elements.get('#ipoBody').innerHTML;
+
+  // Arah level = arah final: SELL → SL di atas entry, TP/TP1 di bawah entry.
+  const eur = fxRowLevels(html1, 'EUR/USD');
+  assert.ok(Number.isFinite(eur.entry) && eur.entry > 0, 'EUR/USD (final SELL) wajib menampilkan Entry terkunci');
+  assert.ok(eur.sl > eur.entry, 'SELL: SL harus di atas Entry');
+  assert.ok(eur.tp < eur.entry && eur.tp1 < eur.entry, 'SELL: TP & TP1 harus di bawah Entry');
+  assert.ok(eur.row.includes('Entry terkunci'), 'waktu kunci watch harus ditampilkan');
+
+  // BUY → sebaliknya: SL di bawah entry, TP/TP1 di atas entry.
+  const jpy = fxRowLevels(html1, 'USD/JPY');
+  assert.ok(Number.isFinite(jpy.entry) && jpy.entry > 0, 'USD/JPY (final BUY) wajib menampilkan Entry terkunci');
+  assert.ok(jpy.sl < jpy.entry, 'BUY: SL harus di bawah Entry');
+  assert.ok(jpy.tp > jpy.entry && jpy.tp1 > jpy.entry, 'BUY: TP & TP1 harus di atas Entry');
+
+  // Pair tanpa harga live: tidak ada angka Entry palsu, alasannya jujur.
+  const chf = ipoFxRow(html1, 'USD/CHF');
+  assert.ok(chf, 'USD/CHF lolos ambang (RISK-ON + F&G + DXY) dan harus tampil');
+  assert.ok(!chf.includes('<b>Entry:</b>'), 'tanpa harga live tidak boleh ada angka Entry palsu');
+  assert.ok(chf.includes('feed harga live pair ini belum tersedia'),
+    'alasan jujur kenapa USD/CHF belum punya level');
+
+  // Kunci ditulis dengan event sintetis bertanggal stabil per pair.
+  const lockKeys = Array.from(lockStore.keys());
+  assert.ok(lockKeys.some(k => k.includes('|IPO Anthropic|EUR/USD')),
+    'lock EUR/USD harus memakai kunci event IPO Anthropic per hari');
+  assert.ok(lockKeys.some(k => k.includes('|IPO Anthropic|USD/JPY')),
+    'lock USD/JPY harus memakai kunci event IPO Anthropic per hari');
+
+  // Harga live bergerak 5% → Entry/SL/TP tidak boleh repaint (sudah terkunci).
+  vm.runInContext(`
+    FOREX_QUOTES['EUR/USD'].price = 0.95 * 1.05;
+    FOREX_QUOTES['USD/JPY'].price = 156 * 1.05;
+    renderIpoBoard();
+  `, ctx);
+  const html2 = elements.get('#ipoBody').innerHTML;
+  assert.equal(fxRowLevels(html2, 'EUR/USD').entry, eur.entry,
+    'Entry EUR/USD tidak boleh berubah saat harga live bergerak');
+  assert.equal(fxRowLevels(html2, 'USD/JPY').entry, jpy.entry,
+    'Entry USD/JPY tidak boleh berubah saat harga live bergerak');
+});
+
+test('Panel IPO: tanpa HTF, baris pair tidak membuat lock — alasan verifikasi ditampilkan', () => {
+  const { ctx, elements, lockStore } = createTestSandbox({ persistentLocks: true });
+
+  vm.runInContext(`
+    HTF = null;
+    FOREX_QUOTES = {
+      'EUR/USD': { price: 0.95, changePct: -0.2 },
+      'USD/JPY': { price: 156, changePct: 0.1 }
+    };
+    riskSentimentSnapshot = () => ({ regime: 'RISK-ON', score: 0.8, avgPct: 0.45 });
+    effectiveFearGreed = () => ({ primaryScore: 82, label: 'Extreme Greed' });
+    usdBias = () => ({ changePct: 0.21 });
+    renderIpoBoard();
+  `, ctx);
+
+  const html = elements.get('#ipoBody').innerHTML;
+  const eur = ipoFxRow(html, 'EUR/USD');
+  assert.ok(eur, 'EUR/USD tetap tampil (kandidat lolos ambang) meski HTF belum termuat');
+  assert.ok(!eur.includes('<b>Entry:</b>'),
+    'arah belum terverifikasi HTF → tidak boleh ada Entry/SL/TP baru');
+  assert.ok(eur.includes('belum dikunci') && eur.includes('HTF belum tersedia'),
+    'alasan jujur: menunggu verifikasi tren D/W/M sebelum lock dibuat');
+  assert.ok(!Array.from(lockStore.keys()).some(k => k.endsWith('|EUR/USD') || k.endsWith('|USD/JPY')),
+    'tanpa verifikasi HTF, tidak ada lock pair forex yang ditulis');
 });
