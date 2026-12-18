@@ -506,3 +506,80 @@ test('loadHtf: kegagalan jaringan dicoba ulang sampai data masuk', async () => {
   assert.equal(vm.runInContext('htfAttempt', ctx), 0, 'penghitung percobaan direset setelah sukses');
   assert.equal(vm.runInContext('htfQueue.length', ctx), 0, 'tidak ada percobaan ulang tersisa setelah sukses');
 });
+
+// ── Sub-data "Market Forex Terdampak" di panel IPO ────────────────────────────
+// Pasangan forex diproyeksikan dari komponen Risk Composite yang sama
+// (rezim risk · F&G · DXY); badge arahnya wajib mengikuti objek final panel
+// Market forecast, dan kandidat yang berlawanan hanya jadi catatan veto.
+function ipoFxRow(html, pair) {
+  const parts = String(html).split('<div class="ipo-fx-row');
+  for (const p of parts) {
+    if (p.includes(`<span class="ipo-fx-pair">${pair}</span>`)) return p;
+  }
+  return null;
+}
+
+function trendBars(from, step) {
+  const rows = [];
+  for (let i = 0; i < 300; i++) {
+    const t = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10);
+    const c = from + i * step;
+    rows.push({ t, o: c - step, h: c + Math.abs(step) * 2, l: c - Math.abs(step) * 2, c });
+  }
+  return rows;
+}
+
+test('Panel IPO: sub-blok Market Forex Terdampak — arah dari final, kandidat jadi veto', () => {
+  const { ctx, elements } = createTestSandbox();
+  const down = trendBars(1.1, -0.0005);   // EUR/USD downtrend → final SELL
+  const up = trendBars(150, 0.2);         // USD/JPY uptrend  → final BUY
+
+  vm.runInContext(`
+    HTF = { asOf: '2026-10-27', pairs: {
+      'EUR/USD': { symbol: 'EURUSD=X', bars: ${JSON.stringify(down)} },
+      'USD/JPY': { symbol: 'USDJPY=X', bars: ${JSON.stringify(up)} }
+    }};
+    FOREX_QUOTES = {
+      'EUR/USD': { price: 0.95, changePct: -0.2 },
+      'USD/JPY': { price: 156, changePct: 0.1 }
+    };
+    riskSentimentSnapshot = () => ({ regime: 'RISK-OFF', score: -0.9, avgPct: -0.6, label: 'RISK-OFF' });
+    effectiveFearGreed = () => ({ primaryScore: 12, label: 'Extreme Fear' });
+    usdBias = () => ({ changePct: 0.21 });
+    renderIpoBoard();
+  `, ctx);
+
+  const html = elements.get('#ipoBody').innerHTML;
+  assert.ok(html.includes('Market Forex Terdampak'), 'sub-blok Market Forex Terdampak harus dirender');
+
+  // EUR/USD: kandidat IPO SELL (risk-off + dolar kuat) = final SELL → searah.
+  const eur = ipoFxRow(html, 'EUR/USD');
+  assert.ok(eur, 'EUR/USD termasuk pair terdampak (|skor| ≥ 0.25)');
+  assert.match(eur, /fx-badge sell">\s*SELL/, 'badge EUR/USD harus SELL — dari objek final');
+  assert.ok(eur.includes('Searah tren D/W/M'), 'EUR/USD searah → tanpa catatan veto');
+
+  // USD/JPY: kandidat IPO SELL (risk-off menguatkan yen) tetapi tren D/W BUY
+  // → badge BUY (final) + kandidat tampil sebagai catatan veto.
+  const jpy = ipoFxRow(html, 'USD/JPY');
+  assert.ok(jpy, 'USD/JPY termasuk pair terdampak');
+  assert.match(jpy, /fx-badge buy">\s*BUY/, 'badge USD/JPY harus BUY — mengikuti final, bukan kandidat');
+  assert.ok(jpy.includes('Kandidat IPO SELL di-veto tren D/W'),
+    'kandidat yang berlawanan wajib tampil sebagai catatan veto');
+  assert.ok(jpy.includes('panel Forecast (BUY)'), 'catatan veto menyebut arah panel Forecast');
+
+  // USD/CHF: risiko menekan (CHF safe-haven) tapi dolar mengangkat → netral,
+  // di bawah ambang → tidak ditampilkan.
+  assert.equal(ipoFxRow(html, 'USD/CHF'), null,
+    'pair dengan |skor| < 0.25 tidak boleh disebut terdampak');
+
+  // Kondisi netral: tidak ada pair yang terdampak → empty state, bukan daftar kosong.
+  vm.runInContext(`
+    riskSentimentSnapshot = () => ({ regime: 'MIXED', score: 0, avgPct: 0, label: 'MIXED' });
+    effectiveFearGreed = () => ({ primaryScore: 50, label: 'Neutral' });
+    usdBias = () => ({ changePct: 0.01 });
+    renderIpoBoard();
+  `, ctx);
+  const neutral = elements.get('#ipoBody').innerHTML;
+  assert.ok(neutral.includes('Belum ada pair forex yang terdampak signifikan'),
+    'saat semua komponen netral harus tampil empty state, bukan daftar pair');
+});

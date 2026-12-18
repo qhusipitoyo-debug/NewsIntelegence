@@ -153,6 +153,18 @@
     .macro-bar { height: 10px; background: rgba(117,164,177,.16); border-radius: 99px; overflow: hidden; margin: 8px 0 4px; position: relative; }
     .macro-bar i { position: absolute; top: 0; bottom: 0; background: var(--amber); border-radius: inherit; }
     .macro-card .meta { color: var(--muted); font-size: 10.5px; line-height: 1.5; }
+    /* Sub-data "Market Forex Terdampak" di panel IPO (span penuh 2 kolom) */
+    .ipo-forex { grid-column: 1 / -1; background: rgba(4,15,23,.42); border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: 14px; padding: 12px 14px; font-size: 11px; }
+    .ipo-forex h5 { margin: 0 0 5px; font: 800 12px Manrope; color: #dff5fb; }
+    .ipo-forex h5 small { font-size: 10px; }
+    .ipo-fx-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 8px; margin-top: 8px; }
+    .ipo-fx-row { background: rgba(117,164,177,.08); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 4px; align-content: start; }
+    .ipo-fx-row .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ipo-fx-pair { font: 800 11.5px Manrope; color: #dff5fb; letter-spacing: .3px; }
+    .ipo-fx-score { color: var(--muted); font-size: 10px; }
+    .ipo-fx-sync { color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .ipo-fx-row.conflict { border-color: rgba(242,184,75,.45); }
+    .ipo-fx-row.conflict .ipo-fx-sync { color: var(--amber); }
     .spike-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; font: 800 9.5px "DM Sans",sans-serif; letter-spacing: .3px; margin: 4px 0; }
     .spike-badge.up { background: rgba(24,209,154,.16); color: var(--green); border: 1px solid rgba(24,209,154,.35); }
     .spike-badge.down { background: rgba(255,100,125,.16); color: var(--red); border: 1px solid rgba(255,100,125,.35); }
@@ -299,7 +311,7 @@
     <div>
       <div class="eyebrow">Risk Composite</div>
       <h3>Risk Composite &amp; Konteks IPO Anthropic</h3>
-      <p>Ini bukan skor IPO: angkanya adalah <b>Risk Composite</b> dari regime risk, F&amp;G, dan DXY — input yang sama dengan panel lain, jadi tidak menambah konfirmasi independen. Konteks IPO Anthropic hanya narasi, bukan pendorong sinyal. <b>Arah kartu mengikuti objek final yang sama dengan panel Market forecast</b> (tren D/W + veto katalis), sehingga arah "Dampak IPO" tidak pernah berbeda dengan Daily/Weekly/Monthly; kandidat sentimen yang berlawanan hanya ditampilkan sebagai catatan veto.</p>
+      <p>Ini bukan skor IPO: angkanya adalah <b>Risk Composite</b> dari regime risk, F&amp;G, dan DXY — input yang sama dengan panel lain, jadi tidak menambah konfirmasi independen. Konteks IPO Anthropic hanya narasi, bukan pendorong sinyal. <b>Arah kartu mengikuti objek final yang sama dengan panel Market forecast</b> (tren D/W + veto katalis), sehingga arah "Dampak IPO" tidak pernah berbeda dengan Daily/Weekly/Monthly; kandidat sentimen yang berlawanan hanya ditampilkan sebagai catatan veto. Sub-blok <b>Market Forex Terdampak</b> memproyeksi komponen yang sama (risk · F&amp;G · DXY) ke pair forex dan hanya menampilkan pair dengan |skor| ≥ 0,25, diurutkan dari yang paling terdampak — badge arahnya juga mengikuti objek final, dan sub-blok ini tidak membuat lock/order baru.</p>
     </div>
     <div class="macro-body" id="ipoBody"></div>
   </section>
@@ -4924,11 +4936,55 @@ function ipoSentimentBias() {
 // Bobot arah kandidat IPO per aset (XAU terbalik: risk-on menekan emas).
 const IPO_ASSET_MULT = { 'XAU/USD': -0.8, 'US500': 0.75, 'BTC/USD': 0.65 };
 
+// ── Sub-data: Market Forex Terdampak ──────────────────────────────────────────
+// Proyeksi komponen Risk Composite yang SAMA dengan kartu utama (rezim risk,
+// Fear & Greed, DXY) ke pair forex, memakai bobot per pair:
+//   risk — risk-on melemahkan JPY/CHF dan menguatkan AUD/NZD/CAD;
+//   fg   — F&G ekstrem diperlakukan searah risk (sama dengan ipoSentimentBias);
+//   usd  — arah DXY hanya menentukan pair berbasis USD; cross tanpa USD
+//          (EUR/JPY, GBP/JPY) bernilai 0 karena kedua leg bereaksi ke USD.
+// Angka ini KANDIDAT/narasi saja — badge arah tetap membaca objek final panel
+// Market forecast, sama seperti kartu XAU/US500/BTC di atas.
+const IPO_FOREX_W = {
+    'USD/JPY': { risk: 0.70, fg: 0.42, usd: 0.75 },
+    'EUR/JPY': { risk: 0.65, fg: 0.39, usd: 0.00 },
+    'GBP/JPY': { risk: 0.65, fg: 0.39, usd: 0.00 },
+    'USD/CHF': { risk: 0.60, fg: 0.36, usd: 0.75 },
+    'EUR/USD': { risk: 0.25, fg: 0.15, usd: -0.75 },
+    'GBP/USD': { risk: 0.35, fg: 0.21, usd: -0.75 },
+    'AUD/USD': { risk: 0.60, fg: 0.36, usd: -0.75 },
+    'NZD/USD': { risk: 0.60, fg: 0.36, usd: -0.75 },
+    'USD/CAD': { risk: -0.45, fg: -0.27, usd: 0.75 }
+};
+// Ambang "terdampak" = ambang kartu utama (|skor| > 0.25).
+const IPO_FOREX_MIN = 0.25;
+
+function ipoForexImpact({ risk, fg, usd } = {}) {
+    const riskSign = risk && risk.regime === 'RISK-ON' ? 1 : risk && risk.regime === 'RISK-OFF' ? -1 : 0;
+    const rawFg = fg ? fg.primaryScore : null;
+    const fgn = rawFg === null || rawFg === undefined ? NaN : Number(rawFg);
+    const fgSign = Number.isFinite(fgn) ? (fgn >= 75 ? 1 : fgn <= 25 ? -1 : 0) : 0;
+    const chg = usd ? Number(usd.changePct) : NaN;
+    const usdSign = Number.isFinite(chg) ? (chg >= 0.08 ? 1 : chg <= -0.08 ? -1 : 0) : 0;
+    const rows = Object.keys(IPO_FOREX_W).map(pair => {
+        const w = IPO_FOREX_W[pair];
+        const score = riskSign * w.risk + fgSign * w.fg + usdSign * w.usd;
+        const drivers = [];
+        if (riskSign && w.risk) drivers.push(risk.regime);
+        if (fgSign && w.fg) drivers.push(`F&G ${Math.round(fgn)}`);
+        if (usdSign && w.usd) drivers.push(`DXY ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%`);
+        return { pair, score, drivers };
+    }).filter(r => Math.abs(r.score) >= IPO_FOREX_MIN);
+    // Pasar paling terdampak dulu.
+    rows.sort((a, b) => Math.abs(b.score) - Math.abs(a.score));
+    return rows;
+}
+
 function renderIpoBoard() {
     const body = $('#ipoBody');
     if (!body) return;
     const now = Date.now();
-    const { bias } = ipoSentimentBias();
+    const { bias, risk, fg, usd } = ipoSentimentBias();
     // Satu sumber arah: forecastState() sudah menghitung D/W/M + veto katalis.
     const fc = typeof forecastState === 'function' ? forecastState(now) : null;
     const cards = [
@@ -4989,7 +5045,40 @@ function renderIpoBoard() {
 ${lvHtml}
 </div>`;
     }
-    body.innerHTML = html;
+
+    // Sub-data: pair forex yang terdampak Risk Composite. Arah badge mengikuti
+    // objek final yang SAMA dengan kartu di atas dan panel Market forecast;
+    // kandidat sentimen hanya jadi angka + catatan veto. Tidak ada lock/order
+    // baru yang dibuat di sini (level eksekusi tetap di panel Forecast/Forex).
+    const impacted = typeof ipoForexImpact === 'function' ? ipoForexImpact({ risk, fg, usd }) : [];
+    const fxRows = impacted.map(r => {
+        const candDir = r.score > 0 ? 'buy' : r.score < 0 ? 'sell' : null;
+        const fxItem = fc && Array.isArray(fc.items) ? fc.items.find(x => x.asset === r.pair) : null;
+        const fxHtfReady = Boolean(fxItem && fxItem.htfReady);
+        const fxDir = fxHtfReady ? (fxItem.final && fxItem.final.dir ? fxItem.final.dir : null) : candDir;
+        const fxConflict = Boolean(fxDir && candDir && fxDir !== candDir);
+        const fxCls = fxDir || 'wait';
+        const fxAct = fxDir === 'buy' ? 'BUY' : fxDir === 'sell' ? 'SELL' : 'WAIT';
+        const fxSync = !fxHtfReady
+            ? 'HTF belum tersedia — arah dari sentimen IPO saja, belum diverifikasi tren D/W/M.'
+            : fxConflict
+                ? `Kandidat IPO ${String(candDir).toUpperCase()} di-veto tren D/W — arah mengikuti panel Forecast (${fxDir.toUpperCase()}).`
+                : fxDir
+                    ? `Searah tren D/W/M — sama dengan panel Forecast (${fxDir.toUpperCase()}).`
+                    : 'Tren D/W netral/konflik atau diveto katalis — final WAIT, sama dengan panel Forecast.';
+        const drv = r.drivers.length ? r.drivers.join(' · ') : 'Tanpa driver aktif';
+        return `<div class="ipo-fx-row${fxConflict ? ' conflict' : ''}">
+<div class="top"><span class="ipo-fx-pair">${esc(r.pair)}</span><span class="fx-badge ${fxCls}">${fxAct}</span></div>
+<div class="ipo-fx-score">Sentimen IPO: skor ${r.score >= 0 ? '+' : ''}${r.score.toFixed(2)} · ${esc(drv)}</div>
+<div class="ipo-fx-sync">${esc(fxSync)}</div>
+</div>`;
+    }).join('');
+    const fxBlock = `<div class="ipo-forex">
+<h5>Market Forex Terdampak <small style="color:var(--muted);font-weight:600">— proyeksi Risk Composite (risk · F&amp;G · DXY), |skor| ≥ ${IPO_FOREX_MIN}</small></h5>
+<div class="meta">Pasangan yang arahnya paling dipengaruhi sentimen risk/dolar saat ini, diurutkan dari yang paling terdampak. <b>Badge arah tetap mengikuti objek final panel Market forecast</b>; angka skor hanya konteks — bukan konfirmasi tambahan dan bukan sinyal entry.</div>
+${fxRows ? `<div class="ipo-fx-rows">${fxRows}</div>` : `<div class="ipo-fx-rows"><div class="ipo-fx-row"><div class="ipo-fx-sync">Belum ada pair forex yang terdampak signifikan — komponen risk/F&amp;G/DXY masih netral di bawah ambang ${IPO_FOREX_MIN}.</div></div></div>`}
+</div>`;
+    body.innerHTML = html + fxBlock;
 }
 
 // ---------------------------------------------------------------------------
