@@ -1,14 +1,5 @@
 [
   {
-    "Date": "2026-10-19T04:30:00.000Z",
-    "Event": "Tertiary Industry Index YoY NSA",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "0.7%",
-    "Actual": "-4.5%"
-  },
-  {
     "Date": "2026-10-19T12:30:00.000Z",
     "Event": "CPI Common YoY",
     "Country": "CAD",
@@ -16710,7 +16701,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "57",
-    "Actual": ""
+    "Actual": "54.3"
   },
   {
     "Date": "2026-12-18T00:01:00.000Z",
@@ -16719,7 +16710,7 @@
     "Importance": 1,
     "Forecast": "-21",
     "Previous": "-22",
-    "Actual": ""
+    "Actual": "-22"
   },
   {
     "Date": "2026-12-18T02:30:00.000Z",
@@ -16727,6 +16718,24 @@
     "Country": "JPY",
     "Importance": 3,
     "Forecast": "1.5%",
+    "Previous": "1.25%",
+    "Actual": "1.5%"
+  },
+  {
+    "Date": "2026-12-17T21:53:00-05:00",
+    "Event": "BOJ Policy Rate",
+    "Country": "JPY",
+    "Importance": 3,
+    "Forecast": "<1.50%",
+    "Previous": "<1.25%",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-17T21:53:00-05:00",
+    "Event": "Monetary Policy Statement",
+    "Country": "JPY",
+    "Importance": 3,
+    "Forecast": "",
     "Previous": "",
     "Actual": ""
   },
@@ -18157,7 +18166,7 @@
     "Event": "Tokyo Core CPI YoY",
     "Country": "JPY",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "3.2%",
     "Previous": "2.9%",
     "Actual": ""
   },
@@ -18175,7 +18184,7 @@
     "Event": "Unemployment Rate",
     "Country": "JPY",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "2.4%",
     "Previous": "2.4%",
     "Actual": ""
   },
@@ -18184,7 +18193,7 @@
     "Event": "Housing Starts YoY",
     "Country": "JPY",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "0.4%",
     "Previous": "-10%",
     "Actual": ""
   },
@@ -22514,7 +22523,7 @@
     "Country": "GBP",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-22",
     "Actual": ""
   },
   {
@@ -23019,6 +23028,33 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "6.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T04:30:00.000Z",
+    "Event": "Industrial Production MoM Final",
+    "Country": "JPY",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-1.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T04:30:00.000Z",
+    "Event": "Industrial Production YoY Final",
+    "Country": "JPY",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "0.8%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T04:30:00.000Z",
+    "Event": "Tertiary Industry Index YoY NSA",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-0.4%",
     "Actual": ""
   },
   {
