@@ -16773,7 +16773,7 @@
     "Importance": 2,
     "Forecast": "-0.3%",
     "Previous": "0.7%",
-    "Actual": ""
+    "Actual": "0.3%"
   },
   {
     "Date": "2026-12-18T07:00:00.000Z",
@@ -16782,7 +16782,7 @@
     "Importance": 1,
     "Forecast": "2.7%",
     "Previous": "2.5%",
-    "Actual": ""
+    "Actual": "2.9%"
   },
   {
     "Date": "2026-12-18T07:00:00.000Z",
@@ -16791,7 +16791,7 @@
     "Importance": 1,
     "Forecast": "-0.1%",
     "Previous": "1.4%",
-    "Actual": ""
+    "Actual": "0.4%"
   },
   {
     "Date": "2026-12-18T07:00:00.000Z",
@@ -16800,7 +16800,7 @@
     "Importance": 2,
     "Forecast": "8%",
     "Previous": "8.1%",
-    "Actual": ""
+    "Actual": "8.5%"
   },
   {
     "Date": "2026-12-18T07:00:00.000Z",
@@ -16809,7 +16809,7 @@
     "Importance": 3,
     "Forecast": "-29",
     "Previous": "-30.2",
-    "Actual": ""
+    "Actual": "-31.2"
   },
   {
     "Date": "2026-12-18T07:00:00.000Z",
@@ -16818,7 +16818,7 @@
     "Importance": 2,
     "Forecast": "2.4%",
     "Previous": "2.3%",
-    "Actual": ""
+    "Actual": "2.7%"
   },
   {
     "Date": "2026-12-18T07:00:00.000Z",
@@ -16827,7 +16827,7 @@
     "Importance": 1,
     "Forecast": "-0.5%",
     "Previous": "0.9%",
-    "Actual": ""
+    "Actual": "0.1%"
   },
   {
     "Date": "2026-12-18T07:45:00.000Z",
@@ -16836,7 +16836,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "1.3%",
-    "Actual": ""
+    "Actual": "2.6%"
   },
   {
     "Date": "2026-12-18T07:45:00.000Z",
@@ -16845,7 +16845,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "8.2%",
-    "Actual": ""
+    "Actual": "7.8%"
   },
   {
     "Date": "2026-12-18T09:00:00.000Z",
@@ -16854,7 +16854,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "12.5",
-    "Actual": ""
+    "Actual": "2.6"
   },
   {
     "Date": "2026-12-18T10:00:00.000Z",
@@ -16862,8 +16862,8 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "0.59%",
+    "Actual": "-0.39%"
   },
   {
     "Date": "2026-12-18T11:00:00.000Z",
@@ -21726,6 +21726,15 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-12T05:30:00.000Z",
+    "Event": "Unemployment Rate",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "4.2%",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-12T08:00:00.000Z",
     "Event": "Core Inflation Rate YoY Final",
     "Country": "EUR",
@@ -23055,6 +23064,42 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "-0.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T05:00:00.000Z",
+    "Event": "Chain Store Sales YoY",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T09:00:00.000Z",
+    "Event": "6-Month Bill Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T09:00:00.000Z",
+    "Event": "6-Month Bill Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T09:00:00.000Z",
+    "Event": "6-Month Bill Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
     "Actual": ""
   },
   {
