@@ -165,6 +165,10 @@
     .ipo-fx-sync { color: var(--muted); font-size: 10px; line-height: 1.45; }
     .ipo-fx-row.conflict { border-color: rgba(242,184,75,.45); }
     .ipo-fx-row.conflict .ipo-fx-sync { color: var(--amber); }
+    /* Level terkunci per baris pair: lebih ringkas daripada kartu utama. */
+    .ipo-fx-row .tpsl { padding: 7px 9px; gap: 8px; font-size: 11.5px; border-radius: 9px; }
+    .ipo-fx-row .tpsl span { padding: 3px 7px; }
+    .ipo-fx-row .oco-note { margin-top: 0; font-size: 10px; }
     .spike-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; font: 800 9.5px "DM Sans",sans-serif; letter-spacing: .3px; margin: 4px 0; }
     .spike-badge.up { background: rgba(24,209,154,.16); color: var(--green); border: 1px solid rgba(24,209,154,.35); }
     .spike-badge.down { background: rgba(255,100,125,.16); color: var(--red); border: 1px solid rgba(255,100,125,.35); }
@@ -311,7 +315,7 @@
     <div>
       <div class="eyebrow">Risk Composite</div>
       <h3>Risk Composite &amp; Konteks IPO Anthropic</h3>
-      <p>Ini bukan skor IPO: angkanya adalah <b>Risk Composite</b> dari regime risk, F&amp;G, dan DXY — input yang sama dengan panel lain, jadi tidak menambah konfirmasi independen. Konteks IPO Anthropic hanya narasi, bukan pendorong sinyal. <b>Arah kartu mengikuti objek final yang sama dengan panel Market forecast</b> (tren D/W + veto katalis), sehingga arah "Dampak IPO" tidak pernah berbeda dengan Daily/Weekly/Monthly; kandidat sentimen yang berlawanan hanya ditampilkan sebagai catatan veto. Sub-blok <b>Market Forex Terdampak</b> memproyeksi komponen yang sama (risk · F&amp;G · DXY) ke pair forex dan hanya menampilkan pair dengan |skor| ≥ 0,25, diurutkan dari yang paling terdampak — badge arahnya juga mengikuti objek final, dan sub-blok ini tidak membuat lock/order baru.</p>
+      <p>Ini bukan skor IPO: angkanya adalah <b>Risk Composite</b> dari regime risk, F&amp;G, dan DXY — input yang sama dengan panel lain, jadi tidak menambah konfirmasi independen. Konteks IPO Anthropic hanya narasi, bukan pendorong sinyal. <b>Arah kartu mengikuti objek final yang sama dengan panel Market forecast</b> (tren D/W + veto katalis), sehingga arah "Dampak IPO" tidak pernah berbeda dengan Daily/Weekly/Monthly; kandidat sentimen yang berlawanan hanya ditampilkan sebagai catatan veto. Sub-blok <b>Market Forex Terdampak</b> memproyeksi komponen yang sama (risk · F&amp;G · DXY) ke pair forex dan hanya menampilkan pair dengan |skor| ≥ 0,25, diurutkan dari yang paling terdampak — badge arahnya juga mengikuti objek final, dan tiap pair menampilkan Entry/SL/TP yang dikunci (watch 4 jam) dengan arah final yang sudah diverifikasi HTF; bila arah belum final atau harga belum ada, level tidak dibuat dan alasannya ditampilkan.</p>
     </div>
     <div class="macro-body" id="ipoBody"></div>
   </section>
@@ -5048,8 +5052,12 @@ ${lvHtml}
 
     // Sub-data: pair forex yang terdampak Risk Composite. Arah badge mengikuti
     // objek final yang SAMA dengan kartu di atas dan panel Market forecast;
-    // kandidat sentimen hanya jadi angka + catatan veto. Tidak ada lock/order
-    // baru yang dibuat di sini (level eksekusi tetap di panel Forecast/Forex).
+    // kandidat sentimen hanya jadi angka + catatan veto. Entry/SL/TP memakai
+    // lock watch yang sama dengan kartu utama (kunci stabil per hari, TTL 4 jam)
+    // dan selalu diarahkan objek final yang sudah diverifikasi HTF — karena
+    // kandidat HANYA narasi, konflik kandidat↔final tidak menahan entry (badge
+    // = final = arah level). Saat HTF belum siap atau final WAIT tidak ada lock
+    // baru, dan alasannya ditampilkan jujur di baris pair.
     const impacted = typeof ipoForexImpact === 'function' ? ipoForexImpact({ risk, fg, usd }) : [];
     const fxRows = impacted.map(r => {
         const candDir = r.score > 0 ? 'buy' : r.score < 0 ? 'sell' : null;
@@ -5067,15 +5075,59 @@ ${lvHtml}
                     ? `Searah tren D/W/M — sama dengan panel Forecast (${fxDir.toUpperCase()}).`
                     : 'Tren D/W netral/konflik atau diveto katalis — final WAIT, sama dengan panel Forecast.';
         const drv = r.drivers.length ? r.drivers.join(' · ') : 'Tanpa driver aktif';
+
+        // Level terkunci per pair: event sintetis bertanggal stabil (00:00 UTC,
+        // Event "IPO Anthropic") → kunci tidak berubah tiap render dan terpisah
+        // dari lock panel Forecast/Forex (kunci lain = event lain). sig.dir = null
+        // hanya saat HTF belum siap atau final WAIT → resolveSignalLevels hanya
+        // membaca lock lama (bila masih segar), tidak membuat order baru arah
+        // yang belum terverifikasi. Kandidat skor TIDAK ikut menentukan: arah
+        // level selalu = arah final = badge. movePct = |skor| dipakai sebagai
+        // proyeksi vol (%) untuk skala SL; clamp formula forex (base..2.2×base)
+        // menjaga SL tetap wajar.
+        const fxEv = syntheticWatchEvent(r.pair, now);
+        fxEv.Event = 'IPO Anthropic';
+        const fxSigDir = fxHtfReady && fxDir
+            ? (fxDir === 'buy' ? 'long' : 'short')
+            : null;
+        const fxResolved = resolveSignalLevels(fxEv, r.pair, 'forex', {
+            dir: fxSigDir, phase: 'watch', basis: 'ipo-watch',
+            movePct: Math.abs(r.score), conf: 78
+        }, now);
+        const fxLv = fxResolved && fxResolved.levels && Number(fxResolved.levels.entry) > 0
+            ? fxResolved
+            : null;
+        const fxLvDir = fxLv && fxLv.dir ? (fxLv.dir === 'long' ? 'buy' : 'sell') : null;
+        const fxLockMismatch = Boolean(fxLv && fxDir && fxLvDir && fxLvDir !== fxDir);
+        let fxLvHtml = '';
+        if (fxLv) {
+            const dec = Number(fxLv.levels.dec) || (Number(fxLv.levels.entry) > 10 ? 3 : 5);
+            const f = n => Number(n).toFixed(dec);
+            const lockInfo = fxLockMismatch
+                ? `⚠️ arah lock lama ${fxLvDir.toUpperCase()} berbeda dari arah sekarang ${fxDir.toUpperCase()} — order lama tetap ditampilkan, evaluasi ulang manual`
+                : `Entry terkunci ${fxLv.lockedAt ? fmtTime(new Date(fxLv.lockedAt)) : '—'} (watch ${Math.round(WATCH_LOCK_TTL_MS / 3600000)} jam, tidak di-gambar ulang)`;
+            fxLvHtml = `<div class="tpsl"><div><b>Entry:</b> ${f(fxLv.levels.entry)}</div><div><b>SL:</b> ${f(fxLv.levels.sl)}</div><div><b>TP:</b> ${f(fxLv.levels.tp)}</div><div><b>TP1:</b> ${f(fxLv.levels.tp1)}</div></div><div class="oco-note">${lockInfo}</div>`;
+        } else {
+            // Pesan jujur: kenapa pair ini belum punya Entry/SL/TP.
+            const why = !fxResolved || !fxResolved.price
+                ? 'feed harga live pair ini belum tersedia'
+                : !fxHtfReady
+                    ? 'menunggu verifikasi tren D/W/M (HTF belum tersedia)'
+                    : !fxDir
+                        ? 'arah final WAIT (netral/diveto katalis)'
+                        : 'level belum bisa dihitung';
+            fxLvHtml = `<div class="oco-note">Entry/SL/TP belum dikunci — ${why}.</div>`;
+        }
         return `<div class="ipo-fx-row${fxConflict ? ' conflict' : ''}">
 <div class="top"><span class="ipo-fx-pair">${esc(r.pair)}</span><span class="fx-badge ${fxCls}">${fxAct}</span></div>
 <div class="ipo-fx-score">Sentimen IPO: skor ${r.score >= 0 ? '+' : ''}${r.score.toFixed(2)} · ${esc(drv)}</div>
 <div class="ipo-fx-sync">${esc(fxSync)}</div>
+${fxLvHtml}
 </div>`;
     }).join('');
     const fxBlock = `<div class="ipo-forex">
 <h5>Market Forex Terdampak <small style="color:var(--muted);font-weight:600">— proyeksi Risk Composite (risk · F&amp;G · DXY), |skor| ≥ ${IPO_FOREX_MIN}</small></h5>
-<div class="meta">Pasangan yang arahnya paling dipengaruhi sentimen risk/dolar saat ini, diurutkan dari yang paling terdampak. <b>Badge arah tetap mengikuti objek final panel Market forecast</b>; angka skor hanya konteks — bukan konfirmasi tambahan dan bukan sinyal entry.</div>
+<div class="meta">Pasangan yang arahnya paling dipengaruhi sentimen risk/dolar saat ini, diurutkan dari yang paling terdampak. <b>Badge arah tetap mengikuti objek final panel Market forecast</b>; angka skor hanya konteks — bukan konfirmasi tambahan arah. Di bawah tiap pair, <b>Entry/SL/TP dikunci</b> (watch 4 jam) dengan arah final yang sudah diverifikasi HTF; tanpa harga live atau arah belum final, level tidak dibuat dan alasannya ditampilkan.</div>
 ${fxRows ? `<div class="ipo-fx-rows">${fxRows}</div>` : `<div class="ipo-fx-rows"><div class="ipo-fx-row"><div class="ipo-fx-sync">Belum ada pair forex yang terdampak signifikan — komponen risk/F&amp;G/DXY masih netral di bawah ambang ${IPO_FOREX_MIN}.</div></div></div>`}
 </div>`;
     body.innerHTML = html + fxBlock;
