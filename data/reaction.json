@@ -1,98 +1,6 @@
 {
-  "generatedAt": "2026-12-18T20:47:51.197Z",
+  "generatedAt": "2026-12-18T23:59:32.565Z",
   "events": {
-    "2026-12-18T15:00:00.000Z|Michigan Inflation Expectations Final": {
-      "releasedAt": "2026-12-18T15:00:00.000Z",
-      "pairs": {
-        "AUD/USD": {
-          "baseClose": 0.6459113955497742,
-          "lastClose": 0.6462035775184631,
-          "movePct": 0.045,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": -0.032,
-          "faded": false
-        },
-        "NZD/USD": {
-          "baseClose": 0.534273624420166,
-          "lastClose": 0.5347307324409485,
-          "movePct": 0.086,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": 0.011,
-          "faded": false
-        }
-      }
-    },
-    "2026-12-18T15:00:00.000Z|Michigan Consumer Sentiment Final": {
-      "releasedAt": "2026-12-18T15:00:00.000Z",
-      "pairs": {
-        "AUD/USD": {
-          "baseClose": 0.6459113955497742,
-          "lastClose": 0.6462035775184631,
-          "movePct": 0.045,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": -0.032,
-          "faded": false
-        },
-        "NZD/USD": {
-          "baseClose": 0.534273624420166,
-          "lastClose": 0.5347307324409485,
-          "movePct": 0.086,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": 0.011,
-          "faded": false
-        }
-      }
-    },
-    "2026-12-18T10:00:00-05:00|Revised UoM Consumer Sentiment": {
-      "releasedAt": "2026-12-18T15:00:00.000Z",
-      "pairs": {
-        "AUD/USD": {
-          "baseClose": 0.6459113955497742,
-          "lastClose": 0.6462035775184631,
-          "movePct": 0.045,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": -0.032,
-          "faded": false
-        },
-        "NZD/USD": {
-          "baseClose": 0.534273624420166,
-          "lastClose": 0.5347307324409485,
-          "movePct": 0.086,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": 0.011,
-          "faded": false
-        }
-      }
-    },
-    "2026-12-18T10:00:00-05:00|Revised UoM Inflation Expectations": {
-      "releasedAt": "2026-12-18T15:00:00.000Z",
-      "pairs": {
-        "AUD/USD": {
-          "baseClose": 0.6459113955497742,
-          "lastClose": 0.6462035775184631,
-          "movePct": 0.045,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": -0.032,
-          "faded": false
-        },
-        "NZD/USD": {
-          "baseClose": 0.534273624420166,
-          "lastClose": 0.5347307324409485,
-          "movePct": 0.086,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": 0.011,
-          "faded": false
-        }
-      }
-    },
     "2026-12-18T19:00:00.000Z|Baker Hughes Gas Rig Count": {
       "releasedAt": "2026-12-18T19:00:00.000Z",
       "pairs": {
@@ -185,24 +93,6 @@
           "minutes": 45,
           "spikePct": 0.044,
           "faded": false
-        },
-        "BTC/USD": {
-          "baseClose": 45759.921875,
-          "lastClose": 45633.44140625,
-          "movePct": -0.276,
-          "dir": "short",
-          "minutes": 45,
-          "spikePct": 0.086,
-          "faded": true
-        },
-        "ETH/USD": {
-          "baseClose": 1499.9599609375,
-          "lastClose": 1499.25,
-          "movePct": -0.047,
-          "dir": "short",
-          "minutes": 45,
-          "spikePct": 0.109,
-          "faded": true
         },
         "US500": {
           "baseClose": 7300.7001953125,
@@ -307,24 +197,6 @@
           "minutes": 45,
           "spikePct": 0.044,
           "faded": false
-        },
-        "BTC/USD": {
-          "baseClose": 45759.921875,
-          "lastClose": 45633.44140625,
-          "movePct": -0.276,
-          "dir": "short",
-          "minutes": 45,
-          "spikePct": 0.086,
-          "faded": true
-        },
-        "ETH/USD": {
-          "baseClose": 1499.9599609375,
-          "lastClose": 1499.25,
-          "movePct": -0.047,
-          "dir": "short",
-          "minutes": 45,
-          "spikePct": 0.109,
-          "faded": true
         },
         "US500": {
           "baseClose": 7300.7001953125,
