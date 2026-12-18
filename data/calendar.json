@@ -1,122 +1,5 @@
 [
   {
-    "Date": "2026-10-19T12:30:00.000Z",
-    "Event": "CPI Common YoY",
-    "Country": "CAD",
-    "Importance": 1,
-    "Forecast": "3.2%",
-    "Previous": "2.6%",
-    "Actual": "2.4%"
-  },
-  {
-    "Date": "2026-10-19T12:30:00.000Z",
-    "Event": "Inflation Rate MoM",
-    "Country": "CAD",
-    "Importance": 2,
-    "Forecast": "0.2%",
-    "Previous": "-0.1%",
-    "Actual": "0.1%"
-  },
-  {
-    "Date": "2026-10-19T12:30:00.000Z",
-    "Event": "Consumer Price Index",
-    "Country": "CAD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "169.8",
-    "Actual": "170"
-  },
-  {
-    "Date": "2026-10-19T12:30:00.000Z",
-    "Event": "Core Inflation Rate MoM s.a",
-    "Country": "CAD",
-    "Importance": 3,
-    "Forecast": "",
-    "Previous": "0.2%",
-    "Actual": "0.1%"
-  },
-  {
-    "Date": "2026-10-19T12:30:00.000Z",
-    "Event": "CPI Median YoY",
-    "Country": "CAD",
-    "Importance": 1,
-    "Forecast": "1.9%",
-    "Previous": "2%",
-    "Actual": "2%"
-  },
-  {
-    "Date": "2026-10-19T12:30:00.000Z",
-    "Event": "CPI Trimmed-Mean YoY",
-    "Country": "CAD",
-    "Importance": 1,
-    "Forecast": "1.9%",
-    "Previous": "1.9%",
-    "Actual": "1.9%"
-  },
-  {
-    "Date": "2026-10-19T12:30:00.000Z",
-    "Event": "Inflation Rate YoY s.a",
-    "Country": "CAD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "3.1%",
-    "Actual": "3.03%"
-  },
-  {
-    "Date": "2026-10-19T12:30:00.000Z",
-    "Event": "Core Inflation Rate YoY",
-    "Country": "CAD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "2.4%",
-    "Actual": "2.2%"
-  },
-  {
-    "Date": "2026-10-19T14:00:00.000Z",
-    "Event": "NAHB Housing Market Index",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "31",
-    "Previous": "32",
-    "Actual": "29"
-  },
-  {
-    "Date": "2026-10-19T15:30:00.000Z",
-    "Event": "BoC Business Outlook Future Sales",
-    "Country": "CAD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "8%",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-19T15:30:00.000Z",
-    "Event": "3-Month Bill Auction Allotted at High",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "36.71%",
-    "Actual": "29.44%"
-  },
-  {
-    "Date": "2026-10-19T15:30:00.000Z",
-    "Event": "3-Month Bill Auction Bid-to-Cover",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "2.68",
-    "Actual": "2.77"
-  },
-  {
-    "Date": "2026-10-19T15:30:00.000Z",
-    "Event": "3-Month Bill Auction Total Accepted",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": "4.095"
-  },
-  {
     "Date": "2026-10-19T18:00:00.000Z",
     "Event": "Unemployment Rate",
     "Country": "EUR",
@@ -15954,7 +15837,7 @@
     "Importance": 1,
     "Forecast": "5.2%",
     "Previous": "5.2%",
-    "Actual": ""
+    "Actual": "5.2%"
   },
   {
     "Date": "2026-12-16T21:45:00.000Z",
@@ -16881,7 +16764,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "-12",
-    "Actual": ""
+    "Actual": "-15"
   },
   {
     "Date": "2026-12-18T06:15:00-05:00",
@@ -16899,7 +16782,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "5.35%",
-    "Actual": ""
+    "Actual": "6.09%"
   },
   {
     "Date": "2026-12-18T13:30:00.000Z",
@@ -16908,7 +16791,7 @@
     "Importance": 2,
     "Forecast": "-0.9%",
     "Previous": "1%",
-    "Actual": ""
+    "Actual": "-0.4%"
   },
   {
     "Date": "2026-12-18T13:30:00.000Z",
@@ -16917,7 +16800,7 @@
     "Importance": 2,
     "Forecast": "-325",
     "Previous": "-246",
-    "Actual": ""
+    "Actual": "-361.4"
   },
   {
     "Date": "2026-12-18T13:30:00.000Z",
@@ -16926,7 +16809,7 @@
     "Importance": 1,
     "Forecast": "-1.4%",
     "Previous": "0.8%",
-    "Actual": ""
+    "Actual": "-1%"
   },
   {
     "Date": "2026-12-18T08:30:00-05:00",
@@ -16944,7 +16827,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "3.7%",
-    "Actual": ""
+    "Actual": "3.5%"
   },
   {
     "Date": "2026-12-18T15:00:00.000Z",
@@ -16953,7 +16836,7 @@
     "Importance": 2,
     "Forecast": "55.8",
     "Previous": "51.5",
-    "Actual": ""
+    "Actual": "56.4"
   },
   {
     "Date": "2026-12-18T10:00:00-05:00",
@@ -17104,7 +16987,7 @@
     "Event": "Consumer Confidence Flash",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "-16.6",
     "Previous": "-16.9",
     "Actual": ""
   },
@@ -17212,7 +17095,7 @@
     "Event": "GDP Growth Rate QoQ Final",
     "Country": "GBP",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "0.7%",
     "Previous": "0.5%",
     "Actual": ""
   },
@@ -17221,7 +17104,7 @@
     "Event": "GDP Growth Rate YoY Final",
     "Country": "GBP",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "1.9%",
     "Previous": "1.4%",
     "Actual": ""
   },
@@ -17428,7 +17311,7 @@
     "Event": "GDP Growth Rate QoQ Final",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "0.6%",
     "Previous": "0.7%",
     "Actual": ""
   },
@@ -17437,7 +17320,7 @@
     "Event": "GDP Growth Rate YoY Final",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "2.7%",
     "Previous": "2.6%",
     "Actual": ""
   },
@@ -17500,7 +17383,7 @@
     "Event": "Personal Spending MoM",
     "Country": "USD",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "0.3%",
     "Previous": "0.3%",
     "Actual": ""
   },
@@ -17554,7 +17437,7 @@
     "Event": "PCE Price Index YoY",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "3.7%",
     "Previous": "3.8%",
     "Actual": ""
   },
@@ -17563,7 +17446,7 @@
     "Event": "Personal Income MoM",
     "Country": "USD",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "0.3%",
     "Previous": "0.7%",
     "Actual": ""
   },
@@ -17572,7 +17455,7 @@
     "Event": "Monthly GDP MoM",
     "Country": "CAD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "0.2%",
     "Previous": "-0.3%",
     "Actual": ""
   },
@@ -17691,6 +17574,24 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "26.8",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-23T13:30:00.000Z",
+    "Event": "Jobless Claims 4-week Average",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "187K",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-23T13:30:00.000Z",
+    "Event": "Initial Jobless Claims",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "181K",
     "Actual": ""
   },
   {
@@ -17914,7 +17815,7 @@
     "Event": "GDP Growth Rate QoQ Final",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "0.6%",
     "Previous": "0.6%",
     "Actual": ""
   },
@@ -17923,7 +17824,7 @@
     "Event": "GDP Growth Rate YoY Final",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "2.1%",
     "Previous": "1.6%",
     "Actual": ""
   },
@@ -18319,7 +18220,7 @@
     "Event": "Goods Trade Balance Adv",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "-141.5",
     "Previous": "-149.5",
     "Actual": ""
   },
@@ -18544,7 +18445,7 @@
     "Event": "Inflation Rate YoY Prel",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "3.8%",
     "Previous": "4.1%",
     "Actual": ""
   },
@@ -18616,7 +18517,7 @@
     "Event": "M3 Money Supply Annual Growth",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "3.5%",
     "Previous": "3.6%",
     "Actual": ""
   },
@@ -19408,7 +19309,7 @@
     "Event": "S&P Global Manufacturing PMI Final",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "52.1",
     "Previous": "",
     "Actual": ""
   },
@@ -19435,7 +19336,7 @@
     "Event": "S&P Global Manufacturing PMI Final",
     "Country": "GBP",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "51.5",
     "Previous": "",
     "Actual": ""
   },
@@ -20038,7 +19939,7 @@
     "Event": "ISM Manufacturing PMI",
     "Country": "USD",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "55.1",
     "Previous": "55.4",
     "Actual": ""
   },
@@ -20308,7 +20209,7 @@
     "Event": "S&P Global Services PMI Final",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "50.9",
     "Previous": "",
     "Actual": ""
   },
@@ -20335,7 +20236,7 @@
     "Event": "S&P Global Composite PMI Final",
     "Country": "GBP",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "50.5",
     "Previous": "",
     "Actual": ""
   },
@@ -20344,7 +20245,7 @@
     "Event": "S&P Global Services PMI Final",
     "Country": "GBP",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "50.5",
     "Previous": "",
     "Actual": ""
   },
@@ -20362,7 +20263,7 @@
     "Event": "Core Inflation Rate YoY Flash",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "2.5%",
     "Previous": "2.4%",
     "Actual": ""
   },
@@ -20380,7 +20281,7 @@
     "Event": "Inflation Rate YoY Flash",
     "Country": "EUR",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "3.7%",
     "Previous": "3.7%",
     "Actual": ""
   },
@@ -20749,7 +20650,7 @@
     "Event": "Unemployment Rate",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "6.6%",
     "Previous": "4%",
     "Actual": ""
   },
@@ -22811,7 +22712,7 @@
     "Country": "GBP",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-15",
     "Actual": ""
   },
   {
@@ -23009,7 +22910,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "5.2%",
     "Actual": ""
   },
   {
@@ -23103,6 +23004,132 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-18T11:00:00.000Z",
+    "Event": "CBI Distributive Trades",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T13:30:00.000Z",
+    "Event": "New Housing Price Index MoM",
+    "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T13:30:00.000Z",
+    "Event": "Chicago Fed National Activity Index",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T13:30:00.000Z",
+    "Event": "CPI Common YoY",
+    "Country": "CAD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.5%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T13:30:00.000Z",
+    "Event": "Inflation Rate MoM",
+    "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-0.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T13:30:00.000Z",
+    "Event": "Consumer Price Index",
+    "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "169.3",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T13:30:00.000Z",
+    "Event": "Core Inflation Rate MoM s.a",
+    "Country": "CAD",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "0.1%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T13:30:00.000Z",
+    "Event": "CPI Median YoY",
+    "Country": "CAD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T13:30:00.000Z",
+    "Event": "CPI Trimmed-Mean YoY",
+    "Country": "CAD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "1.7%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T13:30:00.000Z",
+    "Event": "Core Inflation Rate YoY",
+    "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "1.8%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T13:30:00.000Z",
+    "Event": "Inflation Rate YoY s.a",
+    "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "2.48%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T16:30:00.000Z",
+    "Event": "3-Month Bill Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T16:30:00.000Z",
+    "Event": "3-Month Bill Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-18T16:30:00.000Z",
+    "Event": "3-Month Bill Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-21T00:30:00.000Z",
     "Event": "Part Time Employment Chg",
     "Country": "AUD",
@@ -23118,6 +23145,15 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T13:30:00.000Z",
+    "Event": "Retail Sales YoY",
+    "Country": "CAD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "6.09%",
     "Actual": ""
   }
 ]
