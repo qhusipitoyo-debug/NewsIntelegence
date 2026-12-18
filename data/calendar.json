@@ -1,14 +1,5 @@
 [
   {
-    "Date": "2026-10-19T18:00:00.000Z",
-    "Event": "Unemployment Rate",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "5.3%",
-    "Previous": "5.2%",
-    "Actual": "5.2%"
-  },
-  {
     "Date": "2026-10-20T05:00:00.000Z",
     "Event": "PPI MoM",
     "Country": "EUR",
@@ -16863,7 +16854,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "126",
-    "Actual": ""
+    "Actual": "126"
   },
   {
     "Date": "2026-12-18T19:00:00.000Z",
@@ -16872,7 +16863,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "472",
-    "Actual": ""
+    "Actual": "476"
   },
   {
     "Date": "2026-12-20T20:00:00.000Z",
@@ -17464,7 +17455,7 @@
     "Event": "Core PCE Prices QoQ Final",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "2.5%",
     "Previous": "3.3%",
     "Actual": ""
   },
@@ -17473,7 +17464,7 @@
     "Event": "GDP Price Index QoQ Final",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "1.9%",
     "Previous": "6.1%",
     "Actual": ""
   },
@@ -17590,7 +17581,7 @@
     "Event": "Initial Jobless Claims",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "190K",
     "Previous": "181K",
     "Actual": ""
   },
@@ -17608,7 +17599,7 @@
     "Event": "New Home Sales",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "0.65",
     "Previous": "0.7",
     "Actual": ""
   },
@@ -17753,7 +17744,7 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "126",
     "Actual": ""
   },
   {
@@ -17762,7 +17753,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "476",
     "Actual": ""
   },
   {
@@ -18337,7 +18328,7 @@
     "Event": "S&P/Case-Shiller 20-City Home Price MoM s.a",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "0.1%",
     "Previous": "0.1%",
     "Actual": ""
   },
@@ -18346,7 +18337,7 @@
     "Event": "S&P/Case-Shiller Home Price YoY",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "2.4%",
     "Previous": "2.6%",
     "Actual": ""
   },
@@ -18625,7 +18616,7 @@
     "Event": "Chicago PMI",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "56.5",
     "Previous": "57.4",
     "Actual": ""
   },
@@ -20875,7 +20866,7 @@
     "Event": "ISM Services PMI",
     "Country": "USD",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "55.3",
     "Previous": "55.8",
     "Actual": ""
   },
@@ -21280,7 +21271,7 @@
     "Event": "Average Hourly Earnings MoM",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "0.3%",
     "Previous": "0.2%",
     "Actual": ""
   },
@@ -21325,7 +21316,7 @@
     "Event": "Non Farm Payrolls",
     "Country": "USD",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "75K",
     "Previous": "-6K",
     "Actual": ""
   },
@@ -21334,7 +21325,7 @@
     "Event": "U6 Unemployment Rate",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "4.1%",
     "Previous": "7.5%",
     "Actual": ""
   },

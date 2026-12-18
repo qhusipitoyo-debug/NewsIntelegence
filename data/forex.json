@@ -1,70 +1,70 @@
 {
-  "generatedAt": "2026-12-18T16:33:02.319Z",
+  "generatedAt": "2026-12-18T20:47:50.152Z",
   "source": "OANDA (TradingView live)",
   "anchor": "OANDA",
   "quotes": {
     "EUR/USD": {
-      "price": 1.06854,
-      "consensus": 1.06852,
+      "price": 1.06778,
+      "consensus": 1.06778,
       "source": "OANDA",
-      "changePct": -0.37108865102747485,
-      "crossCheckPct": 0.007,
-      "providers": {
-        "OANDA": 1.06854,
-        "SAXO": 1.068485,
-        "FOREXCOM": 1.068535,
-        "CAPITALCOM": 1.06849,
-        "PEPPERSTONE": 1.06853,
-        "VANTAGE": 1.06857,
-        "FPMARKETS": 1.06854,
-        "EIGHTCAP": 1.06849,
-        "BLACKBULL": 1.06847,
-        "THINKMARKETS": 1.06846,
-        "SKILLING": 1.06852
-      },
-      "updatedAt": "2026-12-18T16:33:02.319Z"
-    },
-    "GBP/USD": {
-      "price": 1.27834,
-      "consensus": 1.27827,
-      "source": "OANDA",
-      "changePct": -0.05316570499288626,
-      "crossCheckPct": 0.009,
-      "providers": {
-        "OANDA": 1.27834,
-        "SAXO": 1.27827,
-        "FOREXCOM": 1.278225,
-        "CAPITALCOM": 1.27829,
-        "PEPPERSTONE": 1.27835,
-        "VANTAGE": 1.27834,
-        "FPMARKETS": 1.27833,
-        "EIGHTCAP": 1.27822,
-        "BLACKBULL": 1.27827,
-        "THINKMARKETS": 1.27827,
-        "SKILLING": 1.27822
-      },
-      "updatedAt": "2026-12-18T16:33:02.319Z"
-    },
-    "USD/JPY": {
-      "price": 161.643,
-      "consensus": 161.641,
-      "source": "OANDA",
-      "changePct": 0.07057556228293639,
+      "changePct": -0.4419498004699182,
       "crossCheckPct": 0.006,
       "providers": {
-        "OANDA": 161.643,
-        "SAXO": 161.648,
-        "FOREXCOM": 161.644,
-        "CAPITALCOM": 161.637,
-        "PEPPERSTONE": 161.648,
-        "VANTAGE": 161.643,
-        "FPMARKETS": 161.641,
-        "EIGHTCAP": 161.64,
-        "BLACKBULL": 161.637,
-        "THINKMARKETS": 161.636,
-        "SKILLING": 161.633
+        "OANDA": 1.06778,
+        "SAXO": 1.06779,
+        "FOREXCOM": 1.06779,
+        "CAPITALCOM": 1.06775,
+        "PEPPERSTONE": 1.06778,
+        "VANTAGE": 1.0678,
+        "FPMARKETS": 1.06779,
+        "EIGHTCAP": 1.06774,
+        "BLACKBULL": 1.06772,
+        "THINKMARKETS": 1.06774,
+        "SKILLING": 1.06775
       },
-      "updatedAt": "2026-12-18T16:33:02.319Z"
+      "updatedAt": "2026-12-18T20:47:50.152Z"
+    },
+    "GBP/USD": {
+      "price": 1.27789,
+      "consensus": 1.27785,
+      "source": "OANDA",
+      "changePct": -0.08834889212053568,
+      "crossCheckPct": 0.005,
+      "providers": {
+        "OANDA": 1.27789,
+        "SAXO": 1.27788,
+        "FOREXCOM": 1.27789,
+        "CAPITALCOM": 1.27782,
+        "PEPPERSTONE": 1.27785,
+        "VANTAGE": 1.27787,
+        "FPMARKETS": 1.27789,
+        "EIGHTCAP": 1.27783,
+        "BLACKBULL": 1.27782,
+        "THINKMARKETS": 1.27784,
+        "SKILLING": 1.27784
+      },
+      "updatedAt": "2026-12-18T20:47:50.152Z"
+    },
+    "USD/JPY": {
+      "price": 161.752,
+      "consensus": 161.748,
+      "source": "OANDA",
+      "changePct": 0.13805570516750132,
+      "crossCheckPct": 0.007,
+      "providers": {
+        "OANDA": 161.752,
+        "SAXO": 161.7495,
+        "FOREXCOM": 161.753,
+        "CAPITALCOM": 161.747,
+        "PEPPERSTONE": 161.748,
+        "VANTAGE": 161.75,
+        "FPMARKETS": 161.75,
+        "EIGHTCAP": 161.746,
+        "BLACKBULL": 161.746,
+        "THINKMARKETS": 161.745,
+        "SKILLING": 161.741
+      },
+      "updatedAt": "2026-12-18T20:47:50.152Z"
     },
     "USD/CHF": {
       "price": 0.86864,
@@ -74,134 +74,134 @@
       "crossCheckPct": 0.007,
       "providers": {
         "OANDA": 0.86864,
-        "SAXO": 0.8687,
-        "FOREXCOM": 0.8687,
-        "CAPITALCOM": 0.86863,
+        "SAXO": 0.86865,
+        "FOREXCOM": 0.868655,
+        "CAPITALCOM": 0.86858,
         "PEPPERSTONE": 0.86864,
-        "VANTAGE": 0.86865,
-        "FPMARKETS": 0.86865,
+        "VANTAGE": 0.86866,
+        "FPMARKETS": 0.86864,
         "EIGHTCAP": 0.86858,
-        "BLACKBULL": 0.86861,
-        "THINKMARKETS": 0.86862,
-        "SKILLING": 0.86859
+        "BLACKBULL": 0.86859,
+        "THINKMARKETS": 0.86859,
+        "SKILLING": 0.86858
       },
-      "updatedAt": "2026-12-18T16:33:02.319Z"
+      "updatedAt": "2026-12-18T20:47:50.152Z"
     },
     "AUD/USD": {
-      "price": 0.64724,
-      "consensus": 0.64721,
+      "price": 0.6467,
+      "consensus": 0.646695,
       "source": "OANDA",
-      "changePct": 0.37374191647411303,
-      "crossCheckPct": 0.012,
+      "changePct": 0.2899989144425722,
+      "crossCheckPct": 0.011,
       "providers": {
-        "OANDA": 0.64724,
-        "SAXO": 0.647245,
-        "FOREXCOM": 0.647235,
-        "CAPITALCOM": 0.6472,
-        "PEPPERSTONE": 0.64724,
-        "VANTAGE": 0.64721,
-        "FPMARKETS": 0.64725,
-        "EIGHTCAP": 0.64718,
-        "BLACKBULL": 0.64718,
-        "THINKMARKETS": 0.64719,
-        "SKILLING": 0.64716
+        "OANDA": 0.6467,
+        "SAXO": 0.646695,
+        "FOREXCOM": 0.6467,
+        "CAPITALCOM": 0.64668,
+        "PEPPERSTONE": 0.64671,
+        "VANTAGE": 0.6467,
+        "FPMARKETS": 0.64671,
+        "EIGHTCAP": 0.64664,
+        "BLACKBULL": 0.64664,
+        "THINKMARKETS": 0.64665,
+        "SKILLING": 0.64663
       },
-      "updatedAt": "2026-12-18T16:33:02.319Z"
+      "updatedAt": "2026-12-18T20:47:50.152Z"
     },
     "USD/CAD": {
-      "price": 1.44243,
-      "consensus": 1.4424,
+      "price": 1.44216,
+      "consensus": 1.44214,
       "source": "OANDA",
-      "changePct": -0.11633462824853395,
-      "crossCheckPct": 0.013,
-      "providers": {
-        "OANDA": 1.44243,
-        "SAXO": 1.442415,
-        "FOREXCOM": 1.442415,
-        "CAPITALCOM": 1.44229,
-        "PEPPERSTONE": 1.4424,
-        "VANTAGE": 1.44242,
-        "FPMARKETS": 1.44241,
-        "EIGHTCAP": 1.44234,
-        "BLACKBULL": 1.44233,
-        "THINKMARKETS": 1.44226,
-        "SKILLING": 1.44224
-      },
-      "updatedAt": "2026-12-18T16:33:02.319Z"
-    },
-    "NZD/USD": {
-      "price": 0.53596,
-      "consensus": 0.53596,
-      "source": "OANDA",
-      "changePct": 0.20753482284751693,
-      "crossCheckPct": 0.009,
-      "providers": {
-        "OANDA": 0.53596,
-        "SAXO": 0.53596,
-        "FOREXCOM": 0.53601,
-        "CAPITALCOM": 0.53591,
-        "PEPPERSTONE": 0.536,
-        "VANTAGE": 0.53598,
-        "FPMARKETS": 0.53601,
-        "EIGHTCAP": 0.53592,
-        "BLACKBULL": 0.53591,
-        "THINKMARKETS": 0.53596,
-        "SKILLING": 0.53591
-      },
-      "updatedAt": "2026-12-18T16:33:02.319Z"
-    },
-    "GBP/JPY": {
-      "price": 206.632,
-      "consensus": 206.623,
-      "source": "OANDA",
-      "changePct": 0.01645708090106962,
-      "crossCheckPct": 0.009,
-      "providers": {
-        "OANDA": 206.632,
-        "SAXO": 206.623,
-        "FOREXCOM": 206.6245,
-        "CAPITALCOM": 206.621,
-        "PEPPERSTONE": 206.623,
-        "VANTAGE": 206.619,
-        "FPMARKETS": 206.627,
-        "EIGHTCAP": 206.614,
-        "BLACKBULL": 206.623,
-        "THINKMARKETS": 206.627,
-        "SKILLING": 206.623
-      },
-      "updatedAt": "2026-12-18T16:33:02.319Z"
-    },
-    "EUR/JPY": {
-      "price": 172.725,
-      "consensus": 172.721,
-      "source": "OANDA",
-      "changePct": -0.29612440688532843,
+      "changePct": -0.1350312649313346,
       "crossCheckPct": 0.008,
       "providers": {
-        "OANDA": 172.725,
-        "SAXO": 172.721,
-        "FOREXCOM": 172.7215,
-        "CAPITALCOM": 172.711,
-        "PEPPERSTONE": 172.722,
-        "VANTAGE": 172.723,
-        "FPMARKETS": 172.723,
-        "EIGHTCAP": 172.715,
-        "BLACKBULL": 172.713,
-        "THINKMARKETS": 172.713,
-        "SKILLING": 172.713
+        "OANDA": 1.44216,
+        "SAXO": 1.442165,
+        "FOREXCOM": 1.442185,
+        "CAPITALCOM": 1.44207,
+        "PEPPERSTONE": 1.44214,
+        "VANTAGE": 1.44219,
+        "FPMARKETS": 1.44217,
+        "EIGHTCAP": 1.44209,
+        "BLACKBULL": 1.4421,
+        "THINKMARKETS": 1.44209,
+        "SKILLING": 1.44205
       },
-      "updatedAt": "2026-12-18T16:33:02.319Z"
+      "updatedAt": "2026-12-18T20:47:50.152Z"
+    },
+    "NZD/USD": {
+      "price": 0.53584,
+      "consensus": 0.53581,
+      "source": "OANDA",
+      "changePct": 0.1850986257829177,
+      "crossCheckPct": 0.021,
+      "providers": {
+        "OANDA": 0.53584,
+        "SAXO": 0.535855,
+        "FOREXCOM": 0.53585,
+        "CAPITALCOM": 0.53577,
+        "PEPPERSTONE": 0.53581,
+        "VANTAGE": 0.53584,
+        "FPMARKETS": 0.53585,
+        "EIGHTCAP": 0.53577,
+        "BLACKBULL": 0.53577,
+        "THINKMARKETS": 0.53578,
+        "SKILLING": 0.53573
+      },
+      "updatedAt": "2026-12-18T20:47:50.152Z"
+    },
+    "GBP/JPY": {
+      "price": 206.696,
+      "consensus": 206.693,
+      "source": "OANDA",
+      "changePct": 0.04743511553838119,
+      "crossCheckPct": 0.006,
+      "providers": {
+        "OANDA": 206.696,
+        "SAXO": 206.6985,
+        "FOREXCOM": 206.699,
+        "CAPITALCOM": 206.69,
+        "PEPPERSTONE": 206.699,
+        "VANTAGE": 206.695,
+        "FPMARKETS": 206.693,
+        "EIGHTCAP": 206.684,
+        "BLACKBULL": 206.692,
+        "THINKMARKETS": 206.692,
+        "SKILLING": 206.689
+      },
+      "updatedAt": "2026-12-18T20:47:50.152Z"
+    },
+    "EUR/JPY": {
+      "price": 172.715,
+      "consensus": 172.711,
+      "source": "OANDA",
+      "changePct": -0.3018968124776297,
+      "crossCheckPct": 0.006,
+      "providers": {
+        "OANDA": 172.715,
+        "SAXO": 172.713,
+        "FOREXCOM": 172.7145,
+        "CAPITALCOM": 172.704,
+        "PEPPERSTONE": 172.711,
+        "VANTAGE": 172.714,
+        "FPMARKETS": 172.714,
+        "EIGHTCAP": 172.71,
+        "BLACKBULL": 172.705,
+        "THINKMARKETS": 172.707,
+        "SKILLING": 172.705
+      },
+      "updatedAt": "2026-12-18T20:47:50.152Z"
     }
   },
   "rates": {
     "USD": 1,
-    "EUR": 0.9358564021936474,
-    "GBP": 0.782264499272494,
-    "JPY": 161.643,
+    "EUR": 0.9365225046357865,
+    "GBP": 0.7825399682288773,
+    "JPY": 161.752,
     "CHF": 0.86864,
-    "AUD": 1.545021939311538,
-    "CAD": 1.44243,
-    "NZD": 1.8658108814090604
+    "AUD": 1.5463120457708364,
+    "CAD": 1.44216,
+    "NZD": 1.8662287249925351
   },
   "providers": {
     "OANDA": {
