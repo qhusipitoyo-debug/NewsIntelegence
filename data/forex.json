@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T15:28:13.171Z",
+  "generatedAt": "2026-12-19T19:13:58.254Z",
   "source": "OANDA (TradingView live)",
   "anchor": "OANDA",
   "quotes": {
@@ -22,7 +22,7 @@
         "THINKMARKETS": 1.06643,
         "SKILLING": 1.06656
       },
-      "updatedAt": "2026-12-19T15:28:13.171Z"
+      "updatedAt": "2026-12-19T19:13:58.254Z"
     },
     "GBP/USD": {
       "price": 1.27718,
@@ -43,7 +43,7 @@
         "THINKMARKETS": 1.2769,
         "SKILLING": 1.27691
       },
-      "updatedAt": "2026-12-19T15:28:13.171Z"
+      "updatedAt": "2026-12-19T19:13:58.254Z"
     },
     "USD/JPY": {
       "price": 161.798,
@@ -64,7 +64,7 @@
         "THINKMARKETS": 161.793,
         "SKILLING": 161.775
       },
-      "updatedAt": "2026-12-19T15:28:13.171Z"
+      "updatedAt": "2026-12-19T19:13:58.254Z"
     },
     "USD/CHF": {
       "price": 0.8693,
@@ -85,7 +85,7 @@
         "THINKMARKETS": 0.8693,
         "SKILLING": 0.8691
       },
-      "updatedAt": "2026-12-19T15:28:13.171Z"
+      "updatedAt": "2026-12-19T19:13:58.254Z"
     },
     "AUD/USD": {
       "price": 0.6461,
@@ -106,7 +106,7 @@
         "THINKMARKETS": 0.6461,
         "SKILLING": 0.64558
       },
-      "updatedAt": "2026-12-19T15:28:13.171Z"
+      "updatedAt": "2026-12-19T19:13:58.254Z"
     },
     "USD/CAD": {
       "price": 1.44253,
@@ -127,7 +127,7 @@
         "THINKMARKETS": 1.44183,
         "SKILLING": 1.4421
       },
-      "updatedAt": "2026-12-19T15:28:13.171Z"
+      "updatedAt": "2026-12-19T19:13:58.254Z"
     },
     "NZD/USD": {
       "price": 0.53538,
@@ -148,7 +148,7 @@
         "THINKMARKETS": 0.53533,
         "SKILLING": 0.53497
       },
-      "updatedAt": "2026-12-19T15:28:13.171Z"
+      "updatedAt": "2026-12-19T19:13:58.254Z"
     },
     "GBP/JPY": {
       "price": 206.632,
@@ -169,7 +169,7 @@
         "THINKMARKETS": 206.614,
         "SKILLING": 206.591
       },
-      "updatedAt": "2026-12-19T15:28:13.171Z"
+      "updatedAt": "2026-12-19T19:13:58.254Z"
     },
     "EUR/JPY": {
       "price": 172.59,
@@ -190,7 +190,7 @@
         "THINKMARKETS": 172.561,
         "SKILLING": 172.553
       },
-      "updatedAt": "2026-12-19T15:28:13.171Z"
+      "updatedAt": "2026-12-19T19:13:58.254Z"
     }
   },
   "rates": {

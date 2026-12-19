@@ -23148,6 +23148,33 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-19T16:30:00.000Z",
+    "Event": "52-Week Bill Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T16:30:00.000Z",
+    "Event": "52-Week Bill Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T16:30:00.000Z",
+    "Event": "52-Week Bill Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-21T00:30:00.000Z",
     "Event": "Part Time Employment Chg",
     "Country": "AUD",
