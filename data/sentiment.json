@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T04:15:58.502Z",
+  "generatedAt": "2026-12-19T10:13:19.075Z",
   "cnn": null,
   "crypto": {
     "score": 12,
@@ -25,7 +25,7 @@
       "source": "Yahoo DX-Y.NYB"
     },
     "fed": {
-      "impliedRate": 4.53,
+      "impliedRate": 4.065,
       "change1d": 0.01,
       "z": 1.465,
       "inflation": {
@@ -57,8 +57,8 @@
     "flows": {
       "etfChange1d": -1.5355,
       "etfChange5d": -1.9851,
-      "spotChange5d": -1.8324,
-      "basis5d": -0.1527,
+      "spotChange5d": -1.7576,
+      "basis5d": -0.2275,
       "volumeRatio": 0.7765,
       "sharesOutstanding": 1172300000,
       "sharesAsOf": "Dec 18, 2026",
@@ -70,13 +70,13 @@
     }
   },
   "goldDrivers": {
-    "score": -29,
+    "score": -30,
     "label": "Bearish",
     "parts": {
       "yield": -12,
       "dxy": -53,
       "fed": -50,
-      "flows": 1
+      "flows": -1
     },
     "weights": {
       "yield": 0.3,

@@ -1,131 +1,5 @@
 [
   {
-    "Date": "2026-10-20T05:00:00.000Z",
-    "Event": "PPI MoM",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "1.4%",
-    "Actual": "1.4%"
-  },
-  {
-    "Date": "2026-10-20T05:00:00.000Z",
-    "Event": "PPI YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "3.3%",
-    "Actual": "4.2%"
-  },
-  {
-    "Date": "2026-10-20T05:00:00.000Z",
-    "Event": "Unemployment Rate",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "10.1%",
-    "Actual": "10.5%"
-  },
-  {
-    "Date": "2026-10-20T06:00:00.000Z",
-    "Event": "Private Sector Pay Growth (3Mo/Yr)",
-    "Country": "GBP",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "2.9%",
-    "Actual": "3.1%"
-  },
-  {
-    "Date": "2026-10-20T06:00:00.000Z",
-    "Event": "Average Earnings incl. Bonus (3Mo/Yr)",
-    "Country": "GBP",
-    "Importance": 2,
-    "Forecast": "3.8%",
-    "Previous": "3.9%",
-    "Actual": "3.8%"
-  },
-  {
-    "Date": "2026-10-20T06:00:00.000Z",
-    "Event": "Average Earnings Excluding Bonus",
-    "Country": "GBP",
-    "Importance": 2,
-    "Forecast": "3.6%",
-    "Previous": "3.6%",
-    "Actual": "3.7%"
-  },
-  {
-    "Date": "2026-10-20T06:00:00.000Z",
-    "Event": "Employment Change",
-    "Country": "GBP",
-    "Importance": 2,
-    "Forecast": "5",
-    "Previous": "67",
-    "Actual": "102"
-  },
-  {
-    "Date": "2026-10-20T06:00:00.000Z",
-    "Event": "Unemployment Rate",
-    "Country": "GBP",
-    "Importance": 3,
-    "Forecast": "5%",
-    "Previous": "4.9%",
-    "Actual": "4.7%"
-  },
-  {
-    "Date": "2026-10-20T06:00:00.000Z",
-    "Event": "HMRC Payrolls Change",
-    "Country": "GBP",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "-7K",
-    "Actual": "20K"
-  },
-  {
-    "Date": "2026-10-20T06:00:00.000Z",
-    "Event": "PPI MoM",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "1.5%",
-    "Previous": "1.1%",
-    "Actual": "1.9%"
-  },
-  {
-    "Date": "2026-10-20T06:00:00.000Z",
-    "Event": "PPI YoY",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "6.2%",
-    "Previous": "4.6%",
-    "Actual": "6.7%"
-  },
-  {
-    "Date": "2026-10-20T08:00:00.000Z",
-    "Event": "Current Account s.a",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "27.17",
-    "Actual": "8.71"
-  },
-  {
-    "Date": "2026-10-20T09:00:00.000Z",
-    "Event": "ZEW Economic Sentiment Index",
-    "Country": "EUR",
-    "Importance": 3,
-    "Forecast": "30",
-    "Previous": "34.7",
-    "Actual": "28.1"
-  },
-  {
-    "Date": "2026-10-20T09:00:00.000Z",
-    "Event": "Construction Output MoM",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "0.19%",
-    "Actual": "1.85%"
-  },
-  {
     "Date": "2026-10-20T11:15:00.000Z",
     "Event": "ADP Employment Change Weekly",
     "Country": "USD",
@@ -23118,6 +22992,195 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T07:00:00.000Z",
+    "Event": "Private Sector Pay Growth (3Mo/Yr)",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "3%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T07:00:00.000Z",
+    "Event": "Average Earnings incl. Bonus (3Mo/Yr)",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "3.3%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T07:00:00.000Z",
+    "Event": "Average Earnings Excluding Bonus",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "3.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T07:00:00.000Z",
+    "Event": "Employment Change",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "114",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T07:00:00.000Z",
+    "Event": "Unemployment Rate",
+    "Country": "GBP",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "4.7%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T07:00:00.000Z",
+    "Event": "HMRC Payrolls Change",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "1K",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T08:00:00.000Z",
+    "Event": "Inflation Rate MoM Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-0.19%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T08:00:00.000Z",
+    "Event": "Austria-CPI-CPI NSA*",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "104",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T08:00:00.000Z",
+    "Event": "Inflation Rate YoY Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "3.06%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T08:00:00.000Z",
+    "Event": "Harmonised Inflation Rate MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-0.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T08:00:00.000Z",
+    "Event": "Harmonised Inflation Rate YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T09:00:00.000Z",
+    "Event": "Current Account s.a",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "2.6",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T10:00:00.000Z",
+    "Event": "ZEW Economic Sentiment Index",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "24",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T10:00:00.000Z",
+    "Event": "Core Inflation Rate MoM Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-0.7%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T10:00:00.000Z",
+    "Event": "HICP Excluding Tobacco",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "104.09",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T10:00:00.000Z",
+    "Event": "Core Inflation Rate YoY Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T10:00:00.000Z",
+    "Event": "Inflation Rate MoM Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-0.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T10:00:00.000Z",
+    "Event": "Inflation Rate YoY Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "3.7%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T10:00:00.000Z",
+    "Event": "HICP ex Food & Energy MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-0.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T10:00:00.000Z",
+    "Event": "HICP ex Food & Energy YoY Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.1%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-19T10:00:00.000Z",
+    "Event": "Euro Zone-Inflation-HICP Ex-Tobacco Revised*",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "104.09",
     "Actual": ""
   },
   {
