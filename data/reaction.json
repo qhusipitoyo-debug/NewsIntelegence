@@ -1,4 +1,28 @@
 {
-  "generatedAt": "2026-12-20T20:12:25.573Z",
-  "events": {}
+  "generatedAt": "2026-12-20T23:31:43.674Z",
+  "events": {
+    "2026-12-20T20:00:00.000Z|Westpac Consumer Confidence": {
+      "releasedAt": "2026-12-20T20:00:00.000Z",
+      "pairs": {
+        "BTC/USD": {
+          "baseClose": 46839.859375,
+          "lastClose": 46721.46875,
+          "movePct": -0.253,
+          "dir": "short",
+          "minutes": 45,
+          "spikePct": 0.044,
+          "faded": false
+        },
+        "ETH/USD": {
+          "baseClose": 1554.1300048828125,
+          "lastClose": 1548.9300537109375,
+          "movePct": -0.335,
+          "dir": "short",
+          "minutes": 45,
+          "spikePct": 0.03,
+          "faded": false
+        }
+      }
+    }
+  }
 }
