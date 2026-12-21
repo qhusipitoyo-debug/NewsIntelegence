@@ -1,203 +1,5 @@
 [
   {
-    "Date": "2026-10-22T10:00:00.000Z",
-    "Event": "CBI Business Optimism Index",
-    "Country": "GBP",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "-36",
-    "Actual": "-27"
-  },
-  {
-    "Date": "2026-10-22T10:00:00.000Z",
-    "Event": "CBI Industrial Trends Orders",
-    "Country": "GBP",
-    "Importance": 2,
-    "Forecast": "-20",
-    "Previous": "-9",
-    "Actual": "-32"
-  },
-  {
-    "Date": "2026-10-22T12:30:00.000Z",
-    "Event": "PPI MoM",
-    "Country": "CAD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "1.2%",
-    "Actual": "2%"
-  },
-  {
-    "Date": "2026-10-22T12:30:00.000Z",
-    "Event": "PPI YoY",
-    "Country": "CAD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "13.2%",
-    "Actual": "14.5%"
-  },
-  {
-    "Date": "2026-10-22T12:30:00.000Z",
-    "Event": "Commodity Prices YoY",
-    "Country": "CAD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "22.9%",
-    "Actual": "27%"
-  },
-  {
-    "Date": "2026-10-22T12:30:00.000Z",
-    "Event": "United States-ExportSales-Soybn Oil Exp Sls Nxt Yr Net *",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0",
-    "Actual": "0"
-  },
-  {
-    "Date": "2026-10-22T12:30:00.000Z",
-    "Event": "USDA Soybean Oil Net Export Sales",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "1.2",
-    "Actual": "0.9"
-  },
-  {
-    "Date": "2026-10-22T12:30:00.000Z",
-    "Event": "USDA Pork Gross Export Sales",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "38.1",
-    "Actual": "39.5"
-  },
-  {
-    "Date": "2026-10-22T12:30:00.000Z",
-    "Event": "Jobless Claims 4-week Average",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "198.75K",
-    "Actual": "198K"
-  },
-  {
-    "Date": "2026-10-22T12:30:00.000Z",
-    "Event": "Initial Jobless Claims",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "200K",
-    "Previous": "200K",
-    "Actual": "195K"
-  },
-  {
-    "Date": "2026-10-22T12:30:00.000Z",
-    "Event": "New Housing Price Index MoM",
-    "Country": "CAD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "-0.1%",
-    "Actual": "-0.2%"
-  },
-  {
-    "Date": "2026-10-22T12:30:00.000Z",
-    "Event": "House Price Index YoY",
-    "Country": "CAD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "-2.03%",
-    "Actual": "-2.04%"
-  },
-  {
-    "Date": "2026-10-22T14:00:00.000Z",
-    "Event": "Consumer Confidence Flash",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "-17",
-    "Previous": "-16.5",
-    "Actual": "-17.9"
-  },
-  {
-    "Date": "2026-10-22T14:30:00.000Z",
-    "Event": "EIA Natural Gas Stocks Change",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "67",
-    "Actual": "77"
-  },
-  {
-    "Date": "2026-10-22T15:00:00.000Z",
-    "Event": "Kansas Fed Composite Index",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "14",
-    "Actual": "11"
-  },
-  {
-    "Date": "2026-10-22T15:00:00.000Z",
-    "Event": "Kansas Fed Manufacturing Index",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "20",
-    "Actual": "16"
-  },
-  {
-    "Date": "2026-10-22T15:30:00.000Z",
-    "Event": "4-Week Bill Auction Allotted at High",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "15.67%",
-    "Actual": "32.92%"
-  },
-  {
-    "Date": "2026-10-22T15:30:00.000Z",
-    "Event": "4-Week Bill Auction Bid-to-Cover",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "2.56",
-    "Actual": "2.82"
-  },
-  {
-    "Date": "2026-10-22T15:30:00.000Z",
-    "Event": "4-Week Bill Auction Total Accepted",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": "3.945"
-  },
-  {
-    "Date": "2026-10-22T17:00:00.000Z",
-    "Event": "5-Year TIPS Auction Allotted at High",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "36.1%",
-    "Actual": "68.33%"
-  },
-  {
-    "Date": "2026-10-22T17:00:00.000Z",
-    "Event": "5-Year TIPS Auction Bid-to-Cover",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "2.61",
-    "Actual": "2.41"
-  },
-  {
-    "Date": "2026-10-22T17:00:00.000Z",
-    "Event": "5-Year TIPS Auction Total Accepted",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "24",
-    "Actual": "26"
-  },
-  {
     "Date": "2026-10-22T20:30:00.000Z",
     "Event": "Fed Balance Sheet",
     "Country": "USD",
@@ -16323,7 +16125,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.8%",
-    "Actual": ""
+    "Actual": "1.5%"
   },
   {
     "Date": "2026-12-21T11:00:00.000Z",
@@ -16332,7 +16134,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "3.1%",
-    "Actual": ""
+    "Actual": "4.5%"
   },
   {
     "Date": "2026-12-21T11:00:00.000Z",
@@ -16350,7 +16152,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "9",
-    "Actual": ""
+    "Actual": "-16"
   },
   {
     "Date": "2026-12-21T13:30:00.000Z",
@@ -16359,7 +16161,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "-0.06",
-    "Actual": ""
+    "Actual": "-0.15"
   },
   {
     "Date": "2026-12-21T15:00:00.000Z",
@@ -16368,7 +16170,7 @@
     "Importance": 2,
     "Forecast": "-16.6",
     "Previous": "-16.9",
-    "Actual": ""
+    "Actual": "-16.1"
   },
   {
     "Date": "2026-12-21T10:00:00-05:00",
@@ -16385,8 +16187,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "48.07%",
+    "Actual": "4%"
   },
   {
     "Date": "2026-12-21T16:30:00.000Z",
@@ -16394,8 +16196,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "2.72",
+    "Actual": "2.82"
   },
   {
     "Date": "2026-12-21T16:30:00.000Z",
@@ -16403,8 +16205,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "88.42",
+    "Actual": "89.07"
   },
   {
     "Date": "2026-12-22T00:01:00.000Z",
@@ -16440,6 +16242,15 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "17.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-22T00:00:00-05:00",
+    "Event": "BOJ Core CPI y/y",
+    "Country": "JPY",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.3%",
     "Actual": ""
   },
   {
@@ -16897,7 +16708,7 @@
     "Event": "GDP Sales QoQ Final",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "2.6%",
     "Previous": "2.8%",
     "Actual": ""
   },
@@ -17968,7 +17779,7 @@
     "Event": "Business Confidence",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "91.3",
     "Previous": "91.1",
     "Actual": ""
   },
@@ -18049,7 +17860,7 @@
     "Event": "Inflation Rate YoY Prel",
     "Country": "EUR",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "5.5%",
     "Previous": "5.5%",
     "Actual": ""
   },
@@ -19048,7 +18859,7 @@
     "Event": "Inflation Rate YoY Prel",
     "Country": "EUR",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "3.1%",
     "Previous": "2.9%",
     "Actual": ""
   },
@@ -19102,7 +18913,7 @@
     "Event": "Unemployment Rate",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "6.4%",
     "Previous": "6.4%",
     "Actual": ""
   },
@@ -19111,7 +18922,7 @@
     "Event": "Unemployment Change",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "6",
     "Previous": "9",
     "Actual": ""
   },
@@ -19183,7 +18994,7 @@
     "Event": "BoE Consumer Credit",
     "Country": "GBP",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "1.9",
     "Previous": "1.92",
     "Actual": ""
   },
@@ -19201,7 +19012,7 @@
     "Event": "Mortgage Approvals",
     "Country": "GBP",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "54",
     "Previous": "54.42",
     "Actual": ""
   },
@@ -19246,7 +19057,7 @@
     "Event": "S&P Global Construction PMI",
     "Country": "GBP",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "42",
     "Previous": "",
     "Actual": ""
   },
@@ -19282,7 +19093,7 @@
     "Event": "Inflation Rate MoM Prel",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "0.3%",
     "Previous": "-0.5%",
     "Actual": ""
   },
@@ -19291,7 +19102,7 @@
     "Event": "Inflation Rate YoY Prel",
     "Country": "EUR",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "2.9%",
     "Previous": "2.6%",
     "Actual": ""
   },
@@ -19372,7 +19183,7 @@
     "Event": "JOLTs Job Openings",
     "Country": "USD",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "7.8",
     "Previous": "7.74",
     "Actual": ""
   },
@@ -19669,7 +19480,7 @@
     "Event": "S&P Global Composite PMI Final",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "51.3",
     "Previous": "",
     "Actual": ""
   },
@@ -20002,7 +19813,7 @@
     "Event": "Retail Sales MoM Real",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "0.4%",
     "Previous": "0.5%",
     "Actual": ""
   },
@@ -20155,7 +19966,7 @@
     "Event": "Economic Sentiment",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "96",
     "Previous": "95.8",
     "Actual": ""
   },
@@ -20236,7 +20047,7 @@
     "Event": "Goods Trade Balance",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "-118",
     "Previous": "-149.68",
     "Actual": ""
   },
@@ -20400,6 +20211,15 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-07T21:30:00.000Z",
+    "Event": "Fed Balance Sheet",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "6.75",
     "Actual": ""
   },
   {
@@ -20569,7 +20389,7 @@
     "Event": "Industrial Production MoM",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "-0.5%",
     "Previous": "1.7%",
     "Actual": ""
   },
@@ -20632,7 +20452,7 @@
     "Event": "Retail Sales MoM",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "0.2%",
     "Previous": "0.2%",
     "Actual": ""
   },
@@ -21879,6 +21699,15 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-14T21:30:00.000Z",
+    "Event": "Fed Balance Sheet",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "6.75",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-14T23:50:00.000Z",
     "Event": "Bond Investment by Foreigners",
     "Country": "JPY",
@@ -22478,7 +22307,7 @@
     "Country": "GBP",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-16",
     "Actual": ""
   },
   {
@@ -22496,7 +22325,7 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-0.15",
     "Actual": ""
   },
   {
@@ -23217,6 +23046,312 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T10:30:00.000Z",
+    "Event": "Inflation Rate MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T10:30:00.000Z",
+    "Event": "Inflation Rate YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "PPI MoM",
+    "Country": "CAD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-2.9%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "PPI YoY",
+    "Country": "CAD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "8.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "Commodity Prices YoY",
+    "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "14.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "Jobless Claims 4-week Average",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "Initial Jobless Claims",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "United States-ExportSales-Soybn Oil Exp Sls Nxt Yr Net *",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "USDA Soybean Oil Net Export Sales",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "USDA Pork Gross Export Sales",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "Philly Fed Business Conditions",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "26.4",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "Philly Fed CAPEX Index",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "35.1",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "Philadelphia Fed Manufacturing Index",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "2.3",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "Philly Fed Employment",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "5.3",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "Philly Fed New Orders",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "21.5",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T13:30:00.000Z",
+    "Event": "Philly Fed Prices Paid",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "51.3",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T15:00:00.000Z",
+    "Event": "Consumer Confidence Flash",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-16.1",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T15:30:00.000Z",
+    "Event": "EIA Natural Gas Stocks Change",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T16:30:00.000Z",
+    "Event": "4-Week Bill Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T16:30:00.000Z",
+    "Event": "4-Week Bill Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T16:30:00.000Z",
+    "Event": "4-Week Bill Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T17:00:00.000Z",
+    "Event": "EIA Cushing Crude Oil Stocks Change",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T17:00:00.000Z",
+    "Event": "EIA Refinery Crude Runs Change",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T17:00:00.000Z",
+    "Event": "EIA Distillate Fuel Production Change",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T17:00:00.000Z",
+    "Event": "EIA Gasoline Production Change",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T17:00:00.000Z",
+    "Event": "EIA Distillate Stocks Change",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T17:00:00.000Z",
+    "Event": "EIA Heating Oil Stocks Change",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T17:00:00.000Z",
+    "Event": "United States-EIA OIL STOCKS-EIA Weekly Rfg Stocks*",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T17:00:00.000Z",
+    "Event": "EIA Product Imports Change",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T17:00:00.000Z",
+    "Event": "EIA Refinery Utilization Change",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T18:00:00.000Z",
+    "Event": "10-Year TIPS Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T18:00:00.000Z",
+    "Event": "10-Year TIPS Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T18:00:00.000Z",
+    "Event": "10-Year TIPS Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T21:30:00.000Z",
+    "Event": "Fed Balance Sheet",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "6.75",
     "Actual": ""
   },
   {
