@@ -1,23 +1,5 @@
 [
   {
-    "Date": "2026-10-21T23:50:00.000Z",
-    "Event": "Bond Investment by Foreigners",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "1.08K",
-    "Actual": "1.45K"
-  },
-  {
-    "Date": "2026-10-21T23:50:00.000Z",
-    "Event": "Foreign Stock Investment",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "-760.1",
-    "Actual": "129"
-  },
-  {
     "Date": "2026-10-22T04:00:00.000Z",
     "Event": "New Car Registrations MoM",
     "Country": "EUR",
@@ -16332,7 +16314,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "3.51K",
-    "Actual": ""
+    "Actual": "3.52K"
   },
   {
     "Date": "2026-12-21T00:30:00.000Z",
@@ -16341,7 +16323,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.4%",
-    "Actual": ""
+    "Actual": "0.4%"
   },
   {
     "Date": "2026-12-21T05:30:00.000Z",
@@ -23193,12 +23175,84 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-20T23:50:00.000Z",
+    "Event": "Exports YoY",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "11.5%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-20T23:50:00.000Z",
+    "Event": "Balance of Trade",
+    "Country": "JPY",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "-1.22K",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-20T23:50:00.000Z",
+    "Event": "Bond Investment by Foreigners",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-20T23:50:00.000Z",
+    "Event": "Foreign Stock Investment",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T00:01:00.000Z",
+    "Event": "Consumer Confidence",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-21T00:30:00.000Z",
     "Event": "Part Time Employment Chg",
     "Country": "AUD",
     "Importance": 1,
     "Forecast": "",
     "Previous": "59.74",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T00:30:00.000Z",
+    "Event": "Employment Change",
+    "Country": "AUD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "17.9",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T00:30:00.000Z",
+    "Event": "Unemployment Rate",
+    "Country": "AUD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "4.8%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T00:30:00.000Z",
+    "Event": "Foreign Currency Liquidity",
+    "Country": "AUD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "117.42",
     "Actual": ""
   },
   {
