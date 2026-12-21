@@ -1,50 +1,5 @@
 [
   {
-    "Date": "2026-10-22T04:00:00.000Z",
-    "Event": "New Car Registrations MoM",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "-20.7%",
-    "Actual": "20.8%"
-  },
-  {
-    "Date": "2026-10-22T04:00:00.000Z",
-    "Event": "New Car Registrations MoM",
-    "Country": "GBP",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "-39.8%",
-    "Actual": "272%"
-  },
-  {
-    "Date": "2026-10-22T04:00:00.000Z",
-    "Event": "New Passenger Car Registrations YoY",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "5.5%",
-    "Actual": "-6.4%"
-  },
-  {
-    "Date": "2026-10-22T04:30:00.000Z",
-    "Event": "Consumer Confidence",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "-33",
-    "Actual": "-34"
-  },
-  {
-    "Date": "2026-10-22T06:45:00.000Z",
-    "Event": "Business Confidence",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "101",
-    "Previous": "101",
-    "Actual": "105"
-  },
-  {
     "Date": "2026-10-22T10:00:00.000Z",
     "Event": "CBI Business Optimism Index",
     "Country": "GBP",
@@ -16332,7 +16287,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "-32",
-    "Actual": ""
+    "Actual": "-31"
   },
   {
     "Date": "2026-12-21T06:00:00.000Z",
@@ -16341,7 +16296,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "1.1%",
-    "Actual": ""
+    "Actual": "4.3%"
   },
   {
     "Date": "2026-12-21T06:00:00.000Z",
@@ -16350,7 +16305,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "5%",
-    "Actual": ""
+    "Actual": "9.3%"
   },
   {
     "Date": "2026-12-21T08:00:00.000Z",
@@ -16359,7 +16314,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "-4.7%",
-    "Actual": ""
+    "Actual": "-1.1%"
   },
   {
     "Date": "2026-12-21T11:00:00.000Z",
@@ -22919,7 +22874,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "4.3%",
     "Actual": ""
   },
   {
@@ -22928,7 +22883,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "9.3%",
     "Actual": ""
   },
   {
@@ -23253,6 +23208,15 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "117.42",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T06:00:00.000Z",
+    "Event": "PPI YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
     "Actual": ""
   },
   {
