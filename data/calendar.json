@@ -1,140 +1,5 @@
 [
   {
-    "Date": "2026-10-22T20:30:00.000Z",
-    "Event": "Fed Balance Sheet",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "6.76",
-    "Actual": "6.75"
-  },
-  {
-    "Date": "2026-10-22T22:00:00.000Z",
-    "Event": "S&P Global Composite PMI Flash",
-    "Country": "AUD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-22T22:00:00.000Z",
-    "Event": "S&P Global Manufacturing PMI Flash",
-    "Country": "AUD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-22T22:00:00.000Z",
-    "Event": "S&P Global Services PMI Flash",
-    "Country": "AUD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-22T23:01:00.000Z",
-    "Event": "Consumer Confidence Index",
-    "Country": "GBP",
-    "Importance": 2,
-    "Forecast": "-15",
-    "Previous": "-13",
-    "Actual": "-24"
-  },
-  {
-    "Date": "2026-10-22T23:30:00.000Z",
-    "Event": "CPI Index ex All Food and Energy",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "102.3",
-    "Actual": "102.8"
-  },
-  {
-    "Date": "2026-10-22T23:30:00.000Z",
-    "Event": "Core Inflation Rate YoY",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "2.1%",
-    "Previous": "1.7%",
-    "Actual": "2.1%"
-  },
-  {
-    "Date": "2026-10-22T23:30:00.000Z",
-    "Event": "Inflation Rate MoM",
-    "Country": "JPY",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0.1%",
-    "Actual": "0%"
-  },
-  {
-    "Date": "2026-10-22T23:30:00.000Z",
-    "Event": "CPI Index",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "102.2",
-    "Actual": "102.2"
-  },
-  {
-    "Date": "2026-10-22T23:30:00.000Z",
-    "Event": "Inflation Rate Ex-Food and Energy YoY",
-    "Country": "JPY",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "1.9%",
-    "Actual": "2.4%"
-  },
-  {
-    "Date": "2026-10-22T23:30:00.000Z",
-    "Event": "Inflation Rate YoY",
-    "Country": "JPY",
-    "Importance": 3,
-    "Forecast": "",
-    "Previous": "1.9%",
-    "Actual": "2.1%"
-  },
-  {
-    "Date": "2026-10-22T23:30:00.000Z",
-    "Event": "Inflation Rate ex All Food and Energy MoM",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "0.49%",
-    "Actual": "0.2%"
-  },
-  {
-    "Date": "2026-10-23T00:30:00.000Z",
-    "Event": "S&P Global Services PMI Flash",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-23T00:30:00.000Z",
-    "Event": "S&P Global Composite PMI Flash",
-    "Country": "JPY",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-23T00:30:00.000Z",
-    "Event": "S&P Global Manufacturing PMI Flash",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
     "Date": "2026-10-23T05:00:00.000Z",
     "Event": "Chain Store Sales YoY",
     "Country": "JPY",
@@ -16465,7 +16330,7 @@
     "Event": "API Crude Oil Stock Change",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "-0.26",
     "Previous": "-1.43",
     "Actual": ""
   },
@@ -16474,7 +16339,7 @@
     "Event": "API Distillate Stocks",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "0.62",
     "Previous": "0.26",
     "Actual": ""
   },
@@ -16870,7 +16735,7 @@
     "Event": "EIA Cushing Crude Oil Stocks Change",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "-0.26",
     "Previous": "-0.26",
     "Actual": ""
   },
@@ -16897,7 +16762,7 @@
     "Event": "EIA Distillate Stocks Change",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "0.62",
     "Previous": "0.64",
     "Actual": ""
   },
@@ -16933,7 +16798,7 @@
     "Event": "EIA Refinery Utilization Change",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "-0.2%",
     "Previous": "-0.8%",
     "Actual": ""
   },
@@ -23355,12 +23220,129 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-21T22:00:00.000Z",
+    "Event": "S&P Global Composite PMI Flash",
+    "Country": "AUD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T22:00:00.000Z",
+    "Event": "S&P Global Manufacturing PMI Flash",
+    "Country": "AUD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T22:00:00.000Z",
+    "Event": "S&P Global Services PMI Flash",
+    "Country": "AUD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-21T23:30:00.000Z",
     "Event": "Inflation Rate MoM",
     "Country": "JPY",
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T23:30:00.000Z",
+    "Event": "CPI Index ex All Food and Energy",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "103.2",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T23:30:00.000Z",
+    "Event": "Core Inflation Rate YoY",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "2.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T23:30:00.000Z",
+    "Event": "Inflation Rate Ex-Food and Energy YoY",
+    "Country": "JPY",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T23:30:00.000Z",
+    "Event": "Inflation Rate YoY",
+    "Country": "JPY",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "2.5%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T23:30:00.000Z",
+    "Event": "CPI Index",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "103.6",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-21T23:30:00.000Z",
+    "Event": "Inflation Rate ex All Food and Energy MoM",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "0%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T00:01:00.000Z",
+    "Event": "Consumer Confidence Index",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-22",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T00:30:00.000Z",
+    "Event": "S&P Global Services PMI Flash",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T00:30:00.000Z",
+    "Event": "S&P Global Composite PMI Flash",
+    "Country": "JPY",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T00:30:00.000Z",
+    "Event": "S&P Global Manufacturing PMI Flash",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
     "Actual": ""
   },
   {
