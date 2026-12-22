@@ -1,131 +1,5 @@
 [
   {
-    "Date": "2026-10-23T05:00:00.000Z",
-    "Event": "Chain Store Sales YoY",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "0.2%",
-    "Actual": "0.8%"
-  },
-  {
-    "Date": "2026-10-23T06:00:00.000Z",
-    "Event": "Retail Sales MoM",
-    "Country": "GBP",
-    "Importance": 3,
-    "Forecast": "-0.1%",
-    "Previous": "0.7%",
-    "Actual": "-0.4%"
-  },
-  {
-    "Date": "2026-10-23T06:00:00.000Z",
-    "Event": "Retail Sales ex Fuel MoM",
-    "Country": "GBP",
-    "Importance": 1,
-    "Forecast": "-0.1%",
-    "Previous": "0.9%",
-    "Actual": "-0.7%"
-  },
-  {
-    "Date": "2026-10-23T06:00:00.000Z",
-    "Event": "Retail Sales MoM",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "-0.1%",
-    "Actual": "-5.3%"
-  },
-  {
-    "Date": "2026-10-23T06:00:00.000Z",
-    "Event": "Retail Sales YoY",
-    "Country": "GBP",
-    "Importance": 2,
-    "Forecast": "1%",
-    "Previous": "2.7%",
-    "Actual": "0.8%"
-  },
-  {
-    "Date": "2026-10-23T06:00:00.000Z",
-    "Event": "Retail Sales ex Fuel YoY",
-    "Country": "GBP",
-    "Importance": 1,
-    "Forecast": "1.5%",
-    "Previous": "2.9%",
-    "Actual": "0.8%"
-  },
-  {
-    "Date": "2026-10-23T06:00:00.000Z",
-    "Event": "Retail Sales YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "4.4%",
-    "Actual": "5.6%"
-  },
-  {
-    "Date": "2026-10-23T07:00:00.000Z",
-    "Event": "Hotel Overnight Stays",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "48.8M",
-    "Actual": "40.16M"
-  },
-  {
-    "Date": "2026-10-23T07:15:00.000Z",
-    "Event": "S&P Global Composite PMI Flash",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "50.5",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-23T07:15:00.000Z",
-    "Event": "S&P Global Manufacturing PMI Flash",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "50.5",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-23T07:15:00.000Z",
-    "Event": "S&P Global Services PMI Flash",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "50.7",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-23T07:30:00.000Z",
-    "Event": "S&P Global Composite PMI Flash",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "53.3",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-23T07:30:00.000Z",
-    "Event": "S&P Global Manufacturing PMI Flash",
-    "Country": "EUR",
-    "Importance": 3,
-    "Forecast": "53.5",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-10-23T07:30:00.000Z",
-    "Event": "S&P Global Services PMI Flash",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "52.5",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
     "Date": "2026-10-23T08:00:00.000Z",
     "Event": "S&P Global Composite PMI Flash",
     "Country": "EUR",
@@ -16044,7 +15918,7 @@
     "Importance": 1,
     "Forecast": "-17",
     "Previous": "-17",
-    "Actual": ""
+    "Actual": "-16.1"
   },
   {
     "Date": "2026-12-21T16:30:00.000Z",
@@ -16089,7 +15963,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "-0.9%",
-    "Actual": ""
+    "Actual": "2.8%"
   },
   {
     "Date": "2026-12-22T05:00:00.000Z",
@@ -16098,7 +15972,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "-56.4%",
-    "Actual": ""
+    "Actual": "4.6%"
   },
   {
     "Date": "2026-12-22T05:00:00.000Z",
@@ -16107,7 +15981,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "17.2%",
-    "Actual": ""
+    "Actual": "8%"
   },
   {
     "Date": "2026-12-22T00:00:00-05:00",
@@ -16125,7 +15999,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "10.6%",
-    "Actual": ""
+    "Actual": "10.6%"
   },
   {
     "Date": "2026-12-22T06:00:00.000Z",
@@ -16134,7 +16008,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "9.4%",
-    "Actual": ""
+    "Actual": "9.7%"
   },
   {
     "Date": "2026-12-22T07:00:00.000Z",
@@ -16143,7 +16017,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "5.2%",
-    "Actual": ""
+    "Actual": "5.5%"
   },
   {
     "Date": "2026-12-22T07:00:00.000Z",
@@ -16152,7 +16026,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "-19.93",
-    "Actual": ""
+    "Actual": "-14.01"
   },
   {
     "Date": "2026-12-22T07:00:00.000Z",
@@ -16161,7 +16035,7 @@
     "Importance": 1,
     "Forecast": "0.7%",
     "Previous": "0.5%",
-    "Actual": ""
+    "Actual": "0.6%"
   },
   {
     "Date": "2026-12-22T07:00:00.000Z",
@@ -16170,7 +16044,7 @@
     "Importance": 1,
     "Forecast": "1.9%",
     "Previous": "1.4%",
-    "Actual": ""
+    "Actual": "1.8%"
   },
   {
     "Date": "2026-12-22T02:00:00-05:00",
@@ -22559,7 +22433,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "10.6%",
     "Actual": ""
   },
   {
@@ -22910,7 +22784,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "9.7%",
     "Actual": ""
   },
   {
@@ -23343,6 +23217,105 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T02:30:00.000Z",
+    "Event": "Interest Rate",
+    "Country": "JPY",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T05:30:00.000Z",
+    "Event": "Consumer Confidence",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-31",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T06:00:00.000Z",
+    "Event": "Retail Sales MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T06:00:00.000Z",
+    "Event": "Retail Sales YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T07:00:00.000Z",
+    "Event": "Retail Sales MoM",
+    "Country": "GBP",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "0.3%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T07:00:00.000Z",
+    "Event": "Retail Sales YoY",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "2.7%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T07:00:00.000Z",
+    "Event": "Retail Sales ex Fuel MoM",
+    "Country": "GBP",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "0.1%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T07:00:00.000Z",
+    "Event": "Retail Sales ex Fuel YoY",
+    "Country": "GBP",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.9%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T07:00:00.000Z",
+    "Event": "Industrial Production MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T07:00:00.000Z",
+    "Event": "Industrial Production YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T07:45:00.000Z",
+    "Event": "Business Confidence",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "105",
     "Actual": ""
   },
   {
