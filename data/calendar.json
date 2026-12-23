@@ -16440,7 +16440,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "2.8%",
-    "Actual": ""
+    "Actual": "2.4%"
   },
   {
     "Date": "2026-12-23T15:00:00.000Z",
@@ -16449,7 +16449,7 @@
     "Importance": 1,
     "Forecast": "655K",
     "Previous": "701K",
-    "Actual": ""
+    "Actual": "0.56"
   },
   {
     "Date": "2026-12-23T15:00:00.000Z",
@@ -16458,7 +16458,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "14.2%",
-    "Actual": ""
+    "Actual": "-11.1%"
   },
   {
     "Date": "2026-12-23T15:30:00.000Z",
@@ -16467,7 +16467,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "1.17K",
-    "Actual": ""
+    "Actual": "1.19K"
   },
   {
     "Date": "2026-12-23T15:30:00.000Z",
@@ -16476,7 +16476,7 @@
     "Importance": 1,
     "Forecast": "-0.26",
     "Previous": "-0.26",
-    "Actual": ""
+    "Actual": "1.22"
   },
   {
     "Date": "2026-12-23T15:30:00.000Z",
@@ -16485,7 +16485,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "-0.27",
-    "Actual": ""
+    "Actual": "0.31"
   },
   {
     "Date": "2026-12-23T15:30:00.000Z",
@@ -16494,7 +16494,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.02",
-    "Actual": ""
+    "Actual": "0.03"
   },
   {
     "Date": "2026-12-23T15:30:00.000Z",
@@ -16503,7 +16503,7 @@
     "Importance": 1,
     "Forecast": "0.62",
     "Previous": "0.64",
-    "Actual": ""
+    "Actual": "1.66"
   },
   {
     "Date": "2026-12-23T15:30:00.000Z",
@@ -16512,7 +16512,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.16",
-    "Actual": ""
+    "Actual": "0.44"
   },
   {
     "Date": "2026-12-23T15:30:00.000Z",
@@ -16521,7 +16521,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0",
-    "Actual": ""
+    "Actual": "1.19K"
   },
   {
     "Date": "2026-12-23T15:30:00.000Z",
@@ -16530,7 +16530,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "-0.2",
-    "Actual": ""
+    "Actual": "0.04"
   },
   {
     "Date": "2026-12-23T15:30:00.000Z",
@@ -16539,7 +16539,7 @@
     "Importance": 1,
     "Forecast": "-0.2%",
     "Previous": "-0.8%",
-    "Actual": ""
+    "Actual": "1.3%"
   },
   {
     "Date": "2026-12-23T15:30:00.000Z",
@@ -16565,8 +16565,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "57.1%",
+    "Actual": "0.82%"
   },
   {
     "Date": "2026-12-23T16:30:00.000Z",
@@ -16574,8 +16574,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "2.87",
+    "Actual": "2.84"
   },
   {
     "Date": "2026-12-23T16:30:00.000Z",
@@ -16583,8 +16583,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "28",
+    "Actual": "28"
   },
   {
     "Date": "2026-12-23T17:00:00.000Z",
@@ -16593,7 +16593,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "-55",
-    "Actual": ""
+    "Actual": "-101"
   },
   {
     "Date": "2026-12-23T12:00:00-05:00",
@@ -16610,8 +16610,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "68.33%",
+    "Actual": "28.36%"
   },
   {
     "Date": "2026-12-23T18:00:00.000Z",
@@ -16619,8 +16619,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "2.41",
+    "Actual": "2.62"
   },
   {
     "Date": "2026-12-23T18:00:00.000Z",
@@ -16628,8 +16628,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "26",
+    "Actual": "24"
   },
   {
     "Date": "2026-12-23T13:30:00-05:00",
@@ -16647,7 +16647,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "126",
-    "Actual": ""
+    "Actual": "127"
   },
   {
     "Date": "2026-12-23T19:00:00.000Z",
@@ -16656,7 +16656,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "476",
-    "Actual": ""
+    "Actual": "477"
   },
   {
     "Date": "2026-12-23T23:50:00.000Z",
@@ -16899,6 +16899,33 @@
     "Importance": 1,
     "Forecast": "190K",
     "Previous": "181K",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-24T15:00:00.000Z",
+    "Event": "4-Week Bill Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-24T15:00:00.000Z",
+    "Event": "4-Week Bill Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-24T15:00:00.000Z",
+    "Event": "4-Week Bill Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
     "Actual": ""
   },
   {
@@ -17555,7 +17582,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "1.22",
     "Actual": ""
   },
   {
@@ -17564,7 +17591,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "0.31",
     "Actual": ""
   },
   {
@@ -17573,7 +17600,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "0.03",
     "Actual": ""
   },
   {
@@ -17582,7 +17609,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "1.66",
     "Actual": ""
   },
   {
@@ -17591,7 +17618,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "0.44",
     "Actual": ""
   },
   {
@@ -17600,7 +17627,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "1.19K",
     "Actual": ""
   },
   {
@@ -17609,7 +17636,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "0.04",
     "Actual": ""
   },
   {
@@ -17618,7 +17645,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "1.3%",
     "Actual": ""
   },
   {
@@ -17627,7 +17654,7 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "127",
     "Actual": ""
   },
   {
@@ -17636,7 +17663,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "477",
     "Actual": ""
   },
   {
@@ -17725,7 +17752,7 @@
     "Event": "Initial Jobless Claims",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "190K",
     "Previous": "181K",
     "Actual": ""
   },
@@ -17744,7 +17771,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-101",
     "Actual": ""
   },
   {
@@ -19219,7 +19246,7 @@
     "Event": "ADP Employment Change",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "39K",
     "Previous": "76K",
     "Actual": ""
   },
@@ -19310,7 +19337,7 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "1.19K",
     "Actual": ""
   },
   {
@@ -19750,7 +19777,7 @@
     "Event": "Factory Orders MoM",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "0.1%",
     "Previous": "1%",
     "Actual": ""
   },
@@ -20209,7 +20236,7 @@
     "Event": "Average Hourly Earnings YoY",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "3.1%",
     "Previous": "3%",
     "Actual": ""
   },
@@ -20281,7 +20308,7 @@
     "Event": "Michigan Consumer Sentiment Prel",
     "Country": "USD",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "56.5",
     "Previous": "55.7",
     "Actual": ""
   },
