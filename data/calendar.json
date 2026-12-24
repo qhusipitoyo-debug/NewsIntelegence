@@ -12577,7 +12577,7 @@
     "Event": "Harmonised Inflation Rate YoY Final",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "2.6%",
     "Previous": "2.8%",
     "Actual": "2.6%"
   },
@@ -12586,7 +12586,7 @@
     "Event": "Harmonised Inflation Rate MoM Final",
     "Country": "EUR",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "-0.6%",
     "Previous": "-0.1%",
     "Actual": "-0.6%"
   },
@@ -16704,13 +16704,22 @@
     "Actual": ""
   },
   {
+    "Date": "2026-12-23T22:44:00-05:00",
+    "Event": "BOJ Gov Ueda Speaks",
+    "Country": "JPY",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2026-12-24T05:00:00.000Z",
     "Event": "Leading Economic Index Final",
     "Country": "JPY",
     "Importance": 2,
     "Forecast": "",
     "Previous": "-1.5",
-    "Actual": ""
+    "Actual": "0.2"
   },
   {
     "Date": "2026-12-24T05:00:00.000Z",
@@ -16719,7 +16728,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "1.4%",
-    "Actual": ""
+    "Actual": "-0.1%"
   },
   {
     "Date": "2026-12-24T05:30:00.000Z",
@@ -16728,7 +16737,7 @@
     "Importance": 1,
     "Forecast": "0.6%",
     "Previous": "0.6%",
-    "Actual": ""
+    "Actual": "0.7%"
   },
   {
     "Date": "2026-12-24T05:30:00.000Z",
@@ -16737,7 +16746,7 @@
     "Importance": 1,
     "Forecast": "2.1%",
     "Previous": "1.6%",
-    "Actual": ""
+    "Actual": "2.2%"
   },
   {
     "Date": "2026-12-24T07:00:00.000Z",
@@ -21956,7 +21965,7 @@
     "Country": "JPY",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-0.1%",
     "Actual": ""
   },
   {
