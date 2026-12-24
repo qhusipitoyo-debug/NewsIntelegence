@@ -16916,8 +16916,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "11.97%",
+    "Actual": "81.32%"
   },
   {
     "Date": "2026-12-24T15:00:00.000Z",
@@ -16925,8 +16925,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "2.94",
+    "Actual": "2.89"
   },
   {
     "Date": "2026-12-24T15:00:00.000Z",
@@ -16935,7 +16935,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "",
-    "Actual": ""
+    "Actual": "4.165"
   },
   {
     "Date": "2026-12-24T15:30:00.000Z",
@@ -16953,7 +16953,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "-10.5",
-    "Actual": ""
+    "Actual": "-10.97"
   },
   {
     "Date": "2026-12-24T16:30:00.000Z",
@@ -17131,7 +17131,7 @@
     "Event": "Nationwide Housing Prices YoY",
     "Country": "GBP",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "0.2%",
     "Previous": "0%",
     "Actual": ""
   },
@@ -17140,7 +17140,7 @@
     "Event": "Nationwide Housing Prices MoM",
     "Country": "GBP",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "-0.3%",
     "Previous": "-0.2%",
     "Actual": ""
   },
@@ -19543,7 +19543,7 @@
     "Event": "Consumer Confidence",
     "Country": "EUR",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "82",
     "Previous": "82",
     "Actual": ""
   },
@@ -23513,7 +23513,7 @@
     "Country": "CAD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-10.97",
     "Actual": ""
   },
   {
