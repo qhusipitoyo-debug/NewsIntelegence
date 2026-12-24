@@ -92,8 +92,8 @@ test('IPO Anthropic: XAU/USD exhibits correct Safe-Haven inverse correlation to 
     renderIpoBoard();
   `, ctx);
   const ipoHtmlOn = elements.get('#ipoBody').innerHTML;
-  assert.ok(ipoHtmlOn.includes('US500 (Index) · Dampak IPO'), 'US500 card rendered');
-  assert.ok(ipoHtmlOn.includes('XAU/USD (Gold) · Dampak IPO'), 'Gold card rendered');
+  assert.ok(ipoHtmlOn.includes('US500 (Index) · Risk Composite'), 'US500 card rendered');
+  assert.ok(ipoHtmlOn.includes('XAU/USD (Gold) · Risk Composite'), 'Gold card rendered');
   // US500 must be BUY during Risk-On IPO euphoria
   assert.match(ipoHtmlOn, /US500[\s\S]*?big buy[\s\S]*?BUY/);
   // Gold must be SELL / FADE (rotation out of safe havens into risk assets)
@@ -254,9 +254,9 @@ test('Panel IPO tidak boleh berbeda arah dengan panel Forecast (D/W/M)', () => {
     `forecastState(Date.now()).items.find(x => x.asset === 'XAU/USD').final.dir`, ctx);
 
   assert.equal(finalDir, 'sell', 'D/W downtrend harus menghasilkan final SELL');
-  assert.match(ipoHtml, /XAU\/USD \(Gold\) · Dampak IPO[\s\S]*?big sell[\s\S]*?SELL/,
+  assert.match(ipoHtml, /XAU\/USD \(Gold\) · Risk Composite[\s\S]*?big sell[\s\S]*?SELL/,
     'Badge IPO XAU/USD harus SELL — sama dengan Daily/Weekly/Monthly');
-  assert.ok(ipoHtml.includes('Kandidat IPO BUY di-veto tren D/W'),
+  assert.ok(ipoHtml.includes('Kandidat Risk Composite BUY di-veto tren D/W'),
     'Kandidat sentimen yang berlawanan harus ditampilkan sebagai veto, bukan arah');
 });
 
@@ -574,7 +574,7 @@ test('Panel IPO: sub-blok Market Forex Terdampak — arah dari final, kandidat j
   const jpy = ipoFxRow(html, 'USD/JPY');
   assert.ok(jpy, 'USD/JPY termasuk pair terdampak');
   assert.match(jpy, /fx-badge buy">\s*BUY/, 'badge USD/JPY harus BUY — mengikuti final, bukan kandidat');
-  assert.ok(jpy.includes('Kandidat IPO SELL di-veto tren D/W'),
+  assert.ok(jpy.includes('Kandidat Risk Composite SELL di-veto tren D/W'),
     'kandidat yang berlawanan wajib tampil sebagai catatan veto');
   assert.ok(jpy.includes('panel Forecast (BUY)'), 'catatan veto menyebut arah panel Forecast');
 
@@ -697,4 +697,30 @@ test('Panel IPO: tanpa HTF, baris pair tidak membuat lock — alasan verifikasi 
     'alasan jujur: menunggu verifikasi tren D/W/M sebelum lock dibuat');
   assert.ok(!Array.from(lockStore.keys()).some(k => k.endsWith('|EUR/USD') || k.endsWith('|USD/JPY')),
     'tanpa verifikasi HTF, tidak ada lock pair forex yang ditulis');
+});
+
+test('Risk Composite: USD datar tidak memberi arah, USD menguat menekan emas', () => {
+  const { ctx } = createTestSandbox();
+  const score = (asset, chg) => vm.runInContext(
+    `ipoAssetScore('${asset}', { risk: { regime: 'MIXED' }, fg: null, usd: { changePct: ${chg} } })`, ctx);
+  for (const a of ['XAU/USD', 'US500', 'BTC/USD']) {
+    assert.equal(score(a, 0), 0);
+    assert.ok(score(a, 0.2) < 0, a + ' harus tertekan saat USD menguat');
+  }
+});
+
+test('Risk Composite: F&G proxy tidak dihitung dua kali', () => {
+  const { ctx } = createTestSandbox();
+  const v = vm.runInContext(
+    `ipoAssetScore('US500', { risk: { regime: 'MIXED' }, fg: { primaryScore: 90, isProxy: true }, usd: null })`, ctx);
+  assert.equal(v, 0);
+});
+
+test('Risk Composite: driver emas yang berlawanan kuat menahan arah', () => {
+  const { ctx } = createTestSandbox();
+  const veto = (dir, score) => vm.runInContext(
+    `SENTIMENT_CACHE = { goldDrivers: { score: ${score} } }; goldDriverVeto('${dir}')`, ctx);
+  assert.equal(veto('buy', -28), -28);
+  assert.equal(veto('sell', -28), null);
+  assert.equal(veto('sell', 25), 25);
 });
