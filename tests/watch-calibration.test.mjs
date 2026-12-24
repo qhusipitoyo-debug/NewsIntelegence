@@ -377,7 +377,7 @@ test('macro risk card and DXY card must share one dollar reading (no contradicto
   const html = elements.get('#macroBody').innerHTML;
   assert.ok(html.includes('RISK-OFF'), 'risk regime card rendered RISK-OFF');
   vm.runInContext(`renderIpoBoard();`, ctx);
-  assert.ok(elements.get('#ipoBody').innerHTML.includes('IPO Anthropic'), 'IPO board rendered Anthropic sentiment impact');
+  assert.ok(elements.get('#ipoBody').innerHTML.includes('Risk Composite'), 'IPO board rendered Risk Composite cards');
   assert.ok(elements.get('#ipoBody').innerHTML.includes('Entry:'), 'IPO board must render post-IPO levels (Entry/SL/TP) — bukan 0.00');
   // Harga IPO harus terkunci: render ulang setelah harga live bergerak tidak boleh
   // mengubah Entry/SL/TP (sama seperti lock di board Gold/Crypto/Index/Forex).
