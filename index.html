@@ -315,7 +315,7 @@
     <div>
       <div class="eyebrow">Risk Composite</div>
       <h3>Risk Composite &amp; Konteks IPO Anthropic</h3>
-      <p>Ini bukan skor IPO: angkanya adalah <b>Risk Composite</b> dari regime risk, F&amp;G, dan DXY — input yang sama dengan panel lain, jadi tidak menambah konfirmasi independen. Konteks IPO Anthropic hanya narasi, bukan pendorong sinyal. <b>Arah kartu mengikuti objek final yang sama dengan panel Market forecast</b> (tren D/W + veto katalis), sehingga arah "Dampak IPO" tidak pernah berbeda dengan Daily/Weekly/Monthly; kandidat sentimen yang berlawanan hanya ditampilkan sebagai catatan veto. Sub-blok <b>Market Forex Terdampak</b> memproyeksi komponen yang sama (risk · F&amp;G · DXY) ke pair forex dan hanya menampilkan pair dengan |skor| ≥ 0,25, diurutkan dari yang paling terdampak — badge arahnya juga mengikuti objek final, dan tiap pair menampilkan Entry/SL/TP yang dikunci (watch 4 jam) dengan arah final yang sudah diverifikasi HTF; bila arah belum final atau harga belum ada, level tidak dibuat dan alasannya ditampilkan.</p>
+      <p>Ini bukan skor IPO: angkanya adalah <b>Risk Composite</b> dari regime risk, F&amp;G, dan DXY — input yang sama dengan panel lain, jadi tidak menambah konfirmasi independen. Saham Anthropic (ANT) sudah tercatat di Nasdaq sejak 19 November 2026; harganya belum dipakai di sini, jadi skor ini tidak mengukur dampak IPO. <b>Arah kartu mengikuti objek final yang sama dengan panel Market forecast</b> (tren D/W + veto katalis), sehingga arah "Dampak IPO" tidak pernah berbeda dengan Daily/Weekly/Monthly; kandidat sentimen yang berlawanan hanya ditampilkan sebagai catatan veto. Sub-blok <b>Market Forex Terdampak</b> memproyeksi komponen yang sama (risk · F&amp;G · DXY) ke pair forex dan hanya menampilkan pair dengan |skor| ≥ 0,25, diurutkan dari yang paling terdampak — badge arahnya juga mengikuti objek final, dan tiap pair menampilkan Entry/SL/TP yang dikunci (watch 4 jam) dengan arah final yang sudah diverifikasi HTF; bila arah belum final atau harga belum ada, level tidak dibuat dan alasannya ditampilkan.</p>
     </div>
     <div class="macro-body" id="ipoBody"></div>
   </section>
@@ -4928,17 +4928,40 @@ function ipoSentimentBias() {
     // Hanya skor F&G yang benar-benar ada. Number(null) === 0 membuat feed F&G
     // yang gagal dimuat terbaca "Extreme Fear" (0 <= 25) dan menekan bias -0.6
     // tanpa dasar — arah IPO lompat hanya karena satu feed gagal.
-    const rawFg = fgEff ? fgEff.primaryScore : null;
+    const rawFg = fgEff && !fgEff.isProxy ? fgEff.primaryScore : null;
     const fgn = (rawFg === null || rawFg === undefined) ? NaN : Number(rawFg);
     if (Number.isFinite(fgn)) { if (fgn <= 25) bias -= 0.6; else if (fgn >= 75) bias += 0.6; }
     const usdChg = usd ? Number(usd.changePct) : NaN;
-    const usdMlemah = !Number.isFinite(usdChg) || usdChg <= -0.08;
-    if (!usdMlemah) bias -= 0.5;
+    if (Number.isFinite(usdChg) && usdChg >= 0.08) bias -= 0.5;
     return { bias, risk, fg: fgEff, usd };
 }
 
-// Bobot arah kandidat IPO per aset (XAU terbalik: risk-on menekan emas).
-const IPO_ASSET_MULT = { 'XAU/USD': -0.8, 'US500': 0.75, 'BTC/USD': 0.65 };
+// Bobot kandidat per aset (nilai awal, belum dikalibrasi dengan backtest).
+// USD selalu negatif: dolar menguat menekan emas, indeks, dan kripto.
+const IPO_ASSET_W = {
+    'XAU/USD': { risk: -0.60, fg: -0.40, usd: -0.50 },
+    'US500':   { risk: 0.75, fg: 0.45, usd: -0.35 },
+    'BTC/USD': { risk: 0.65, fg: 0.40, usd: -0.35 }
+};
+
+function ipoAssetScore(asset, { risk, fg, usd } = {}) {
+    const w = IPO_ASSET_W[asset];
+    if (!w) return 0;
+    const riskSign = risk && risk.regime === 'RISK-ON' ? 1 : risk && risk.regime === 'RISK-OFF' ? -1 : 0;
+    const rawFg = fg && !fg.isProxy ? fg.primaryScore : null;
+    const fgn = rawFg === null || rawFg === undefined ? NaN : Number(rawFg);
+    const fgSign = Number.isFinite(fgn) ? (fgn >= 75 ? 1 : fgn <= 25 ? -1 : 0) : 0;
+    const chg = usd ? Number(usd.changePct) : NaN;
+    const usdSign = Number.isFinite(chg) ? (chg >= 0.08 ? 1 : chg <= -0.08 ? -1 : 0) : 0;
+    return riskSign * w.risk + fgSign * w.fg + usdSign * w.usd + 0; // +0: hindari -0
+}
+
+// Driver emas (yield, DXY, Fed, flows) yang berlawanan kuat menahan arah emas.
+function goldDriverVeto(dir) {
+    const c = typeof SENTIMENT_CACHE === 'object' && SENTIMENT_CACHE ? SENTIMENT_CACHE : null;
+    const score = Number(c && c.goldDrivers ? c.goldDrivers.score : NaN);
+    return (dir === 'buy' && score <= -20) || (dir === 'sell' && score >= 20) ? score : null;
+}
 
 // ── Sub-data: Market Forex Terdampak ──────────────────────────────────────────
 // Proyeksi komponen Risk Composite yang SAMA dengan kartu utama (rezim risk,
@@ -4965,7 +4988,7 @@ const IPO_FOREX_MIN = 0.25;
 
 function ipoForexImpact({ risk, fg, usd } = {}) {
     const riskSign = risk && risk.regime === 'RISK-ON' ? 1 : risk && risk.regime === 'RISK-OFF' ? -1 : 0;
-    const rawFg = fg ? fg.primaryScore : null;
+    const rawFg = fg && !fg.isProxy ? fg.primaryScore : null;
     const fgn = rawFg === null || rawFg === undefined ? NaN : Number(rawFg);
     const fgSign = Number.isFinite(fgn) ? (fgn >= 75 ? 1 : fgn <= 25 ? -1 : 0) : 0;
     const chg = usd ? Number(usd.changePct) : NaN;
@@ -4988,28 +5011,31 @@ function renderIpoBoard() {
     const body = $('#ipoBody');
     if (!body) return;
     const now = Date.now();
-    const { bias, risk, fg, usd } = ipoSentimentBias();
+    const { risk, fg, usd } = ipoSentimentBias();
     // Satu sumber arah: forecastState() sudah menghitung D/W/M + veto katalis.
     const fc = typeof forecastState === 'function' ? forecastState(now) : null;
     const cards = [
-        { h: 'XAU/USD (Gold) · Dampak IPO', kind: 'gold', asset: 'XAU/USD', note: 'Rotasi Safe-Haven vs Risk: Emas tertekan saat euforia Risk-On IPO, didukung saat Risk-Off.' },
-        { h: 'US500 (Index) · Dampak IPO', kind: 'index', asset: 'US500', note: 'Ekuitas & AI bereaksi langsung terhadap risk appetite sentimen IPO Anthropic.' },
-        { h: 'BTC/USD (Crypto) · Dampak IPO', kind: 'crypto', asset: 'BTC/USD', note: 'Aset berisiko & kripto mengikuti likuiditas spekulatif IPO.' }
+        { h: 'XAU/USD (Gold) · Risk Composite', kind: 'gold', asset: 'XAU/USD', note: 'Rotasi Safe-Haven vs Risk: Emas tertekan saat Risk-On atau USD menguat, didukung saat Risk-Off.' },
+        { h: 'US500 (Index) · Risk Composite', kind: 'index', asset: 'US500', note: 'Indeks mengikuti risk appetite dan arah USD.' },
+        { h: 'BTC/USD (Crypto) · Risk Composite', kind: 'crypto', asset: 'BTC/USD', note: 'Kripto mengikuti risk appetite dan arah USD.' }
     ];
     let html = '';
     for (const c of cards) {
-        const v = bias * (IPO_ASSET_MULT[c.asset] || 0);
+        const v = ipoAssetScore(c.asset, { risk, fg, usd });
         const candDir = v > 0.25 ? 'buy' : v < -0.25 ? 'sell' : null;
         const item = fc && Array.isArray(fc.items) ? fc.items.find(x => x.asset === c.asset) : null;
         const htfReady = Boolean(item && item.htfReady);
         // Arah tampilan = arah final panel Forecast (sinkron). Tanpa HTF: kandidat.
-        const dir = htfReady ? (item.final && item.final.dir ? item.final.dir : null) : candDir;
+        let dir = htfReady ? (item.final && item.final.dir ? item.final.dir : null) : candDir;
+        const gdScore = c.asset === 'XAU/USD' ? goldDriverVeto(dir) : null;
+        const blockedDir = gdScore !== null ? dir : null;
+        if (blockedDir) dir = null;
         const conflict = Boolean(dir && candDir && dir !== candDir);
         const cls = dir || 'wait';
         const act = dir === 'buy' ? 'BUY' : dir === 'sell' ? 'SELL' : 'WAIT';
 
         let lv = null;
-        if (dir || candDir) {
+        if (!blockedDir && (dir || candDir)) {
             // Event sintetis bertanggal stabil (00:00 UTC) → kunci level tidak
             // berubah tiap render. Entry/SL/TP tidak lagi mengambang mengikuti
             // harga live; memakai lock yang sama dengan board Gold/Crypto/Index/Forex.
@@ -5033,10 +5059,14 @@ function renderIpoBoard() {
             : lockMismatch
                 ? `⚠️ arah lock lama ${lvDir.toUpperCase()} berbeda dari arah sekarang ${dir.toUpperCase()} — order lama tetap ditampilkan, evaluasi ulang manual`
                 : `Entry terkunci ${lv.lockedAt ? fmtTime(new Date(lv.lockedAt)) : '—'} (watch ${Math.round(WATCH_LOCK_TTL_MS / 3600000)} jam, tidak di-gambar ulang)`;
-        const syncTxt = !htfReady
-            ? 'HTF belum tersedia — arah dari sentimen IPO saja, belum diverifikasi tren D/W/M.'
+        const syncTxt = blockedDir
+            ? `WAIT: arah ${blockedDir.toUpperCase()} berlawanan dengan driver emas (skor ${gdScore}).`
+            : !htfReady
+            ? 'HTF belum tersedia — arah dari Risk Composite saja, belum diverifikasi tren D/W/M.'
             : conflict
-                ? `Kandidat IPO ${candDir.toUpperCase()} di-veto tren D/W — arah mengikuti panel Forecast (${dir.toUpperCase()}).`
+                ? `Kandidat Risk Composite ${candDir.toUpperCase()} di-veto tren D/W — arah mengikuti panel Forecast (${dir.toUpperCase()}).`
+                : dir && !candDir
+                    ? `Risk Composite netral — arah ${dir.toUpperCase()} hanya dari tren D/W.`
                 : dir
                     ? `Searah tren D/W/M — sama dengan panel Forecast (${dir.toUpperCase()}).`
                     : 'Tren D/W netral/konflik atau diveto katalis — final WAIT, sama dengan panel Forecast.';
@@ -5044,7 +5074,7 @@ function renderIpoBoard() {
         html += `<div class="macro-card">
 <h5>${c.h}</h5>
 <div class="big ${cls}">${act}</div>
-<div class="meta">Sentimen IPO Anthropic: skor ${v.toFixed(2)} — ${c.note}</div>
+<div class="meta">Risk Composite: skor ${v.toFixed(2)} — ${c.note}</div>
 <div class="meta">${syncTxt}</div>
 ${lvHtml}
 </div>`;
@@ -5068,9 +5098,9 @@ ${lvHtml}
         const fxCls = fxDir || 'wait';
         const fxAct = fxDir === 'buy' ? 'BUY' : fxDir === 'sell' ? 'SELL' : 'WAIT';
         const fxSync = !fxHtfReady
-            ? 'HTF belum tersedia — arah dari sentimen IPO saja, belum diverifikasi tren D/W/M.'
+            ? 'HTF belum tersedia — arah dari Risk Composite saja, belum diverifikasi tren D/W/M.'
             : fxConflict
-                ? `Kandidat IPO ${String(candDir).toUpperCase()} di-veto tren D/W — arah mengikuti panel Forecast (${fxDir.toUpperCase()}).`
+                ? `Kandidat Risk Composite ${String(candDir).toUpperCase()} di-veto tren D/W — arah mengikuti panel Forecast (${fxDir.toUpperCase()}).`
                 : fxDir
                     ? `Searah tren D/W/M — sama dengan panel Forecast (${fxDir.toUpperCase()}).`
                     : 'Tren D/W netral/konflik atau diveto katalis — final WAIT, sama dengan panel Forecast.';
@@ -5120,7 +5150,7 @@ ${lvHtml}
         }
         return `<div class="ipo-fx-row${fxConflict ? ' conflict' : ''}">
 <div class="top"><span class="ipo-fx-pair">${esc(r.pair)}</span><span class="fx-badge ${fxCls}">${fxAct}</span></div>
-<div class="ipo-fx-score">Sentimen IPO: skor ${r.score >= 0 ? '+' : ''}${r.score.toFixed(2)} · ${esc(drv)}</div>
+<div class="ipo-fx-score">Risk Composite: skor ${r.score >= 0 ? '+' : ''}${r.score.toFixed(2)} · ${esc(drv)}</div>
 <div class="ipo-fx-sync">${esc(fxSync)}</div>
 ${fxLvHtml}
 </div>`;
