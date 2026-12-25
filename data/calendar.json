@@ -1,41 +1,5 @@
 [
   {
-    "Date": "2026-10-26T06:00:00.000Z",
-    "Event": "PPI YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "7.3%",
-    "Actual": "9.8%"
-  },
-  {
-    "Date": "2026-10-26T09:00:00.000Z",
-    "Event": "Ifo Business Climate",
-    "Country": "EUR",
-    "Importance": 3,
-    "Forecast": "90",
-    "Previous": "89.9",
-    "Actual": "90.2"
-  },
-  {
-    "Date": "2026-10-26T11:00:00.000Z",
-    "Event": "CBI Distributive Trades",
-    "Country": "GBP",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "-55",
-    "Actual": "-10"
-  },
-  {
-    "Date": "2026-10-26T12:30:00.000Z",
-    "Event": "Chicago Fed National Activity Index",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "-0.08",
-    "Actual": "0.07"
-  },
-  {
     "Date": "2026-10-26T14:30:00.000Z",
     "Event": "Dallas Fed Manufacturing Index",
     "Country": "USD",
@@ -23463,6 +23427,33 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-22T13:30:00.000Z",
+    "Event": "United States-ExportSales-Soybn Oil Exp Sls Nxt Yr Net *",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T13:30:00.000Z",
+    "Event": "USDA Soybean Oil Net Export Sales",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-22T13:30:00.000Z",
+    "Event": "USDA Pork Gross Export Sales",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-22T14:45:00.000Z",
     "Event": "Chicago PMI",
     "Country": "USD",
@@ -23541,6 +23532,60 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "0.2",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T08:00:00.000Z",
+    "Event": "GDP Growth Rate QoQ Flash",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "0.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T08:00:00.000Z",
+    "Event": "Hotel Overnight Stays",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "19.4M",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T09:00:00.000Z",
+    "Event": "Ifo Business Climate",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "90.7",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T09:00:00.000Z",
+    "Event": "6-Month Bill Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T09:00:00.000Z",
+    "Event": "6-Month Bill Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T09:00:00.000Z",
+    "Event": "6-Month Bill Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
     "Actual": ""
   },
   {
