@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T19:07:09.038Z",
+  "generatedAt": "2026-12-25T23:25:30.293Z",
   "source": "OANDA (TradingView live)",
   "anchor": "OANDA",
   "quotes": {
@@ -22,13 +22,13 @@
         "THINKMARKETS": 1.07003,
         "SKILLING": 1.07008
       },
-      "updatedAt": "2026-12-25T19:07:09.038Z"
+      "updatedAt": "2026-12-25T23:25:30.293Z"
     },
     "GBP/USD": {
       "price": 1.27908,
       "consensus": 1.27868,
       "source": "OANDA",
-      "changePct": 0.2791018564977427,
+      "changePct": 0.28067424539395663,
       "crossCheckPct": 0.17,
       "providers": {
         "OANDA": 1.27908,
@@ -43,7 +43,7 @@
         "THINKMARKETS": 1.27853,
         "SKILLING": 1.27864
       },
-      "updatedAt": "2026-12-25T19:07:09.038Z"
+      "updatedAt": "2026-12-25T23:25:30.293Z"
     },
     "USD/JPY": {
       "price": 161.966,
@@ -56,7 +56,7 @@
         "SAXO": 161.8395,
         "FOREXCOM": 161.955,
         "CAPITALCOM": 161.932,
-        "PEPPERSTONE": 161.918,
+        "PEPPERSTONE": 161.872,
         "VANTAGE": 161.859,
         "FPMARKETS": 161.901,
         "EIGHTCAP": 161.896,
@@ -64,7 +64,7 @@
         "THINKMARKETS": 161.957,
         "SKILLING": 161.927
       },
-      "updatedAt": "2026-12-25T19:07:09.038Z"
+      "updatedAt": "2026-12-25T23:25:30.293Z"
     },
     "USD/CHF": {
       "price": 0.86261,
@@ -85,7 +85,7 @@
         "THINKMARKETS": 0.86224,
         "SKILLING": 0.86249
       },
-      "updatedAt": "2026-12-25T19:07:09.038Z"
+      "updatedAt": "2026-12-25T23:25:30.293Z"
     },
     "AUD/USD": {
       "price": 0.65154,
@@ -104,9 +104,9 @@
         "EIGHTCAP": 0.65141,
         "BLACKBULL": 0.65148,
         "THINKMARKETS": 0.65142,
-        "SKILLING": 0.65146
+        "SKILLING": 0.65145
       },
-      "updatedAt": "2026-12-25T19:07:09.038Z"
+      "updatedAt": "2026-12-25T23:25:30.293Z"
     },
     "USD/CAD": {
       "price": 1.43477,
@@ -127,7 +127,7 @@
         "THINKMARKETS": 1.43451,
         "SKILLING": 1.43452
       },
-      "updatedAt": "2026-12-25T19:07:09.038Z"
+      "updatedAt": "2026-12-25T23:25:30.293Z"
     },
     "NZD/USD": {
       "price": 0.53914,
@@ -139,7 +139,7 @@
         "OANDA": 0.53914,
         "SAXO": 0.53938,
         "FOREXCOM": 0.53918,
-        "CAPITALCOM": 0.53912,
+        "CAPITALCOM": 0.53911,
         "PEPPERSTONE": 0.53903,
         "VANTAGE": 0.5389,
         "FPMARKETS": 0.53913,
@@ -148,7 +148,7 @@
         "THINKMARKETS": 0.53891,
         "SKILLING": 0.5387
       },
-      "updatedAt": "2026-12-25T19:07:09.038Z"
+      "updatedAt": "2026-12-25T23:25:30.293Z"
     },
     "GBP/JPY": {
       "price": 207.168,
@@ -160,7 +160,7 @@
         "OANDA": 207.168,
         "SAXO": 207.297,
         "FOREXCOM": 207.091,
-        "CAPITALCOM": 207.034,
+        "CAPITALCOM": 207.05,
         "PEPPERSTONE": 207.059,
         "VANTAGE": 206.947,
         "FPMARKETS": 207.115,
@@ -169,7 +169,7 @@
         "THINKMARKETS": 207.015,
         "SKILLING": 207.073
       },
-      "updatedAt": "2026-12-25T19:07:09.038Z"
+      "updatedAt": "2026-12-25T23:25:30.293Z"
     },
     "EUR/JPY": {
       "price": 173.328,
@@ -190,7 +190,7 @@
         "THINKMARKETS": 173.276,
         "SKILLING": 173.272
       },
-      "updatedAt": "2026-12-25T19:07:09.038Z"
+      "updatedAt": "2026-12-25T23:25:30.293Z"
     }
   },
   "rates": {
