@@ -1,46 +1,4 @@
 {
-  "generatedAt": "2026-12-25T12:48:50.540Z",
-  "events": {
-    "2026-12-25T09:00:00.000Z|UniCredit Bank Manufacturing PMI": {
-      "releasedAt": "2026-12-25T09:00:00.000Z",
-      "pairs": {
-        "AUD/USD": {
-          "baseClose": 0.6525711417198181,
-          "lastClose": 0.6525711417198181,
-          "movePct": 0,
-          "dir": null,
-          "minutes": 30,
-          "spikePct": 0,
-          "faded": false
-        },
-        "EUR/JPY": {
-          "baseClose": 172.8000030517578,
-          "lastClose": 172.8000030517578,
-          "movePct": 0,
-          "dir": null,
-          "minutes": 37,
-          "spikePct": 0,
-          "faded": false
-        },
-        "BTC/USD": {
-          "baseClose": 50039.80859375,
-          "lastClose": 50301.578125,
-          "movePct": 0.523,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": -0.161,
-          "faded": true
-        },
-        "ETH/USD": {
-          "baseClose": 1592.3599853515625,
-          "lastClose": 1600.6300048828125,
-          "movePct": 0.519,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": 0.039,
-          "faded": false
-        }
-      }
-    }
-  }
+  "generatedAt": "2026-12-25T19:07:09.973Z",
+  "events": {}
 }

@@ -1,68 +1,5 @@
 [
   {
-    "Date": "2026-10-26T14:30:00.000Z",
-    "Event": "Dallas Fed Manufacturing Index",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "9.8",
-    "Actual": "13.4"
-  },
-  {
-    "Date": "2026-10-26T15:30:00.000Z",
-    "Event": "3-Month Bill Auction Allotted at High",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "29.44%",
-    "Actual": "82.29%"
-  },
-  {
-    "Date": "2026-10-26T15:30:00.000Z",
-    "Event": "3-Month Bill Auction Bid-to-Cover",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "2.77",
-    "Actual": "3.07"
-  },
-  {
-    "Date": "2026-10-26T15:30:00.000Z",
-    "Event": "3-Month Bill Auction Total Accepted",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "86.67",
-    "Actual": "89.3"
-  },
-  {
-    "Date": "2026-10-26T17:00:00.000Z",
-    "Event": "2-Year Note Auction Allotted at High",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "33.42%",
-    "Actual": "80.83%"
-  },
-  {
-    "Date": "2026-10-26T17:00:00.000Z",
-    "Event": "2-Year Note Auction Bid-to-Cover",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "2.63",
-    "Actual": "2.59"
-  },
-  {
-    "Date": "2026-10-26T17:00:00.000Z",
-    "Event": "2-Year Note Auction Total Accepted",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "69",
-    "Actual": "69"
-  },
-  {
     "Date": "2026-10-26T23:50:00.000Z",
     "Event": "Services PPI YoY",
     "Country": "JPY",
@@ -22545,6 +22482,15 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-20T15:30:00.000Z",
+    "Event": "EIA Ethanol Production",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-20T18:00:00.000Z",
     "Event": "20-Year Bond Auction Allotted at High",
     "Country": "USD",
@@ -23582,6 +23528,78 @@
   {
     "Date": "2027-01-25T09:00:00.000Z",
     "Event": "6-Month Bill Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T13:30:00.000Z",
+    "Event": "Chicago Fed National Activity Index",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-0.15",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T15:30:00.000Z",
+    "Event": "Dallas Fed Manufacturing Index",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T16:30:00.000Z",
+    "Event": "3-Month Bill Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T16:30:00.000Z",
+    "Event": "3-Month Bill Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T16:30:00.000Z",
+    "Event": "3-Month Bill Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T18:00:00.000Z",
+    "Event": "2-Year Note Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T18:00:00.000Z",
+    "Event": "2-Year Note Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T18:00:00.000Z",
+    "Event": "2-Year Note Auction Total Accepted",
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
