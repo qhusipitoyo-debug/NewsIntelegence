@@ -1,14 +1,5 @@
 [
   {
-    "Date": "2026-10-26T05:00:00.000Z",
-    "Event": "Leading Economic Index Final",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "1.4",
-    "Actual": "0.4"
-  },
-  {
     "Date": "2026-10-26T06:00:00.000Z",
     "Event": "PPI YoY",
     "Country": "EUR",
@@ -17043,7 +17034,7 @@
     "Importance": 1,
     "Forecast": "0.5%",
     "Previous": "-10.0%",
-    "Actual": ""
+    "Actual": "4.9%"
   },
   {
     "Date": "2026-12-25T09:00:00.000Z",
@@ -17077,7 +17068,7 @@
     "Event": "Retail Sales YoY",
     "Country": "JPY",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "2.4%",
     "Previous": "3.6%",
     "Actual": ""
   },
@@ -17086,7 +17077,7 @@
     "Event": "Industrial Production MoM Prel",
     "Country": "JPY",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "1.2%",
     "Previous": "-1.6%",
     "Actual": ""
   },
@@ -19894,7 +19885,7 @@
     "Event": "Household Spending MoM",
     "Country": "JPY",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "-0.2%",
     "Previous": "1.9%",
     "Actual": ""
   },
@@ -19903,7 +19894,7 @@
     "Event": "Household Spending YoY",
     "Country": "JPY",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "-5.8%",
     "Previous": "-1.5%",
     "Actual": ""
   },
@@ -23532,6 +23523,24 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "56.4",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T00:30:00.000Z",
+    "Event": "NAB Business Conditions",
+    "Country": "AUD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-11",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T05:00:00.000Z",
+    "Event": "Leading Economic Index Final",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "0.2",
     "Actual": ""
   },
   {
