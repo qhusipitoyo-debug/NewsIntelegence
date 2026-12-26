@@ -1,59 +1,5 @@
 [
   {
-    "Date": "2026-10-27T06:00:00.000Z",
-    "Event": "Consumer Confidence",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "-4.9",
-    "Actual": "-9.7"
-  },
-  {
-    "Date": "2026-10-27T07:00:00.000Z",
-    "Event": "Industrial Production MoM",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0%",
-    "Actual": "1.8%"
-  },
-  {
-    "Date": "2026-10-27T07:00:00.000Z",
-    "Event": "Industrial Production YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "4.6%",
-    "Actual": "7.4%"
-  },
-  {
-    "Date": "2026-10-27T07:45:00.000Z",
-    "Event": "Consumer Confidence",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "85",
-    "Previous": "85",
-    "Actual": "80"
-  },
-  {
-    "Date": "2026-10-27T08:00:00.000Z",
-    "Event": "Unemployment Rate",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "9.87%",
-    "Actual": "10.18%"
-  },
-  {
-    "Date": "2026-10-27T09:00:00.000Z",
-    "Event": "M3 Money Supply Annual Growth",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "3.4%",
-    "Previous": "3.5%",
-    "Actual": "3.5%"
-  },
-  {
     "Date": "2026-10-27T12:00:00.000Z",
     "Event": "Building Permits Final",
     "Country": "USD",
@@ -23604,6 +23550,42 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "3.7%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-26T05:00:00.000Z",
+    "Event": "New Car Registrations MoM",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "2.8%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-26T05:00:00.000Z",
+    "Event": "New Car Registrations MoM",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "4.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-26T05:00:00.000Z",
+    "Event": "New Passenger Car Registrations YoY",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "8%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-26T07:45:00.000Z",
+    "Event": "Consumer Confidence",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
     "Actual": ""
   },
   {

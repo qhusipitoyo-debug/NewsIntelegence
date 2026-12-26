@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T03:12:27.492Z",
+  "generatedAt": "2026-12-26T09:53:44.055Z",
   "source": "OANDA (TradingView live)",
   "anchor": "OANDA",
   "quotes": {
@@ -22,7 +22,7 @@
         "THINKMARKETS": 1.07003,
         "SKILLING": 1.07008
       },
-      "updatedAt": "2026-12-26T03:12:27.492Z"
+      "updatedAt": "2026-12-26T09:53:44.055Z"
     },
     "GBP/USD": {
       "price": 1.27908,
@@ -43,7 +43,7 @@
         "THINKMARKETS": 1.27853,
         "SKILLING": 1.27864
       },
-      "updatedAt": "2026-12-26T03:12:27.492Z"
+      "updatedAt": "2026-12-26T09:53:44.055Z"
     },
     "USD/JPY": {
       "price": 161.966,
@@ -64,7 +64,7 @@
         "THINKMARKETS": 161.957,
         "SKILLING": 161.927
       },
-      "updatedAt": "2026-12-26T03:12:27.492Z"
+      "updatedAt": "2026-12-26T09:53:44.055Z"
     },
     "USD/CHF": {
       "price": 0.86261,
@@ -85,7 +85,7 @@
         "THINKMARKETS": 0.86224,
         "SKILLING": 0.86249
       },
-      "updatedAt": "2026-12-26T03:12:27.492Z"
+      "updatedAt": "2026-12-26T09:53:44.055Z"
     },
     "AUD/USD": {
       "price": 0.65154,
@@ -106,7 +106,7 @@
         "THINKMARKETS": 0.65142,
         "SKILLING": 0.65146
       },
-      "updatedAt": "2026-12-26T03:12:27.492Z"
+      "updatedAt": "2026-12-26T09:53:44.055Z"
     },
     "USD/CAD": {
       "price": 1.43477,
@@ -127,7 +127,7 @@
         "THINKMARKETS": 1.43451,
         "SKILLING": 1.43452
       },
-      "updatedAt": "2026-12-26T03:12:27.492Z"
+      "updatedAt": "2026-12-26T09:53:44.055Z"
     },
     "NZD/USD": {
       "price": 0.53914,
@@ -148,7 +148,7 @@
         "THINKMARKETS": 0.53891,
         "SKILLING": 0.5387
       },
-      "updatedAt": "2026-12-26T03:12:27.492Z"
+      "updatedAt": "2026-12-26T09:53:44.055Z"
     },
     "GBP/JPY": {
       "price": 207.168,
@@ -169,7 +169,7 @@
         "THINKMARKETS": 207.015,
         "SKILLING": 207.073
       },
-      "updatedAt": "2026-12-26T03:12:27.492Z"
+      "updatedAt": "2026-12-26T09:53:44.055Z"
     },
     "EUR/JPY": {
       "price": 173.328,
@@ -190,7 +190,7 @@
         "THINKMARKETS": 173.276,
         "SKILLING": 173.272
       },
-      "updatedAt": "2026-12-26T03:12:27.492Z"
+      "updatedAt": "2026-12-26T09:53:44.055Z"
     }
   },
   "rates": {
