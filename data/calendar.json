@@ -1,167 +1,5 @@
 [
   {
-    "Date": "2026-10-27T12:00:00.000Z",
-    "Event": "Building Permits Final",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "1.4",
-    "Actual": "1.4"
-  },
-  {
-    "Date": "2026-10-27T12:00:00.000Z",
-    "Event": "Building Permits MoM Final",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "-2.1%",
-    "Actual": "-0.4%"
-  },
-  {
-    "Date": "2026-10-27T12:15:00.000Z",
-    "Event": "ADP Employment Change Weekly",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "17.5K",
-    "Actual": "16.75K"
-  },
-  {
-    "Date": "2026-10-27T12:30:00.000Z",
-    "Event": "Durable Goods Orders ex Defense MoM",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0.1%",
-    "Actual": "2.2%"
-  },
-  {
-    "Date": "2026-10-27T12:30:00.000Z",
-    "Event": "Durable Goods Orders MoM",
-    "Country": "USD",
-    "Importance": 3,
-    "Forecast": "1.5%",
-    "Previous": "0%",
-    "Actual": "1.8%"
-  },
-  {
-    "Date": "2026-10-27T12:30:00.000Z",
-    "Event": "Durable Goods Orders Ex Transp MoM",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "0.6%",
-    "Previous": "0.3%",
-    "Actual": "0.5%"
-  },
-  {
-    "Date": "2026-10-27T13:00:00.000Z",
-    "Event": "S&P/Case-Shiller 20-City Home Price MoM s.a",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "0.3%",
-    "Previous": "0.3%",
-    "Actual": "0.3%"
-  },
-  {
-    "Date": "2026-10-27T13:00:00.000Z",
-    "Event": "S&P/Case-Shiller Home Price YoY",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "2.6%",
-    "Previous": "2.5%",
-    "Actual": "2.7%"
-  },
-  {
-    "Date": "2026-10-27T14:00:00.000Z",
-    "Event": "CB Consumer Confidence",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "81",
-    "Previous": "84.2",
-    "Actual": "91.7"
-  },
-  {
-    "Date": "2026-10-27T14:00:00.000Z",
-    "Event": "Richmond Fed Manufacturing Shipments Index",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "-5",
-    "Actual": "0"
-  },
-  {
-    "Date": "2026-10-27T14:00:00.000Z",
-    "Event": "Richmond Fed Composite Index",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "-2",
-    "Actual": "-2"
-  },
-  {
-    "Date": "2026-10-27T14:00:00.000Z",
-    "Event": "Richmond Fed Services Revenues Index",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0",
-    "Actual": "2"
-  },
-  {
-    "Date": "2026-10-27T14:00:00.000Z",
-    "Event": "New Home Sales",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "0.65",
-    "Previous": "0.68",
-    "Actual": "0.68"
-  },
-  {
-    "Date": "2026-10-27T14:00:00.000Z",
-    "Event": "New Home Sales MoM",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "5.1%",
-    "Actual": "-0.6%"
-  },
-  {
-    "Date": "2026-10-27T14:30:00.000Z",
-    "Event": "Dallas Fed Services Revenues Index",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "-0.9",
-    "Actual": "4.4"
-  },
-  {
-    "Date": "2026-10-27T15:30:00.000Z",
-    "Event": "52-Week Bill Auction Allotted at High",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "70.21%",
-    "Actual": "65.33%"
-  },
-  {
-    "Date": "2026-10-27T15:30:00.000Z",
-    "Event": "52-Week Bill Auction Bid-to-Cover",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "3.07",
-    "Actual": "3.15"
-  },
-  {
-    "Date": "2026-10-27T15:30:00.000Z",
-    "Event": "52-Week Bill Auction Total Accepted",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "59.17",
-    "Actual": "58.8"
-  },
-  {
     "Date": "2026-10-27T17:00:00.000Z",
     "Event": "5-Year Note Auction Allotted at High",
     "Country": "USD",
@@ -23586,6 +23424,69 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-26T13:15:00.000Z",
+    "Event": "ADP Employment Change Weekly",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-26T14:00:00.000Z",
+    "Event": "S&P/Case-Shiller 20-City Home Price MoM s.a",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-26T14:00:00.000Z",
+    "Event": "S&P/Case-Shiller Home Price YoY",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-26T15:00:00.000Z",
+    "Event": "Richmond Fed Manufacturing Shipments Index",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "7",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-26T15:00:00.000Z",
+    "Event": "Richmond Fed Composite Index",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "4",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-26T15:00:00.000Z",
+    "Event": "Richmond Fed Services Revenues Index",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-8",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-26T15:00:00.000Z",
+    "Event": "CB Consumer Confidence",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "92.2",
     "Actual": ""
   },
   {
