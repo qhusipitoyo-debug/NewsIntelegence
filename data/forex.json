@@ -1,0 +1,278 @@
+{
+  "generatedAt": "2026-12-27T20:51:10.260Z",
+  "source": "OANDA (TradingView live)",
+  "anchor": "OANDA",
+  "quotes": {
+    "EUR/USD": {
+      "price": 1.07036,
+      "consensus": 1.07035,
+      "source": "OANDA",
+      "changePct": 0.25852379168226614,
+      "crossCheckPct": 0.09,
+      "providers": {
+        "OANDA": 1.07036,
+        "SAXO": 1.07132,
+        "FOREXCOM": 1.07038,
+        "CAPITALCOM": 1.07035,
+        "PEPPERSTONE": 1.07038,
+        "VANTAGE": 1.07004,
+        "FPMARKETS": 1.07039,
+        "EIGHTCAP": 1.07028,
+        "BLACKBULL": 1.07024,
+        "THINKMARKETS": 1.07003,
+        "SKILLING": 1.07008
+      },
+      "updatedAt": "2026-12-27T20:51:10.260Z"
+    },
+    "GBP/USD": {
+      "price": 1.27908,
+      "consensus": 1.27868,
+      "source": "OANDA",
+      "changePct": 0.2791018564977427,
+      "crossCheckPct": 0.17,
+      "providers": {
+        "OANDA": 1.27908,
+        "SAXO": 1.28125,
+        "FOREXCOM": 1.27918,
+        "CAPITALCOM": 1.27861,
+        "PEPPERSTONE": 1.279,
+        "VANTAGE": 1.27836,
+        "FPMARKETS": 1.27868,
+        "EIGHTCAP": 1.27861,
+        "BLACKBULL": 1.27886,
+        "THINKMARKETS": 1.27853,
+        "SKILLING": 1.27864
+      },
+      "updatedAt": "2026-12-27T20:51:10.260Z"
+    },
+    "USD/JPY": {
+      "price": 161.966,
+      "consensus": 161.927,
+      "source": "OANDA",
+      "changePct": 0.08651267410676577,
+      "crossCheckPct": 0.078,
+      "providers": {
+        "OANDA": 161.966,
+        "SAXO": 161.8395,
+        "FOREXCOM": 161.955,
+        "CAPITALCOM": 161.932,
+        "PEPPERSTONE": 161.872,
+        "VANTAGE": 161.859,
+        "FPMARKETS": 161.901,
+        "EIGHTCAP": 161.896,
+        "BLACKBULL": 161.977,
+        "THINKMARKETS": 161.957,
+        "SKILLING": 161.927
+      },
+      "updatedAt": "2026-12-27T20:51:10.260Z"
+    },
+    "USD/CHF": {
+      "price": 0.86261,
+      "consensus": 0.86249,
+      "source": "OANDA",
+      "changePct": -0.31778681704724393,
+      "crossCheckPct": 0.104,
+      "providers": {
+        "OANDA": 0.86261,
+        "SAXO": 0.86242,
+        "FOREXCOM": 0.86262,
+        "CAPITALCOM": 0.86268,
+        "PEPPERSTONE": 0.86265,
+        "VANTAGE": 0.86171,
+        "FPMARKETS": 0.86246,
+        "EIGHTCAP": 0.86235,
+        "BLACKBULL": 0.86253,
+        "THINKMARKETS": 0.86224,
+        "SKILLING": 0.86249
+      },
+      "updatedAt": "2026-12-27T20:51:10.260Z"
+    },
+    "AUD/USD": {
+      "price": 0.65154,
+      "consensus": 0.65148,
+      "source": "OANDA",
+      "changePct": 0.14756063819975418,
+      "crossCheckPct": 0.117,
+      "providers": {
+        "OANDA": 0.65154,
+        "SAXO": 0.6523,
+        "FOREXCOM": 0.65161,
+        "CAPITALCOM": 0.65146,
+        "PEPPERSTONE": 0.65156,
+        "VANTAGE": 0.65144,
+        "FPMARKETS": 0.6515,
+        "EIGHTCAP": 0.65141,
+        "BLACKBULL": 0.65148,
+        "THINKMARKETS": 0.65142,
+        "SKILLING": 0.65146
+      },
+      "updatedAt": "2026-12-27T20:51:10.260Z"
+    },
+    "USD/CAD": {
+      "price": 1.43477,
+      "consensus": 1.43453,
+      "source": "OANDA",
+      "changePct": -0.14267618769225687,
+      "crossCheckPct": 0.078,
+      "providers": {
+        "OANDA": 1.43477,
+        "SAXO": 1.43365,
+        "FOREXCOM": 1.43475,
+        "CAPITALCOM": 1.43463,
+        "PEPPERSTONE": 1.43496,
+        "VANTAGE": 1.43429,
+        "FPMARKETS": 1.43463,
+        "EIGHTCAP": 1.43453,
+        "BLACKBULL": 1.43428,
+        "THINKMARKETS": 1.43451,
+        "SKILLING": 1.43452
+      },
+      "updatedAt": "2026-12-27T20:51:10.260Z"
+    },
+    "NZD/USD": {
+      "price": 0.53914,
+      "consensus": 0.53903,
+      "source": "OANDA",
+      "changePct": 0.24916325771662476,
+      "crossCheckPct": 0.082,
+      "providers": {
+        "OANDA": 0.53914,
+        "SAXO": 0.53938,
+        "FOREXCOM": 0.53918,
+        "CAPITALCOM": 0.53912,
+        "PEPPERSTONE": 0.53903,
+        "VANTAGE": 0.5389,
+        "FPMARKETS": 0.53913,
+        "EIGHTCAP": 0.53886,
+        "BLACKBULL": 0.53898,
+        "THINKMARKETS": 0.53891,
+        "SKILLING": 0.5387
+      },
+      "updatedAt": "2026-12-27T20:51:10.260Z"
+    },
+    "GBP/JPY": {
+      "price": 207.168,
+      "consensus": 207.059,
+      "source": "OANDA",
+      "changePct": 0.3808471669040911,
+      "crossCheckPct": 0.107,
+      "providers": {
+        "OANDA": 207.168,
+        "SAXO": 207.297,
+        "FOREXCOM": 207.091,
+        "CAPITALCOM": 207.034,
+        "PEPPERSTONE": 207.059,
+        "VANTAGE": 206.947,
+        "FPMARKETS": 207.115,
+        "EIGHTCAP": 206.967,
+        "BLACKBULL": 207.052,
+        "THINKMARKETS": 207.015,
+        "SKILLING": 207.073
+      },
+      "updatedAt": "2026-12-27T20:51:10.260Z"
+    },
+    "EUR/JPY": {
+      "price": 173.328,
+      "consensus": 173.294,
+      "source": "OANDA",
+      "changePct": 0.3235534152538925,
+      "crossCheckPct": 0.065,
+      "providers": {
+        "OANDA": 173.328,
+        "SAXO": 173.3785,
+        "FOREXCOM": 173.329,
+        "CAPITALCOM": 173.29,
+        "PEPPERSTONE": 173.294,
+        "VANTAGE": 173.216,
+        "FPMARKETS": 173.295,
+        "EIGHTCAP": 173.266,
+        "BLACKBULL": 173.31,
+        "THINKMARKETS": 173.276,
+        "SKILLING": 173.272
+      },
+      "updatedAt": "2026-12-27T20:51:10.260Z"
+    }
+  },
+  "rates": {
+    "USD": 1,
+    "EUR": 0.9342651070667813,
+    "GBP": 0.7818119273227633,
+    "JPY": 161.966,
+    "CHF": 0.86261,
+    "AUD": 1.5348251834116093,
+    "CAD": 1.43477,
+    "NZD": 1.8548058018325484
+  },
+  "providers": {
+    "OANDA": {
+      "name": "OANDA",
+      "status": "ok",
+      "pairs": 9
+    },
+    "GOMARKETS": {
+      "name": "GO Markets",
+      "status": "unavailable",
+      "pairs": 0
+    },
+    "CMCMARKETS": {
+      "name": "CMC Markets",
+      "status": "unavailable",
+      "pairs": 0
+    },
+    "FBS": {
+      "name": "FBS",
+      "status": "unavailable",
+      "pairs": 0
+    },
+    "SAXO": {
+      "name": "Saxo",
+      "status": "ok",
+      "pairs": 9
+    },
+    "FOREXCOM": {
+      "name": "FOREX.com",
+      "status": "ok",
+      "pairs": 9
+    },
+    "CAPITALCOM": {
+      "name": "Capital.com",
+      "status": "ok",
+      "pairs": 9
+    },
+    "PEPPERSTONE": {
+      "name": "Pepperstone",
+      "status": "ok",
+      "pairs": 9
+    },
+    "VANTAGE": {
+      "name": "Vantage",
+      "status": "ok",
+      "pairs": 9
+    },
+    "FPMARKETS": {
+      "name": "FP Markets",
+      "status": "ok",
+      "pairs": 9
+    },
+    "EIGHTCAP": {
+      "name": "Eightcap",
+      "status": "ok",
+      "pairs": 9
+    },
+    "BLACKBULL": {
+      "name": "BlackBull Markets",
+      "status": "ok",
+      "pairs": 9
+    },
+    "THINKMARKETS": {
+      "name": "ThinkMarkets",
+      "status": "ok",
+      "pairs": 9
+    },
+    "SKILLING": {
+      "name": "Skilling",
+      "status": "ok",
+      "pairs": 9
+    }
+  }
+}
