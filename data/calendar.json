@@ -1,14 +1,5 @@
 [
   {
-    "Date": "2026-10-29T05:00:00.000Z",
-    "Event": "Consumer Confidence",
-    "Country": "JPY",
-    "Importance": 3,
-    "Forecast": "",
-    "Previous": "35.4",
-    "Actual": "35"
-  },
-  {
     "Date": "2026-10-29T08:00:00.000Z",
     "Event": "Retail Sales YoY",
     "Country": "EUR",
@@ -16332,7 +16323,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "-11.2",
-    "Actual": ""
+    "Actual": "-8.4"
   },
   {
     "Date": "2026-12-28T07:00:00.000Z",
@@ -16629,6 +16620,24 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "31.85K",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-30T07:00:00.000Z",
+    "Event": "Nationwide Housing Prices YoY",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "0.2%",
+    "Previous": "0%",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-30T07:00:00.000Z",
+    "Event": "Nationwide Housing Prices MoM",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "-0.3%",
+    "Previous": "-0.2%",
     "Actual": ""
   },
   {
@@ -18247,7 +18256,7 @@
     "Event": "Quarterly Inflation Rate YoY",
     "Country": "AUD",
     "Importance": 3,
-    "Forecast": "",
+    "Forecast": "4.5%",
     "Previous": "3.9%",
     "Actual": ""
   },
@@ -18274,7 +18283,7 @@
     "Event": "Quarterly RBA Trimmed Mean CPI YoY",
     "Country": "AUD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "3.8%",
     "Previous": "3.7%",
     "Actual": ""
   },
@@ -18292,7 +18301,7 @@
     "Event": "Inflation Rate MoM",
     "Country": "AUD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "-0.4%",
     "Previous": "0.5%",
     "Actual": ""
   },
@@ -18310,7 +18319,7 @@
     "Event": "RBA Trimmed Mean CPI MoM",
     "Country": "AUD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "0.3%",
     "Previous": "0.5%",
     "Actual": ""
   },
@@ -19338,6 +19347,24 @@
     "Importance": 2,
     "Forecast": "-0.5%",
     "Previous": "1.7%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T07:45:00.000Z",
+    "Event": "Current Account",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-3.4",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-08T07:45:00.000Z",
+    "Event": "Balance of Trade",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-7.7",
     "Actual": ""
   },
   {
@@ -23568,6 +23595,33 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T06:00:00.000Z",
+    "Event": "Consumer Confidence",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-8.4",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T06:00:00.000Z",
+    "Event": "GDP YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T07:00:00.000Z",
+    "Event": "GfK Consumer Confidence",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "-31.2",
     "Actual": ""
   },
   {
