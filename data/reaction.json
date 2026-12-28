@@ -1,4 +1,299 @@
 {
-  "generatedAt": "2026-12-27T20:51:11.502Z",
-  "events": {}
+  "generatedAt": "2026-12-28T00:24:58.414Z",
+  "events": {
+    "2026-12-27T23:50:00.000Z|Industrial Production Forecast 1 Month Ahead": {
+      "releasedAt": "2026-12-27T23:50:00.000Z",
+      "pairs": {
+        "XAU/USD": {
+          "baseClose": 3638.699951171875,
+          "lastClose": 3634.199951171875,
+          "movePct": -0.124,
+          "dir": "short",
+          "minutes": 24,
+          "spikePct": 0.027,
+          "faded": false
+        },
+        "BTC/USD": {
+          "baseClose": 49238.01171875,
+          "lastClose": 49206.2890625,
+          "movePct": -0.064,
+          "dir": "short",
+          "minutes": 34,
+          "spikePct": -0.047,
+          "faded": false
+        },
+        "ETH/USD": {
+          "baseClose": 1575.989990234375,
+          "lastClose": 1577.5999755859375,
+          "movePct": 0.102,
+          "dir": "long",
+          "minutes": 34,
+          "spikePct": 0.025,
+          "faded": false
+        },
+        "US500": {
+          "baseClose": 7473,
+          "lastClose": 7471.5,
+          "movePct": -0.02,
+          "dir": null,
+          "minutes": 24,
+          "spikePct": -0.04,
+          "faded": false,
+          "via": "ES=F"
+        }
+      }
+    },
+    "2026-12-27T23:50:00.000Z|Retail Sales y/y": {
+      "releasedAt": "2026-12-27T23:50:00.000Z",
+      "pairs": {
+        "XAU/USD": {
+          "baseClose": 3638.699951171875,
+          "lastClose": 3634.199951171875,
+          "movePct": -0.124,
+          "dir": "short",
+          "minutes": 24,
+          "spikePct": 0.027,
+          "faded": false
+        },
+        "BTC/USD": {
+          "baseClose": 49238.01171875,
+          "lastClose": 49206.2890625,
+          "movePct": -0.064,
+          "dir": "short",
+          "minutes": 34,
+          "spikePct": -0.047,
+          "faded": false
+        },
+        "ETH/USD": {
+          "baseClose": 1575.989990234375,
+          "lastClose": 1577.5999755859375,
+          "movePct": 0.102,
+          "dir": "long",
+          "minutes": 34,
+          "spikePct": 0.025,
+          "faded": false
+        },
+        "US500": {
+          "baseClose": 7473,
+          "lastClose": 7471.5,
+          "movePct": -0.02,
+          "dir": null,
+          "minutes": 24,
+          "spikePct": -0.04,
+          "faded": false,
+          "via": "ES=F"
+        }
+      }
+    },
+    "2026-12-27T23:50:00.000Z|Industrial Production MoM Prel": {
+      "releasedAt": "2026-12-27T23:50:00.000Z",
+      "pairs": {
+        "XAU/USD": {
+          "baseClose": 3638.699951171875,
+          "lastClose": 3634.199951171875,
+          "movePct": -0.124,
+          "dir": "short",
+          "minutes": 24,
+          "spikePct": 0.027,
+          "faded": false
+        },
+        "BTC/USD": {
+          "baseClose": 49238.01171875,
+          "lastClose": 49206.2890625,
+          "movePct": -0.064,
+          "dir": "short",
+          "minutes": 34,
+          "spikePct": -0.047,
+          "faded": false
+        },
+        "ETH/USD": {
+          "baseClose": 1575.989990234375,
+          "lastClose": 1577.5999755859375,
+          "movePct": 0.102,
+          "dir": "long",
+          "minutes": 34,
+          "spikePct": 0.025,
+          "faded": false
+        },
+        "US500": {
+          "baseClose": 7473,
+          "lastClose": 7471.5,
+          "movePct": -0.02,
+          "dir": null,
+          "minutes": 24,
+          "spikePct": -0.04,
+          "faded": false,
+          "via": "ES=F"
+        }
+      }
+    },
+    "2026-12-27T23:50:00.000Z|Industrial Production YoY Prel": {
+      "releasedAt": "2026-12-27T23:50:00.000Z",
+      "pairs": {
+        "XAU/USD": {
+          "baseClose": 3638.699951171875,
+          "lastClose": 3634.199951171875,
+          "movePct": -0.124,
+          "dir": "short",
+          "minutes": 24,
+          "spikePct": 0.027,
+          "faded": false
+        },
+        "BTC/USD": {
+          "baseClose": 49238.01171875,
+          "lastClose": 49206.2890625,
+          "movePct": -0.064,
+          "dir": "short",
+          "minutes": 34,
+          "spikePct": -0.047,
+          "faded": false
+        },
+        "ETH/USD": {
+          "baseClose": 1575.989990234375,
+          "lastClose": 1577.5999755859375,
+          "movePct": 0.102,
+          "dir": "long",
+          "minutes": 34,
+          "spikePct": 0.025,
+          "faded": false
+        },
+        "US500": {
+          "baseClose": 7473,
+          "lastClose": 7471.5,
+          "movePct": -0.02,
+          "dir": null,
+          "minutes": 24,
+          "spikePct": -0.04,
+          "faded": false,
+          "via": "ES=F"
+        }
+      }
+    },
+    "2026-12-27T18:50:00-05:00|BOJ Summary of Opinions": {
+      "releasedAt": "2026-12-27T23:50:00.000Z",
+      "pairs": {
+        "XAU/USD": {
+          "baseClose": 3638.699951171875,
+          "lastClose": 3634.199951171875,
+          "movePct": -0.124,
+          "dir": "short",
+          "minutes": 24,
+          "spikePct": 0.027,
+          "faded": false
+        },
+        "BTC/USD": {
+          "baseClose": 49238.01171875,
+          "lastClose": 49206.2890625,
+          "movePct": -0.064,
+          "dir": "short",
+          "minutes": 34,
+          "spikePct": -0.047,
+          "faded": false
+        },
+        "ETH/USD": {
+          "baseClose": 1575.989990234375,
+          "lastClose": 1577.5999755859375,
+          "movePct": 0.102,
+          "dir": "long",
+          "minutes": 34,
+          "spikePct": 0.025,
+          "faded": false
+        },
+        "US500": {
+          "baseClose": 7473,
+          "lastClose": 7471.5,
+          "movePct": -0.02,
+          "dir": null,
+          "minutes": 24,
+          "spikePct": -0.04,
+          "faded": false,
+          "via": "ES=F"
+        }
+      }
+    },
+    "2026-12-27T18:50:00-05:00|Prelim Industrial Production m/m": {
+      "releasedAt": "2026-12-27T23:50:00.000Z",
+      "pairs": {
+        "XAU/USD": {
+          "baseClose": 3638.699951171875,
+          "lastClose": 3634.199951171875,
+          "movePct": -0.124,
+          "dir": "short",
+          "minutes": 24,
+          "spikePct": 0.027,
+          "faded": false
+        },
+        "BTC/USD": {
+          "baseClose": 49238.01171875,
+          "lastClose": 49206.2890625,
+          "movePct": -0.064,
+          "dir": "short",
+          "minutes": 34,
+          "spikePct": -0.047,
+          "faded": false
+        },
+        "ETH/USD": {
+          "baseClose": 1575.989990234375,
+          "lastClose": 1577.5999755859375,
+          "movePct": 0.102,
+          "dir": "long",
+          "minutes": 34,
+          "spikePct": 0.025,
+          "faded": false
+        },
+        "US500": {
+          "baseClose": 7473,
+          "lastClose": 7471.5,
+          "movePct": -0.02,
+          "dir": null,
+          "minutes": 24,
+          "spikePct": -0.04,
+          "faded": false,
+          "via": "ES=F"
+        }
+      }
+    },
+    "2026-12-27T23:50:00.000Z|Large Retailers Sales YoY": {
+      "releasedAt": "2026-12-27T23:50:00.000Z",
+      "pairs": {
+        "XAU/USD": {
+          "baseClose": 3638.699951171875,
+          "lastClose": 3634.199951171875,
+          "movePct": -0.124,
+          "dir": "short",
+          "minutes": 24,
+          "spikePct": 0.027,
+          "faded": false
+        },
+        "BTC/USD": {
+          "baseClose": 49238.01171875,
+          "lastClose": 49206.2890625,
+          "movePct": -0.064,
+          "dir": "short",
+          "minutes": 34,
+          "spikePct": -0.047,
+          "faded": false
+        },
+        "ETH/USD": {
+          "baseClose": 1575.989990234375,
+          "lastClose": 1577.5999755859375,
+          "movePct": 0.102,
+          "dir": "long",
+          "minutes": 34,
+          "spikePct": 0.025,
+          "faded": false
+        },
+        "US500": {
+          "baseClose": 7473,
+          "lastClose": 7471.5,
+          "movePct": -0.02,
+          "dir": null,
+          "minutes": 24,
+          "spikePct": -0.04,
+          "faded": false,
+          "via": "ES=F"
+        }
+      }
+    }
+  }
 }

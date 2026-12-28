@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-27T20:51:10.053Z",
+  "generatedAt": "2026-12-28T00:24:56.942Z",
   "cnn": null,
   "crypto": {
-    "score": 16,
+    "score": 13,
     "rating": "Extreme Fear"
   },
   "drivers": {
@@ -17,11 +17,11 @@
       "source": "US Treasury (yield riil) · Yahoo ^TNX (nominal)"
     },
     "dxy": {
-      "price": 106.05999755859375,
-      "change1d": -0.2914,
-      "change5d": 0.0094,
-      "z": 0.851,
-      "date": "2026-12-24",
+      "price": 106.0989990234375,
+      "change1d": 0.0368,
+      "change5d": -0.1797,
+      "z": 0.831,
+      "date": "2026-12-28",
       "source": "Yahoo DX-Y.NYB"
     },
     "fed": {
@@ -51,14 +51,14 @@
           "surprise": 0.1
         }
       },
-      "date": "2026-12-24",
+      "date": "2026-12-27",
       "source": "Yahoo ZQ=F (Fed funds futures) · Yahoo ^IRX (T-bill) · kalender CPI/PCE"
     },
     "flows": {
       "etfChange1d": 0.3398,
       "etfChange5d": -2.0012,
-      "spotChange5d": -2.2251,
-      "basis5d": 0.2239,
+      "spotChange5d": -1.1882,
+      "basis5d": -0.813,
       "volumeRatio": 0.362,
       "sharesOutstanding": 1180350000,
       "sharesAsOf": "Dec 24, 2026",
@@ -70,13 +70,13 @@
     }
   },
   "goldDrivers": {
-    "score": -29,
+    "score": -35,
     "label": "Bearish",
     "parts": {
       "yield": -22,
-      "dxy": -29,
+      "dxy": -28,
       "fed": -52,
-      "flows": -9
+      "flows": -40
     },
     "weights": {
       "yield": 0.3,
