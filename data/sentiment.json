@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T07:06:58.651Z",
+  "generatedAt": "2026-12-28T17:42:27.365Z",
   "cnn": null,
   "crypto": {
     "score": 13,
@@ -7,9 +7,9 @@
   },
   "drivers": {
     "yield": {
-      "tenYr": 5.0279998779296875,
-      "tenYrChange1d": 0,
-      "zNominal": 0.803,
+      "tenYr": 5.0360002517700195,
+      "tenYrChange1d": 0.1591,
+      "zNominal": 0.837,
       "realTenYr": 2.87,
       "realChange1d": 0.01,
       "zReal": 0.504,
@@ -17,17 +17,17 @@
       "source": "US Treasury (yield riil) · Yahoo ^TNX (nominal)"
     },
     "dxy": {
-      "price": 106.2760009765625,
-      "change1d": 0.2037,
-      "change5d": -0.0132,
-      "z": 1.061,
+      "price": 106.46399688720703,
+      "change1d": 0.3809,
+      "change5d": 0.1637,
+      "z": 1.296,
       "date": "2026-12-28",
       "source": "Yahoo DX-Y.NYB"
     },
     "fed": {
-      "impliedRate": 4.07,
+      "impliedRate": 4.355,
       "change1d": -0.005,
-      "z": 1.524,
+      "z": 1.336,
       "inflation": {
         "cpi": {
           "event": "Core CPI m/m",
@@ -51,15 +51,15 @@
           "surprise": 0.1
         }
       },
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "source": "Yahoo ZQ=F (Fed funds futures) · Yahoo ^IRX (T-bill) · kalender CPI/PCE"
     },
     "flows": {
-      "etfChange1d": 0.3398,
-      "etfChange5d": -2.0012,
-      "spotChange5d": -1.5987,
-      "basis5d": -0.4025,
-      "volumeRatio": 0.362,
+      "etfChange1d": -1.2194,
+      "etfChange5d": -1.6865,
+      "spotChange5d": -2.0365,
+      "basis5d": 0.35,
+      "volumeRatio": 0.4225,
       "sharesOutstanding": 1180350000,
       "sharesAsOf": "Dec 24, 2026",
       "sharesChange": null,
@@ -70,13 +70,13 @@
     }
   },
   "goldDrivers": {
-    "score": -34,
+    "score": -24,
     "label": "Bearish",
     "parts": {
-      "yield": -22,
-      "dxy": -36,
-      "fed": -52,
-      "flows": -28
+      "yield": -23,
+      "dxy": -44,
+      "fed": -45,
+      "flows": 25
     },
     "weights": {
       "yield": 0.3,
