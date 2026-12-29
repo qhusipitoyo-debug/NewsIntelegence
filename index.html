@@ -289,7 +289,7 @@
     <div>
       <div class="eyebrow">Forex watch</div>
       <h3>Forex Majors &amp; JPY Crosses</h3>
-      <p>Sebelum rilis <b>NO TRADE</b> — bias Forecast vs Previous hanya skenario. Harga memakai feed OANDA/TradingView dengan cross-check multi-broker; bid/ask broker FBS dipakai untuk sisi entry hanya bila bridge MT5 aktif dan segar (jika tidak, harga ditandai <b>estimasi</b> dan order diblokir). Pasca-rilis, SignalEngine menunggu 15/30/45 menit sesuai tipe event, lalu order LIMIT di pullback. Entry/SL/TP dikunci. Arah kartu berasal dari engine (reaksi/kalibrasi intraday); bila arah engine berbeda dari tren D/W, kartu menampilkan peringatan eksplisit dengan arah panel Market forecast — dua panah berlawanan tidak pernah tampil tanpa konteks.</p>
+      <p>Sebelum rilis <b>NO TRADE</b> — bias Forecast vs Previous hanya skenario. Harga memakai feed OANDA/TradingView dengan cross-check multi-broker; bid/ask broker FBS dipakai untuk sisi entry hanya bila bridge MT5 aktif dan segar (jika tidak, harga ditandai <b>estimasi</b> dan order diblokir). Pasca-rilis, SignalEngine menunggu 15/30/45 menit sesuai tipe event, lalu order LIMIT di pullback. Entry/SL/TP dikunci. Arah kartu berasal dari engine (reaksi/kalibrasi intraday); bila arah engine berbeda dari tren D/W, kartu menampilkan peringatan eksplisit dengan arah panel Market forecast — dua panah berlawanan tidak pernah tampil tanpa konteks. Saat kartu menahan WAIT pra-rilis/jeda, arah final D/W tetap disebut agar sinkron dengan panel Makro/Mikro, IPO, dan AI Technical.</p>
     </div>
     <div class="fx-grid" id="fxGrid"></div>
   </section>
@@ -329,7 +329,7 @@
     <div>
       <div class="eyebrow">AI Technical &amp; Spike Suite</div>
       <h3>Faktor Mikro, Struktur ICT &amp; Spike Monitor</h3>
-      <p>Struktur mikro (EMA 20/50, RSI, FVG, Liquidity Sweep, BOS, zona OTE 0.618–0.79) dihitung dari bar <b>5m/15m</b>. Bar 1m live (Binance/Yahoo/markets.json) dipakai hanya untuk deteksi spike dan noise — FVG/BOS 1m terlalu sering palsu pasca-berita.</p>
+      <p>Struktur mikro (EMA 20/50, RSI, FVG, Liquidity Sweep, BOS, zona OTE 0.618–0.79) dihitung dari bar <b>5m/15m</b>. Bar 1m live (Binance/Yahoo/markets.json) dipakai hanya untuk deteksi spike dan noise — FVG/BOS 1m terlalu sering palsu pasca-berita. <b>Badge arah mengikuti objek final panel Market forecast</b> (tren D/W + veto katalis); vote mikro tetap tampil sebagai konteks/catatan veto, dan Entry/SL/TP memakai lock watch bersama dengan panel IPO karena arah final yang sama.</p>
     </div>
     <div class="tech-grid" id="techGrid"></div>
   </section>
