@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-29T12:41:13.010Z",
+ "generatedAt": "2026-12-29T12:58:44.863Z",
  "windowDays": 60,
  "range": "60d",
  "sourceLabel": "Backtest Yahoo 60d (5m OHLC + Kalender Rilis)",
  "rangeStart": 1791327600000,
- "rangeEnd": 1798547880000,
+ "rangeEnd": 1798548780000,
  "method": "Engine-only post-release (SignalEngine): reaksi Actual+price searah, wait event-spesifik, z tiers, struktur 5m/15m, anti-chase, spread & SL filter, BE +0.1R, TP1/TP2, satu order per event. Isi LIMIT semantik benar (harga menyentuh level, TTL orderTtlMin), pairGate OFF (negatif pada walk-forward 60 hari), sesi UTC 07-21 + cooldown 45 menit. Watch terpisah; NOFILL bukan trade; early confirm OFF.",
  "overall": {
   "total": 31,
@@ -46,7 +46,7 @@
   "grossWinR": 27.61,
   "grossLossR": 10,
   "netR": 17.61,
-  "unrealizedR": -3.94,
+  "unrealizedR": -3.91,
   "profitFactor": 2.76,
   "expectancyR": 0.52,
   "avgWinR": 1.15,
