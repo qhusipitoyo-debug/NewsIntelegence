@@ -1,320 +1,5 @@
 [
   {
-    "Date": "2026-10-30T08:55:00.000Z",
-    "Event": "Unemployed Persons NSA",
-    "Country": "EUR",
-    "Importance": 3,
-    "Forecast": "",
-    "Previous": "2.99",
-    "Actual": "2.96"
-  },
-  {
-    "Date": "2026-10-30T08:55:00.000Z",
-    "Event": "Unemployment Rate",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "6.4%",
-    "Previous": "6.4%",
-    "Actual": "6.4%"
-  },
-  {
-    "Date": "2026-10-30T08:55:00.000Z",
-    "Event": "Unemployment Change",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "5",
-    "Previous": "12",
-    "Actual": "4"
-  },
-  {
-    "Date": "2026-10-30T09:00:00.000Z",
-    "Event": "GDP Growth Rate QoQ Flash",
-    "Country": "EUR",
-    "Importance": 3,
-    "Forecast": "0.1%",
-    "Previous": "0.2%",
-    "Actual": "0.2%"
-  },
-  {
-    "Date": "2026-10-30T09:00:00.000Z",
-    "Event": "Hesse CPI YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "3.4%",
-    "Actual": "2.9%"
-  },
-  {
-    "Date": "2026-10-30T09:00:00.000Z",
-    "Event": "Lower Saxony CPI MoM",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "0.6%",
-    "Actual": "-0.1%"
-  },
-  {
-    "Date": "2026-10-30T09:00:00.000Z",
-    "Event": "North Rhine Westphalia CPI Yoy",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "3.3%",
-    "Actual": "2.7%"
-  },
-  {
-    "Date": "2026-10-30T09:00:00.000Z",
-    "Event": "Baden Wuerttemberg CPI YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "2.9%",
-    "Actual": "2.6%"
-  },
-  {
-    "Date": "2026-10-30T09:00:00.000Z",
-    "Event": "GDP Growth Rate QoQ Adv",
-    "Country": "EUR",
-    "Importance": 3,
-    "Forecast": "0.1%",
-    "Previous": "0.2%",
-    "Actual": "0%"
-  },
-  {
-    "Date": "2026-10-30T09:00:00.000Z",
-    "Event": "Bavaria CPI MoM",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0.6%",
-    "Actual": "0%"
-  },
-  {
-    "Date": "2026-10-30T09:00:00.000Z",
-    "Event": "GDP Growth Rate YoY Flash",
-    "Country": "EUR",
-    "Importance": 3,
-    "Forecast": "1.1%",
-    "Previous": "0.9%",
-    "Actual": "1.2%"
-  },
-  {
-    "Date": "2026-10-30T09:00:00.000Z",
-    "Event": "Lower Saxony CPI YoY",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "3.3%",
-    "Actual": "2.9%"
-  },
-  {
-    "Date": "2026-10-30T09:00:00.000Z",
-    "Event": "North Rhine Westphalia CPI MoM",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0.6%",
-    "Actual": "-0.2%"
-  },
-  {
-    "Date": "2026-10-30T09:00:00.000Z",
-    "Event": "Baden Wuerttemberg CPI MoM",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0.6%",
-    "Actual": "0%"
-  },
-  {
-    "Date": "2026-10-30T09:00:00.000Z",
-    "Event": "GDP Growth Rate YoY Adv",
-    "Country": "EUR",
-    "Importance": 3,
-    "Forecast": "0.9%",
-    "Previous": "1%",
-    "Actual": "0.8%"
-  },
-  {
-    "Date": "2026-10-30T09:30:00.000Z",
-    "Event": "Inflation Rate MoM",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "-0.12%",
-    "Actual": "-0.03%"
-  },
-  {
-    "Date": "2026-10-30T09:30:00.000Z",
-    "Event": "CPI",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "104.13",
-    "Actual": "104.1"
-  },
-  {
-    "Date": "2026-10-30T09:30:00.000Z",
-    "Event": "GDP Growth Rate YoY Prel",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "2.5%",
-    "Actual": "2.4%"
-  },
-  {
-    "Date": "2026-10-30T09:30:00.000Z",
-    "Event": "Inflation Rate YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "3.31%",
-    "Actual": "3.32%"
-  },
-  {
-    "Date": "2026-10-30T09:30:00.000Z",
-    "Event": "GDP Growth Rate QoQ Prel",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0.8%",
-    "Actual": "0.2%"
-  },
-  {
-    "Date": "2026-10-30T10:00:00.000Z",
-    "Event": "GDP Growth Rate QoQ Flash",
-    "Country": "EUR",
-    "Importance": 3,
-    "Forecast": "0.2%",
-    "Previous": "0.4%",
-    "Actual": "0.4%"
-  },
-  {
-    "Date": "2026-10-30T10:00:00.000Z",
-    "Event": "Unemployment Rate",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "7.4%",
-    "Actual": "7.6%"
-  },
-  {
-    "Date": "2026-10-30T10:00:00.000Z",
-    "Event": "PPI YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "14.9%",
-    "Actual": "20.4%"
-  },
-  {
-    "Date": "2026-10-30T10:00:00.000Z",
-    "Event": "Retail Sales YoY",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "5.2%",
-    "Actual": "6.1%"
-  },
-  {
-    "Date": "2026-10-30T10:00:00.000Z",
-    "Event": "Harmonised Index of Consumer Prices Prel",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "104.6",
-    "Actual": "105.6"
-  },
-  {
-    "Date": "2026-10-30T10:00:00.000Z",
-    "Event": "Inflation Rate MoM Prel",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "0.3%",
-    "Previous": "0.7%",
-    "Actual": "0.9%"
-  },
-  {
-    "Date": "2026-10-30T10:00:00.000Z",
-    "Event": "GDP Growth Rate YoY Flash",
-    "Country": "EUR",
-    "Importance": 3,
-    "Forecast": "1.1%",
-    "Previous": "1%",
-    "Actual": "1.3%"
-  },
-  {
-    "Date": "2026-10-30T10:00:00.000Z",
-    "Event": "Inflation Rate YoY Prel",
-    "Country": "EUR",
-    "Importance": 3,
-    "Forecast": "4.6%",
-    "Previous": "4.2%",
-    "Actual": "5.4%"
-  },
-  {
-    "Date": "2026-10-30T11:00:00.000Z",
-    "Event": "Inflation Rate MoM Prel",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "1.2%",
-    "Actual": "0.2%"
-  },
-  {
-    "Date": "2026-10-30T11:00:00.000Z",
-    "Event": "Inflation Rate YoY Prel",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "3.6%",
-    "Actual": "3.8%"
-  },
-  {
-    "Date": "2026-10-30T12:30:00.000Z",
-    "Event": "Employment Cost - Benefits QoQ",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "0.8%",
-    "Previous": "1%",
-    "Actual": "0.9%"
-  },
-  {
-    "Date": "2026-10-30T12:30:00.000Z",
-    "Event": "Monthly GDP MoM",
-    "Country": "CAD",
-    "Importance": 2,
-    "Forecast": "0.2%",
-    "Previous": "0%",
-    "Actual": "0%"
-  },
-  {
-    "Date": "2026-10-30T13:00:00.000Z",
-    "Event": "Inflation Rate MoM Prel",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "0.1%",
-    "Previous": "0.6%",
-    "Actual": "-0.2%"
-  },
-  {
-    "Date": "2026-10-30T13:00:00.000Z",
-    "Event": "HICP Prel",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "104",
-    "Actual": "103.8"
-  },
-  {
-    "Date": "2026-10-30T13:00:00.000Z",
-    "Event": "Inflation Rate YoY Prel",
-    "Country": "EUR",
-    "Importance": 3,
-    "Forecast": "3%",
-    "Previous": "3.3%",
-    "Actual": "2.8%"
-  },
-  {
     "Date": "2026-10-30T13:45:00.000Z",
     "Event": "Chicago PMI",
     "Country": "USD",
@@ -16056,6 +15741,24 @@
     "Actual": ""
   },
   {
+    "Date": "2026-12-30T11:00:00.000Z",
+    "Event": "Inflation Rate MoM Prel",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "-0.7%",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-30T11:00:00.000Z",
+    "Event": "Inflation Rate YoY Prel",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "3.4%",
+    "Actual": ""
+  },
+  {
     "Date": "2026-12-30T12:00:00.000Z",
     "Event": "MBA 5/1 ARM Contract Rate",
     "Country": "USD",
@@ -23609,6 +23312,330 @@
   {
     "Date": "2027-01-29T08:00:00.000Z",
     "Event": "CPI Flash",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T08:55:00.000Z",
+    "Event": "Unemployed Persons NSA",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T08:55:00.000Z",
+    "Event": "Unemployment Rate",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T08:55:00.000Z",
+    "Event": "Unemployment Change",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:00:00.000Z",
+    "Event": "GDP Growth Rate QoQ Adv",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "0%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:00:00.000Z",
+    "Event": "GDP Growth Rate YoY Adv",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "0.8%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:00:00.000Z",
+    "Event": "GDP Growth Rate QoQ Flash",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "0.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:00:00.000Z",
+    "Event": "GDP Growth Rate YoY Flash",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "1.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:00:00.000Z",
+    "Event": "Business Confidence",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:00:00.000Z",
+    "Event": "Consumer Confidence",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:00:00.000Z",
+    "Event": "M3 Money Supply Annual Growth",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:00:00.000Z",
+    "Event": "Saxony CPI YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:00:00.000Z",
+    "Event": "Saxony CPI MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:00:00.000Z",
+    "Event": "North Rhine Westphalia CPI Yoy",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:00:00.000Z",
+    "Event": "North Rhine Westphalia CPI MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:00:00.000Z",
+    "Event": "Baden Wuerttemberg CPI YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:00:00.000Z",
+    "Event": "Baden Wuerttemberg CPI MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:30:00.000Z",
+    "Event": "GDP Growth Rate YoY Prel",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T09:30:00.000Z",
+    "Event": "GDP Growth Rate QoQ Prel",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "0.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T10:00:00.000Z",
+    "Event": "PPI YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T10:00:00.000Z",
+    "Event": "Harmonised Index of Consumer Prices Prel",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T10:00:00.000Z",
+    "Event": "Inflation Rate MoM Prel",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T10:00:00.000Z",
+    "Event": "Inflation Rate YoY Prel",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T10:00:00.000Z",
+    "Event": "Retail Sales YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T10:00:00.000Z",
+    "Event": "GDP Growth Rate QoQ Flash",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "0.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T10:00:00.000Z",
+    "Event": "GDP Growth Rate YoY Flash",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "1.3%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T11:00:00.000Z",
+    "Event": "Retail Sales MoM",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T11:00:00.000Z",
+    "Event": "Retail Sales YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T11:00:00.000Z",
+    "Event": "Inflation Rate MoM Prel",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T11:00:00.000Z",
+    "Event": "Inflation Rate YoY Prel",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T13:00:00.000Z",
+    "Event": "Inflation Rate MoM Prel",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T13:00:00.000Z",
+    "Event": "Inflation Rate YoY Prel",
+    "Country": "EUR",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T13:00:00.000Z",
+    "Event": "HICP Prel",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T13:00:00.000Z",
+    "Event": "Inflation Rate MoM Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T13:00:00.000Z",
+    "Event": "Consumer Price Index Final",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T13:00:00.000Z",
+    "Event": "Inflation Rate YoY Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T13:00:00.000Z",
+    "Event": "HICP Final",
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",

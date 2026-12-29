@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T08:34:00.480Z",
+  "generatedAt": "2026-12-29T13:17:52.644Z",
   "items": [
     {
       "symbol": "US500",
@@ -8,6 +8,14 @@
       "price": 7418.97,
       "previousClose": 7430.93,
       "changePct": -0.16
+    },
+    {
+      "symbol": "US100",
+      "name": "Nasdaq 100",
+      "yahoo": "^NDX",
+      "price": 27924.635,
+      "previousClose": 28003.512,
+      "changePct": -0.28
     }
   ]
 }

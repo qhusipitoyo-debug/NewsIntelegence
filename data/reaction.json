@@ -1,249 +1,136 @@
 {
-  "generatedAt": "2026-12-29T08:34:01.052Z",
+  "generatedAt": "2026-12-29T13:17:55.235Z",
   "events": {
-    "2026-12-29T07:00:00.000Z|Industrial Production MoM": {
-      "releasedAt": "2026-12-29T07:00:00.000Z",
+    "2026-12-29T09:00:00.000Z|UniCredit Bank Manufacturing PMI": {
+      "releasedAt": "2026-12-29T09:00:00.000Z",
       "pairs": {
         "EUR/USD": {
-          "baseClose": 1.066894292831421,
-          "lastClose": 1.067121982574463,
-          "movePct": 0.021,
-          "dir": null,
+          "baseClose": 1.0681477785110474,
+          "lastClose": 1.0673497915267944,
+          "movePct": -0.075,
+          "dir": "short",
           "minutes": 45,
-          "spikePct": 0.011,
+          "spikePct": -0.011,
           "faded": false
         },
         "GBP/USD": {
-          "baseClose": 1.2773512601852417,
-          "lastClose": 1.277612328529358,
-          "movePct": 0.02,
+          "baseClose": 1.2798525094985962,
+          "lastClose": 1.2792631387710571,
+          "movePct": -0.046,
+          "dir": "short",
+          "minutes": 45,
+          "spikePct": 0.009,
+          "faded": false
+        },
+        "USD/JPY": {
+          "baseClose": 162.61700439453125,
+          "lastClose": 162.72900390625,
+          "movePct": 0.069,
+          "dir": "long",
+          "minutes": 45,
+          "spikePct": 0.012,
+          "faded": false
+        },
+        "USD/CHF": {
+          "baseClose": 0.8644700050354004,
+          "lastClose": 0.8646199703216553,
+          "movePct": 0.017,
           "dir": null,
+          "minutes": 45,
+          "spikePct": -0.057,
+          "faded": false
+        },
+        "AUD/USD": {
+          "baseClose": 0.6526989340782166,
+          "lastClose": 0.6526989340782166,
+          "movePct": 0,
+          "dir": null,
+          "minutes": 45,
+          "spikePct": 0.013,
+          "faded": false
+        },
+        "USD/CAD": {
+          "baseClose": 1.4357999563217163,
+          "lastClose": 1.435230016708374,
+          "movePct": -0.04,
+          "dir": "short",
+          "minutes": 45,
+          "spikePct": -0.021,
+          "faded": false
+        },
+        "NZD/USD": {
+          "baseClose": 0.5389963984489441,
+          "lastClose": 0.5387060046195984,
+          "movePct": -0.054,
+          "dir": "short",
+          "minutes": 45,
+          "spikePct": 0.049,
+          "faded": false
+        },
+        "GBP/JPY": {
+          "baseClose": 208.11599731445312,
+          "lastClose": 208.1320037841797,
+          "movePct": 0.008,
+          "dir": null,
+          "minutes": 45,
+          "spikePct": 0.019,
+          "faded": false
+        },
+        "EUR/JPY": {
+          "baseClose": 173.67799377441406,
+          "lastClose": 173.62899780273438,
+          "movePct": -0.028,
+          "dir": null,
+          "minutes": 45,
+          "spikePct": 0.002,
+          "faded": false
+        },
+        "XAU/USD": {
+          "baseClose": 3628.699951171875,
+          "lastClose": 3622.300048828125,
+          "movePct": -0.176,
+          "dir": "short",
           "minutes": 45,
           "spikePct": 0.033,
           "faded": false
         },
-        "USD/JPY": {
-          "baseClose": 162.6959991455078,
-          "lastClose": 162.68899536132812,
-          "movePct": -0.004,
-          "dir": null,
-          "minutes": 45,
-          "spikePct": -0.004,
-          "faded": false
-        },
-        "USD/CHF": {
-          "baseClose": 0.8659200072288513,
-          "lastClose": 0.8656399846076965,
-          "movePct": -0.032,
-          "dir": "short",
-          "minutes": 45,
-          "spikePct": 0.005,
-          "faded": false
-        },
-        "AUD/USD": {
-          "baseClose": 0.6513809561729431,
-          "lastClose": 0.6517205238342285,
-          "movePct": 0.052,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": 0.078,
-          "faded": false
-        },
-        "USD/CAD": {
-          "baseClose": 1.4363499879837036,
-          "lastClose": 1.4366999864578247,
-          "movePct": 0.024,
-          "dir": null,
-          "minutes": 45,
-          "spikePct": -0.074,
-          "faded": false
-        },
-        "NZD/USD": {
-          "baseClose": 0.5377500653266907,
-          "lastClose": 0.5376344323158264,
-          "movePct": -0.022,
-          "dir": null,
-          "minutes": 45,
-          "spikePct": 0.059,
-          "faded": false
-        },
-        "GBP/JPY": {
-          "baseClose": 207.81500244140625,
-          "lastClose": 207.85000610351562,
-          "movePct": 0.017,
-          "dir": null,
-          "minutes": 45,
-          "spikePct": 0.031,
-          "faded": false
-        },
-        "EUR/JPY": {
-          "baseClose": 173.5500030517578,
-          "lastClose": 173.5760040283203,
-          "movePct": 0.015,
-          "dir": null,
-          "minutes": 45,
-          "spikePct": 0.01,
-          "faded": false
-        },
-        "XAU/USD": {
-          "baseClose": 3627.89990234375,
-          "lastClose": 3629.800048828125,
-          "movePct": 0.052,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": 0.085,
-          "faded": false
-        },
         "BTC/USD": {
-          "baseClose": 48882.8203125,
-          "lastClose": 48606.16015625,
-          "movePct": -0.566,
-          "dir": "short",
+          "baseClose": 48639.4296875,
+          "lastClose": 48628.12890625,
+          "movePct": -0.023,
+          "dir": null,
           "minutes": 45,
-          "spikePct": 0.04,
+          "spikePct": 0.133,
           "faded": false
         },
         "ETH/USD": {
-          "baseClose": 1569.780029296875,
-          "lastClose": 1558.3699951171875,
-          "movePct": -0.727,
+          "baseClose": 1559.199951171875,
+          "lastClose": 1556.969970703125,
+          "movePct": -0.143,
           "dir": "short",
           "minutes": 45,
-          "spikePct": 0.11,
+          "spikePct": 0.082,
           "faded": true
         },
         "US500": {
-          "baseClose": 7482.5,
-          "lastClose": 7486,
-          "movePct": 0.047,
-          "dir": "long",
+          "baseClose": 7481,
+          "lastClose": 7472.75,
+          "movePct": -0.11,
+          "dir": "short",
           "minutes": 45,
-          "spikePct": 0.043,
+          "spikePct": -0.047,
           "faded": false,
           "via": "ES=F"
-        }
-      }
-    },
-    "2026-12-29T07:00:00.000Z|Industrial Production YoY": {
-      "releasedAt": "2026-12-29T07:00:00.000Z",
-      "pairs": {
-        "EUR/USD": {
-          "baseClose": 1.066894292831421,
-          "lastClose": 1.067121982574463,
-          "movePct": 0.021,
-          "dir": null,
-          "minutes": 45,
-          "spikePct": 0.011,
-          "faded": false
         },
-        "GBP/USD": {
-          "baseClose": 1.2773512601852417,
-          "lastClose": 1.277612328529358,
-          "movePct": 0.02,
-          "dir": null,
-          "minutes": 45,
-          "spikePct": 0.033,
-          "faded": false
-        },
-        "USD/JPY": {
-          "baseClose": 162.6959991455078,
-          "lastClose": 162.68899536132812,
-          "movePct": -0.004,
-          "dir": null,
-          "minutes": 45,
-          "spikePct": -0.004,
-          "faded": false
-        },
-        "USD/CHF": {
-          "baseClose": 0.8659200072288513,
-          "lastClose": 0.8656399846076965,
-          "movePct": -0.032,
+        "US100": {
+          "baseClose": 28215,
+          "lastClose": 28131.25,
+          "movePct": -0.297,
           "dir": "short",
           "minutes": 45,
-          "spikePct": 0.005,
-          "faded": false
-        },
-        "AUD/USD": {
-          "baseClose": 0.6513809561729431,
-          "lastClose": 0.6517205238342285,
-          "movePct": 0.052,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": 0.078,
-          "faded": false
-        },
-        "USD/CAD": {
-          "baseClose": 1.4363499879837036,
-          "lastClose": 1.4366999864578247,
-          "movePct": 0.024,
-          "dir": null,
-          "minutes": 45,
-          "spikePct": -0.074,
-          "faded": false
-        },
-        "NZD/USD": {
-          "baseClose": 0.5377500653266907,
-          "lastClose": 0.5376344323158264,
-          "movePct": -0.022,
-          "dir": null,
-          "minutes": 45,
-          "spikePct": 0.059,
-          "faded": false
-        },
-        "GBP/JPY": {
-          "baseClose": 207.81500244140625,
-          "lastClose": 207.85000610351562,
-          "movePct": 0.017,
-          "dir": null,
-          "minutes": 45,
-          "spikePct": 0.031,
-          "faded": false
-        },
-        "EUR/JPY": {
-          "baseClose": 173.5500030517578,
-          "lastClose": 173.5760040283203,
-          "movePct": 0.015,
-          "dir": null,
-          "minutes": 45,
-          "spikePct": 0.01,
-          "faded": false
-        },
-        "XAU/USD": {
-          "baseClose": 3627.89990234375,
-          "lastClose": 3629.800048828125,
-          "movePct": 0.052,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": 0.085,
-          "faded": false
-        },
-        "BTC/USD": {
-          "baseClose": 48882.8203125,
-          "lastClose": 48606.16015625,
-          "movePct": -0.566,
-          "dir": "short",
-          "minutes": 45,
-          "spikePct": 0.04,
-          "faded": false
-        },
-        "ETH/USD": {
-          "baseClose": 1569.780029296875,
-          "lastClose": 1558.3699951171875,
-          "movePct": -0.727,
-          "dir": "short",
-          "minutes": 45,
-          "spikePct": 0.11,
-          "faded": true
-        },
-        "US500": {
-          "baseClose": 7482.5,
-          "lastClose": 7486,
-          "movePct": 0.047,
-          "dir": "long",
-          "minutes": 45,
-          "spikePct": 0.043,
+          "spikePct": -0.096,
           "faded": false,
-          "via": "ES=F"
+          "via": "NQ=F"
         }
       }
     }

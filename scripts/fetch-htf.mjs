@@ -44,7 +44,8 @@ export const HTF_SYMBOLS = [
     { pair: 'XAU/USD', symbol: 'GC=F' },
     { pair: 'BTC/USD', symbol: 'BTC-USD' },
     { pair: 'ETH/USD', symbol: 'ETH-USD' },
-    { pair: 'US500', symbol: '^GSPC' }
+    { pair: 'US500', symbol: '^GSPC' },
+    { pair: 'US100', symbol: '^NDX' }
 ];
 
 const finite = v => {

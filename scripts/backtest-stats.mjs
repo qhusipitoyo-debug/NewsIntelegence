@@ -35,7 +35,7 @@ const SYMBOLS = {
   'EUR/USD': 'EURUSD=X', 'GBP/USD': 'GBPUSD=X', 'USD/JPY': 'USDJPY=X',
   'USD/CHF': 'USDCHF=X', 'AUD/USD': 'AUDUSD=X', 'USD/CAD': 'USDCAD=X',
   'NZD/USD': 'NZDUSD=X', 'GBP/JPY': 'GBPJPY=X', 'EUR/JPY': 'EURJPY=X',
-  'XAU/USD': 'GC=F', 'BTC/USD': 'BTC-USD', 'ETH/USD': 'ETH-USD', 'US500': 'ES=F'
+  'XAU/USD': 'GC=F', 'BTC/USD': 'BTC-USD', 'ETH/USD': 'ETH-USD', 'US500': 'ES=F', 'US100': 'NQ=F'
 };
 
 async function fetchBars(sym) {

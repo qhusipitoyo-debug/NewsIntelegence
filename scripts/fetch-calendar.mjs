@@ -42,7 +42,8 @@ export const FOREX_FEEDS = [
   { id: 'SKILLING', name: 'Skilling', prefix: 'SKILLING' }
 ];
 const INDICES = [
-  { symbol: 'US500', name: 'S&P 500', yahoo: '^GSPC' }
+  { symbol: 'US500', name: 'S&P 500', yahoo: '^GSPC' },
+  { symbol: 'US100', name: 'Nasdaq 100', yahoo: '^NDX' }
 ];
 
 function normalizeMarket(market) {
@@ -1087,7 +1088,8 @@ const MARKET_SYMBOLS = [
   { pair: 'XAU/USD', yahoo: 'GC=F' },
   { pair: 'BTC/USD', yahoo: 'BTC-USD' },
   { pair: 'ETH/USD', yahoo: 'ETH-USD' },
-  { pair: 'US500', yahoo: '^GSPC', reactionFrom: 'ES=F' }
+  { pair: 'US500', yahoo: '^GSPC', reactionFrom: 'ES=F' },
+  { pair: 'US100', yahoo: '^NDX', reactionFrom: 'NQ=F' }
 ];
 const MARKETS_FILE = 'data/markets.json';
 const CRYPTO_FILE = 'data/crypto.json';

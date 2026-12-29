@@ -91,7 +91,7 @@ function createDashboardSandbox() {
 test('macro impact analysis returns one row per instrument with valid badges and drivers', () => {
   const { ctx } = createDashboardSandbox();
   const rows = vm.runInContext(`macroImpactAnalysis(Date.parse('2026-11-11T10:00:00Z'))`, ctx);
-  assert.equal(rows.length, 13, 'gold + BTC + ETH + US500 + 9 forex pairs');
+  assert.equal(rows.length, 14, 'gold + BTC + ETH + US500 + US100 + 9 forex pairs');
   for (const r of rows) {
     assert.ok(r.asset, 'asset present');
     if (r.watch) {
@@ -105,7 +105,7 @@ test('macro impact analysis returns one row per instrument with valid badges and
   assert.ok(goldRow && goldRow.price > 0, 'gold must have a price');
 });
 
-test('renderMacroImpact paints the grid with summary chips and 13 instrument cards', () => {
+test('renderMacroImpact paints the grid with summary chips and 14 instrument cards', () => {
   const { ctx, elements } = createDashboardSandbox();
   vm.runInContext(`renderMacroImpact()`, ctx);
   const html = elements.get('#macroImpactGrid').innerHTML;
@@ -114,12 +114,12 @@ test('renderMacroImpact paints the grid with summary chips and 13 instrument car
   assert.ok(html.includes('SELL'), 'SELL summary rendered');
   assert.ok(html.includes('WAIT'), 'WAIT summary rendered');
   const cards = html.match(/tech-card (buy|sell|wait)/g) || [];
-  assert.equal(cards.length, 13, '13 instrument cards');
-  for (const pair of ['XAU/USD', 'EUR/USD', 'USD/JPY', 'GBP/JPY', 'BTC/USD', 'US500']) {
+  assert.equal(cards.length, 14, '14 instrument cards');
+  for (const pair of ['XAU/USD', 'EUR/USD', 'USD/JPY', 'GBP/JPY', 'BTC/USD', 'US500', 'US100']) {
     assert.ok(html.includes(pair), 'card for ' + pair);
   }
   // Every card either names a catalyst or states calibration is pure sentiment/macro.
   const katalis = html.match(/Katalis: /g) || [];
   const noCat = html.match(/Tanpa katalis Imp ≥ 2/g) || [];
-  assert.equal(katalis.length + noCat.length, 13);
+  assert.equal(katalis.length + noCat.length, 14);
 });

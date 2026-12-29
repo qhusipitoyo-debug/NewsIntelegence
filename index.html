@@ -253,6 +253,7 @@
       <a class="asset-tab" href="#cryptoBoard">BTC/USD</a>
       <a class="asset-tab" href="#forexBoard">Forex</a>
       <a class="asset-tab" href="#indicesBoard">US500</a>
+      <a class="asset-tab" href="#indicesBoard">US100</a>
       <a class="asset-tab" href="#forecastBoard">Forecast HTF</a>
       <a class="asset-tab" href="#calendar">Calendar</a>
     </nav>
@@ -296,8 +297,8 @@
   <section class="indices-board glass" id="indicesBoard">
     <div>
       <div class="eyebrow">Index watch</div>
-      <h3>S&amp;P 500 (US500)</h3>
-      <p>US500 bereaksi terhadap katalis USD yang sama, dengan pemetaan sadar-event: kejutan pertumbuhan/ketenagakerjaan dibaca sebagai risk-on/risk-off, sedangkan inflasi mempertahankan arah tekanan suku bunga. BUY berarti risk-on/indeks menguat, SELL berarti risk-off/indeks melemah. Level terkonfirmasi dikunci dengan adaptif 1:2 R:R.</p>
+      <h3>S&amp;P 500 (US500) &amp; Nasdaq 100 (US100)</h3>
+      <p>US500 dan US100 bereaksi terhadap katalis USD yang sama, dengan pemetaan sadar-event: kejutan pertumbuhan/ketenagakerjaan dibaca sebagai risk-on/risk-off, sedangkan inflasi mempertahankan arah tekanan suku bunga (US100 lebih sensitif terhadap suku bunga &amp; technologi). BUY berarti risk-on/indeks menguat, SELL berarti risk-off/indeks melemah. Level terkonfirmasi dikunci dengan adaptif 1:2 R:R.</p>
     </div>
     <div class="idx-grid" id="idxGrid"></div>
   </section>
@@ -435,7 +436,8 @@ const FOREX_MAJORS = ['EUR/USD', 'GBP/USD', 'USD/JPY', 'USD/CHF', 'AUD/USD', 'US
 const FOREX_CROSSES = ['GBP/JPY', 'EUR/JPY'];
 const FOREX_PAIRS = [...FOREX_MAJORS, ...FOREX_CROSSES];
 const INDICES = [
-    { symbol: 'US500', name: 'S&P 500', yahoo: '^GSPC', slPct: 0.75, tpPct: 1.5 }
+    { symbol: 'US500', name: 'S&P 500', yahoo: '^GSPC', slPct: 0.75, tpPct: 1.5 },
+    { symbol: 'US100', name: 'Nasdaq 100', yahoo: '^NDX', slPct: 1.0, tpPct: 2.0 }
 ];
 
 const CRYPTO_PAIRS = [
@@ -611,7 +613,7 @@ function findUpcomingEvent(asset, now = Date.now()) {
     if (!list.length) return null;
     const isGold = asset === 'XAU/USD' || asset === 'gold';
     const isCrypto = asset === 'BTC/USD' || asset === 'ETH/USD' || asset === 'crypto';
-    const isIndex = asset === 'US500' || asset === 'index';
+    const isIndex = asset === 'US500' || asset === 'US100' || asset === 'index';
     let filtered;
     if (isGold || isCrypto || isIndex) {
         filtered = list.filter(e => countryCode(e.Country) === 'USD' && (+e.Importance || 1) >= 2);
@@ -860,6 +862,7 @@ function reactionFloor(pair) {
     if (key === 'BTC/USD') return 0.18;
     if (key === 'ETH/USD') return 0.22;
     if (key === 'US500') return 0.10;
+    if (key === 'US100' || key === 'NAS100') return 0.14;
     return /JPY$/.test(key) ? 0.08 : 0.06;
 }
 
@@ -1657,7 +1660,7 @@ function signalHistoryHtml(res) {
         if (asset.includes('/') && !asset.includes('XAU') && !asset.includes('BTC') && !asset.includes('ETH')) return n > 10 ? n.toFixed(3) : n.toFixed(5);
         return n.toFixed(2);
     };
-    const kindNames = { gold: 'Gold (XAU/USD)', forex: 'Forex Majors', crypto: 'Crypto', index: 'Index (US500)' };
+    const kindNames = { gold: 'Gold (XAU/USD)', forex: 'Forex Majors', crypto: 'Crypto', index: 'Index (US500 / US100)' };
     const classCards = ['gold', 'forex', 'crypto', 'index'].map(k => {
         const s = res.byKind[k];
         const tagCls = s.verdict === 'PROFIT' ? 'win' : s.verdict === 'LOSS' ? 'loss' : 'open';
@@ -3062,7 +3065,7 @@ function indicesBoardHtml(state) {
             ${postLine}
         </div>`;
     }).join('');
-    return cards || '<div class="idx-card wait"><div class="pair"><span>US500</span></div><div class="idx-note">Menunggu data index…</div></div>';
+    return cards || '<div class="idx-card wait"><div class="pair"><span>US500 / US100</span></div><div class="idx-note">Menunggu data index…</div></div>';
 }
 
 function renderIndicesBoard() {
@@ -3600,7 +3603,8 @@ const TECH_ASSETS = [
     { asset: 'EUR/USD', kind: 'forex', name: 'EUR/USD' },
     { asset: 'USD/JPY', kind: 'forex', name: 'USD/JPY' },
     { asset: 'GBP/USD', kind: 'forex', name: 'GBP/USD' },
-    { asset: 'US500', kind: 'index', name: 'US500' }
+    { asset: 'US500', kind: 'index', name: 'US500' },
+    { asset: 'US100', kind: 'index', name: 'US100 (Nasdaq)' }
 ];
 
 function emaSeries(values, len) {
@@ -4010,6 +4014,8 @@ function riskSentimentSnapshot({ indexRates, cryptoChange, forexQuotes } = {}) {
     const readings = [];
     const sp = Number(idx && idx.US500 && idx.US500.changePct);
     if (Number.isFinite(sp)) readings.push({ name: 'US500', chg: sp, w: 1.5 });
+    const ndx = Number(idx && (idx.US100 || idx.NAS100) && (idx.US100 || idx.NAS100).changePct);
+    if (Number.isFinite(ndx)) readings.push({ name: 'US100', chg: ndx * 0.6, w: 0.9 });
     const btc = Number(cry && cry['BTC/USD']);
     const eth = Number(cry && cry['ETH/USD']);
     if (Number.isFinite(btc)) readings.push({ name: 'BTC', chg: btc * 0.35, w: 0.8 });
@@ -4324,6 +4330,7 @@ const MACRO_IMPACT_ASSETS = [
     { asset: 'BTC/USD', kind: 'crypto', label: 'BTC/USD' },
     { asset: 'ETH/USD', kind: 'crypto', label: 'ETH/USD' },
     { asset: 'US500', kind: 'index', label: 'S&P 500 (US500)' },
+    { asset: 'US100', kind: 'index', label: 'Nasdaq 100 (US100)' },
     ...FOREX_PAIRS.map(p => ({ asset: p, kind: 'forex', label: p }))
 ];
 
@@ -5031,6 +5038,7 @@ function ipoComposite({ risk, fg, usd } = {}) {
 const IPO_ASSET_W = {
     'XAU/USD': { risk: -0.60, fg: -0.40, usd: -0.50 },
     'US500':   { risk: 0.75, fg: 0.45, usd: -0.35 },
+    'US100':   { risk: 0.90, fg: 0.55, usd: -0.35 },
     'BTC/USD': { risk: 0.65, fg: 0.40, usd: -0.35 }
 };
 
@@ -5101,6 +5109,7 @@ function renderIpoBoard() {
     const cards = [
         { h: 'XAU/USD (Gold) · Risk Composite', kind: 'gold', asset: 'XAU/USD', note: 'Rotasi Safe-Haven vs Risk: Emas tertekan saat Risk-On atau USD menguat, didukung saat Risk-Off.' },
         { h: 'US500 (Index) · Risk Composite', kind: 'index', asset: 'US500', note: 'Indeks mengikuti risk appetite dan arah USD.' },
+        { h: 'US100 (Nasdaq) · Risk Composite', kind: 'index', asset: 'US100', note: 'Nasdaq 100 lebih sensitif pada risk appetite tech/growth dan arah USD.' },
         { h: 'BTC/USD (Crypto) · Risk Composite', kind: 'crypto', asset: 'BTC/USD', note: 'Kripto mengikuti risk appetite dan arah USD.' }
     ];
     let html = '';
@@ -6616,7 +6625,7 @@ function atrInfo(asset, price) {
 // Setengah-spread yang wajar saat bid/ask broker tidak tersedia. Spread dari
 // quote broker tetap dipakai walau sudah basi — spread jauh lebih stabil
 // daripada level harganya. Ini HANYA estimasi; sumber utama tetap MT5 bridge.
-const DEFAULT_SPREAD_PCT = { 'XAU/USD': 0.0075, 'BTC/USD': 0.045, 'ETH/USD': 0.055, 'US500': 0.004 };
+const DEFAULT_SPREAD_PCT = { 'XAU/USD': 0.0075, 'BTC/USD': 0.045, 'ETH/USD': 0.055, 'US500': 0.004, 'US100': 0.005 };
 function halfSpreadEstimate(asset, price) {
     const p = Number(price);
     if (!Number.isFinite(p) || p <= 0) return null;
@@ -7394,7 +7403,7 @@ function affectedAssetsFor(e) {
     if (ea.gold) out.push({ asset: 'XAU/USD', kind: 'gold' });
     ea.forex.forEach(p => out.push({ asset: p, kind: 'forex' }));
     if (ea.crypto) out.push({ asset: 'BTC/USD', kind: 'crypto' }, { asset: 'ETH/USD', kind: 'crypto' });
-    if (ea.indices) out.push({ asset: 'US500', kind: 'index' });
+    if (ea.indices) out.push({ asset: 'US500', kind: 'index' }, { asset: 'US100', kind: 'index' });
     return out;
 }
 
