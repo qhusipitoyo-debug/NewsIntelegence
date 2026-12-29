@@ -751,6 +751,36 @@ test('Market Forex Terdampak: komponen kontinu menampilkan pair saat rezim mixed
   assert.equal(proxyOnly.length, 0, 'F&G proxy tidak boleh memicu pair terdampak');
 });
 
+test('Market Forex Terdampak: pasar datar tetap tampilkan kandidat terdekat tanpa lock', () => {
+  const { ctx, elements, lockStore } = createTestSandbox({ persistentLocks: true });
+
+  vm.runInContext(`
+    HTF = { asOf: '2026-10-27', pairs: {
+      'EUR/USD': { symbol: 'EURUSD=X', bars: ${JSON.stringify(trendBars(1.1, -0.0005))} },
+      'AUD/USD': { symbol: 'AUDUSD=X', bars: ${JSON.stringify(trendBars(0.65, 0.0002))} }
+    }};
+    FOREX_QUOTES = {
+      'EUR/USD': { price: 0.95, changePct: -0.02 },
+      'AUD/USD': { price: 0.65, changePct: 0.02 }
+    };
+    riskSentimentSnapshot = () => ({ regime: 'MIXED', score: 0.09, avgPct: 0.05 });
+    effectiveFearGreed = () => ({ primaryScore: 52, label: 'neutral', isProxy: false });
+    usdBias = () => ({ changePct: 0.014 });
+    renderIpoBoard();
+  `, ctx);
+
+  const html = elements.get('#ipoBody').innerHTML;
+  assert.ok(html.includes('Belum ada pair forex yang terdampak signifikan'),
+    'tidak ada pair yang lolos ambang → pesan jujur tetap tampil');
+  assert.ok(html.includes('Kandidat terdekat'), 'kandidat terdekat ditampilkan saat pasar datar');
+  assert.ok(html.includes('<span class="ipo-fx-weak-pair">USD/JPY</span>'),
+    'pair terdekat tampil dengan kelas weak (bukan baris terdampak)');
+  assert.equal(ipoFxRow(html, 'USD/JPY'), null, 'kandidat weak tidak dihitung sebagai pair terdampak');
+  assert.ok(!html.includes('<b>Entry:</b>'), 'pair di bawah ambang tidak boleh membuat Entry/SL/TP');
+  assert.ok(!Array.from(lockStore.keys()).some(k => k.endsWith('|USD/JPY') || k.endsWith('|EUR/USD')),
+    'tidak ada lock pair forex baru yang ditulis untuk kandidat weak');
+});
+
 test('Risk Composite: driver emas yang berlawanan kuat menahan arah', () => {
   const { ctx } = createTestSandbox();
   const veto = (dir, score) => vm.runInContext(

@@ -169,6 +169,12 @@
     .ipo-fx-row .tpsl { padding: 7px 9px; gap: 8px; font-size: 11.5px; border-radius: 9px; }
     .ipo-fx-row .tpsl span { padding: 3px 7px; }
     .ipo-fx-row .oco-note { margin-top: 0; font-size: 10px; }
+    /* Kandidat terdekat saat semua skor di bawah ambang: tampil sebagai konteks,
+       tetapi tidak dianggap "terdampak signifikan" dan tidak membuat lock baru. */
+    .ipo-fx-weak-label { grid-column: 1 / -1; margin-top: 4px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .2px; }
+    .ipo-fx-weak-row { background: rgba(117,164,177,.04); border: 1px dashed rgba(92,190,214,.22); border-radius: 10px; padding: 8px 10px; display: grid; gap: 4px; align-content: start; opacity: .86; }
+    .ipo-fx-weak-row .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ipo-fx-weak-pair { font: 800 11.5px Manrope; color: #c4dce5; letter-spacing: .3px; }
     .spike-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; font: 800 9.5px "DM Sans",sans-serif; letter-spacing: .3px; margin: 4px 0; }
     .spike-badge.up { background: rgba(24,209,154,.16); color: var(--green); border: 1px solid rgba(24,209,154,.35); }
     .spike-badge.down { background: rgba(255,100,125,.16); color: var(--red); border: 1px solid rgba(255,100,125,.35); }
@@ -5010,7 +5016,7 @@ const IPO_FOREX_W = {
 // Ambang "terdampak" = ambang kartu utama (|skor| ≥ 0,25).
 const IPO_FOREX_MIN = 0.25;
 
-function ipoForexImpact({ risk, fg, usd } = {}) {
+function ipoForexScores({ risk, fg, usd } = {}) {
     const c = ipoComposite({ risk, fg, usd });
     const rows = Object.keys(IPO_FOREX_W).map(pair => {
         const w = IPO_FOREX_W[pair];
@@ -5020,10 +5026,14 @@ function ipoForexImpact({ risk, fg, usd } = {}) {
         if (c.fgn !== null && Math.abs(c.fg) >= 0.05 && w.fg) drivers.push(`F&G ${Math.round(c.fgn)}`);
         if (c.chg !== null && Math.abs(c.usd) >= 0.05 && w.usd) drivers.push(`DXY ${c.chg >= 0 ? '+' : ''}${c.chg.toFixed(2)}%`);
         return { pair, score, drivers };
-    }).filter(r => Math.abs(r.score) >= IPO_FOREX_MIN);
+    });
     // Pasar paling terdampak dulu.
     rows.sort((a, b) => Math.abs(b.score) - Math.abs(a.score));
     return rows;
+}
+
+function ipoForexImpact({ risk, fg, usd } = {}) {
+    return ipoForexScores({ risk, fg, usd }).filter(r => Math.abs(r.score) >= IPO_FOREX_MIN);
 }
 
 function renderIpoBoard() {
@@ -5107,7 +5117,9 @@ ${lvHtml}
     // kandidat HANYA narasi, konflik kandidat↔final tidak menahan entry (badge
     // = final = arah level). Saat HTF belum siap atau final WAIT tidak ada lock
     // baru, dan alasannya ditampilkan jujur di baris pair.
-    const impacted = typeof ipoForexImpact === 'function' ? ipoForexImpact({ risk, fg, usd }) : [];
+    const allFx = typeof ipoForexScores === 'function' ? ipoForexScores({ risk, fg, usd }) : [];
+    const impacted = allFx.filter(r => Math.abs(r.score) >= IPO_FOREX_MIN);
+    const weak = allFx.filter(r => Math.abs(r.score) < IPO_FOREX_MIN).slice(0, 5);
     const fxRows = impacted.map(r => {
         const candDir = r.score > 0 ? 'buy' : r.score < 0 ? 'sell' : null;
         const fxItem = fc && Array.isArray(fc.items) ? fc.items.find(x => x.asset === r.pair) : null;
@@ -5174,12 +5186,33 @@ ${lvHtml}
 ${fxLvHtml}
 </div>`;
     }).join('');
+    // Saat pasar datar dan tidak ada pair yang mencapai |skor| ≥ 0,25, tetap
+    // tampilkan kandidat terdekat (tanpa lock) supaya sub-blok tidak kosong
+    // tanpa mengklaim dampak signifikan atau membuat order baru.
+    const fxWeak = weak.map(r => {
+        const candDir = r.score > 0 ? 'buy' : r.score < 0 ? 'sell' : null;
+        const fxItem = fc && Array.isArray(fc.items) ? fc.items.find(x => x.asset === r.pair) : null;
+        const fxHtfReady = Boolean(fxItem && fxItem.htfReady);
+        const fxDir = fxHtfReady ? (fxItem.final && fxItem.final.dir ? fxItem.final.dir : null) : candDir;
+        const fxCls = fxDir || 'wait';
+        const fxAct = fxDir === 'buy' ? 'BUY' : fxDir === 'sell' ? 'SELL' : 'WAIT';
+        const drv = r.drivers.length ? r.drivers.join(' · ') : 'Tanpa driver aktif';
+        return `<div class="ipo-fx-weak-row">
+<div class="top"><span class="ipo-fx-weak-pair">${esc(r.pair)}</span><span class="fx-badge ${fxCls}">${fxAct}</span></div>
+<div class="ipo-fx-score">Risk Composite: skor ${r.score >= 0 ? '+' : ''}${r.score.toFixed(2)} · ${esc(drv)}</div>
+<div class="ipo-fx-sync">Di bawah ambang ${IPO_FOREX_MIN} — dampak lemah, badge mengikuti panel Forecast; Entry/SL/TP tidak dikunci.</div>
+</div>`;
+    }).join('');
     const comp = ipoComposite({ risk, fg, usd });
     const compTxt = `risk ${comp.risk >= 0 ? '+' : ''}${comp.risk.toFixed(2)} (${esc(comp.regime)}) · F&G ${comp.fgn !== null ? `${Math.round(comp.fgn)} (${comp.fg >= 0 ? '+' : ''}${comp.fg.toFixed(2)})` : '—'} · DXY ${comp.chg !== null ? `${comp.chg >= 0 ? '+' : ''}${comp.chg.toFixed(2)}% (${comp.usd >= 0 ? '+' : ''}${comp.usd.toFixed(2)})` : '—'}`;
+    const emptyTxt = `<div class="ipo-fx-row"><div class="ipo-fx-sync">Belum ada pair forex yang terdampak signifikan — komponen risk/F&amp;G/DXY masih netral di bawah ambang ${IPO_FOREX_MIN}.</div></div>`;
+    const weakBlock = fxWeak
+        ? `<div class="ipo-fx-weak-label">Kandidat terdekat · |skor| &lt; ${IPO_FOREX_MIN} (dampak lemah, tanpa lock)</div>${fxWeak}`
+        : '';
     const fxBlock = `<div class="ipo-forex">
 <h5>Market Forex Terdampak <small style="color:var(--muted);font-weight:600">— proyeksi Risk Composite (risk · F&amp;G · DXY), |skor| ≥ ${IPO_FOREX_MIN}</small></h5>
-<div class="meta">Komponen kontinu (bukan sakelar ON/OFF): ${compTxt}. Pasangan yang arahnya paling dipengaruhi sentimen risk/dolar saat ini, diurutkan dari yang paling terdampak. <b>Badge arah tetap mengikuti objek final panel Market forecast</b>; angka skor hanya konteks — bukan konfirmasi tambahan arah. Di bawah tiap pair, <b>Entry/SL/TP dikunci</b> (watch 4 jam) dengan arah final yang sudah diverifikasi HTF; tanpa harga live atau arah belum final, level tidak dibuat dan alasannya ditampilkan.</div>
-${fxRows ? `<div class="ipo-fx-rows">${fxRows}</div>` : `<div class="ipo-fx-rows"><div class="ipo-fx-row"><div class="ipo-fx-sync">Belum ada pair forex yang terdampak signifikan — komponen risk/F&amp;G/DXY masih netral di bawah ambang ${IPO_FOREX_MIN}.</div></div></div>`}
+<div class="meta">Komponen kontinu (bukan sakelar ON/OFF): ${compTxt}. Pasangan yang arahnya paling dipengaruhi sentimen risk/dolar saat ini, diurutkan dari yang paling terdampak. <b>Badge arah tetap mengikuti objek final panel Market forecast</b>; angka skor hanya konteks — bukan konfirmasi tambahan arah. Di bawah tiap pair yang lolos ambang, <b>Entry/SL/TP dikunci</b> (watch 4 jam) dengan arah final yang sudah diverifikasi HTF; tanpa harga live atau arah belum final, level tidak dibuat dan alasannya ditampilkan.</div>
+<div class="ipo-fx-rows">${fxRows || emptyTxt}${weakBlock}</div>
 </div>`;
     body.innerHTML = html + fxBlock;
 }
