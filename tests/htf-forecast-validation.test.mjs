@@ -716,6 +716,41 @@ test('Risk Composite: F&G proxy tidak dihitung dua kali', () => {
   assert.equal(v, 0);
 });
 
+test('Market Forex Terdampak: komponen kontinu menampilkan pair saat rezim mixed', () => {
+  const { ctx, elements } = createTestSandbox();
+
+  // Kondisi live 2026-12-29: risk MIXED (+0.09), CNN F&G netral (52),
+  // DXY sintetis turun tipis (-0.066%). Sakelar ON/OFF lama membuat semua
+  // komponen 0 → sub-blok selalu kosong. Normalisasi kontinu tetap
+  // memproyeksikan pair dengan |skor| ≥ 0,25 (di sini: pelemahan DXY).
+  vm.runInContext(`
+    riskSentimentSnapshot = () => ({ regime: 'MIXED', score: 0.09, avgPct: 0.05 });
+    effectiveFearGreed = () => ({ primaryScore: 52, label: 'neutral', isProxy: false });
+    usdBias = () => ({ changePct: -0.066 });
+    renderIpoBoard();
+  `, ctx);
+
+  const html = elements.get('#ipoBody').innerHTML;
+  assert.ok(html.includes('Market Forex Terdampak'), 'sub-blok harus dirender');
+  assert.ok(!html.includes('Belum ada pair forex yang terdampak signifikan'),
+    'rezim mixed dengan DXY bergerak tidak boleh selalu kosong');
+  const aud = ipoFxRow(html, 'AUD/USD');
+  assert.ok(aud, 'AUD/USD terdampak pelemahan DXY dan harus tampil');
+  assert.match(aud, /Risk Composite: skor \+0\.\d+/, 'skor proyeksi kontinu ditampilkan');
+  const eur = ipoFxRow(html, 'EUR/USD');
+  assert.ok(eur, 'EUR/USD juga lolos ambang 0,25');
+  const rows = vm.runInContext(
+    `ipoForexImpact({ risk: { regime: 'MIXED', score: 0.09 }, fg: { primaryScore: 52 }, usd: { changePct: -0.066 } })`, ctx);
+  assert.ok(rows.every(r => Math.abs(r.score) >= 0.25), 'semua pair yang tampil wajib |skor| ≥ 0,25');
+  for (let i = 1; i < rows.length; i++) {
+    assert.ok(Math.abs(rows[i - 1].score) >= Math.abs(rows[i].score), 'diurutkan paling terdampak dulu');
+  }
+  // F&G proxy yang dibentuk dari risk + DXY tetap tidak ikut menambah skor.
+  const proxyOnly = vm.runInContext(
+    `ipoForexImpact({ risk: { regime: 'MIXED', score: 0 }, fg: { primaryScore: 12, isProxy: true }, usd: { changePct: 0 } })`, ctx);
+  assert.equal(proxyOnly.length, 0, 'F&G proxy tidak boleh memicu pair terdampak');
+});
+
 test('Risk Composite: driver emas yang berlawanan kuat menahan arah', () => {
   const { ctx } = createTestSandbox();
   const veto = (dir, score) => vm.runInContext(

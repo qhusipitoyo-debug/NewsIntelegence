@@ -4936,6 +4936,35 @@ function ipoSentimentBias() {
     return { bias, risk, fg: fgEff, usd };
 }
 
+// Proyeksi Risk Composite memakai TIGA input yang sama dengan panel Makro,
+// dinormalisasi CONTINU ke [-1, 1] — bukan sakelar ON/OFF. Sakelar lama
+// (regime ±0.15%, F&G ≤25/≥75, DXY ±0.08%) membuat ketiga komponen 0 pada
+// hari mixed sehingga tidak ada satu pun pair forex yang lolos |skor| ≥ 0,25.
+//   risk — risk.score sudah ternormalisasi (avgPct / 0.6, clamp ±1);
+//   fg   — (skor − 50) / 40, HANYA feed nyata (CNN/Crypto); proxy diabaikan
+//          agar tidak dihitung dua kali dengan risk + DXY yang membentuknya;
+//   usd  — changePct DXY sintetis / 0,10% (perubahan ±0,10% = kekuatan penuh,
+//          selaras dengan ambang arah USD ±0,08% yang dipakai panel makro).
+const IPO_FG_MID = 50;
+const IPO_FG_SPAN = 40;
+const IPO_DXY_FULL = 0.10;
+
+function ipoComposite({ risk, fg, usd } = {}) {
+    const rs = Number(risk && risk.score);
+    const riskComp = clampNum(Number.isFinite(rs) ? rs : 0, -1, 1);
+    const rawFg = fg && !fg.isProxy ? fg.primaryScore : null;
+    const fgn = rawFg === null || rawFg === undefined ? NaN : Number(rawFg);
+    const fgComp = Number.isFinite(fgn) ? clampNum((fgn - IPO_FG_MID) / IPO_FG_SPAN, -1, 1) : 0;
+    const chg = usd ? Number(usd.changePct) : NaN;
+    const usdComp = Number.isFinite(chg) ? clampNum(chg / IPO_DXY_FULL, -1, 1) : 0;
+    return {
+        risk: riskComp, fg: fgComp, usd: usdComp,
+        fgn: Number.isFinite(fgn) ? fgn : null,
+        chg: Number.isFinite(chg) ? chg : null,
+        regime: (risk && risk.regime) || 'MIXED'
+    };
+}
+
 // Bobot kandidat per aset (nilai awal, belum dikalibrasi dengan backtest).
 // USD selalu negatif: dolar menguat menekan emas, indeks, dan kripto.
 const IPO_ASSET_W = {
@@ -4947,13 +4976,8 @@ const IPO_ASSET_W = {
 function ipoAssetScore(asset, { risk, fg, usd } = {}) {
     const w = IPO_ASSET_W[asset];
     if (!w) return 0;
-    const riskSign = risk && risk.regime === 'RISK-ON' ? 1 : risk && risk.regime === 'RISK-OFF' ? -1 : 0;
-    const rawFg = fg && !fg.isProxy ? fg.primaryScore : null;
-    const fgn = rawFg === null || rawFg === undefined ? NaN : Number(rawFg);
-    const fgSign = Number.isFinite(fgn) ? (fgn >= 75 ? 1 : fgn <= 25 ? -1 : 0) : 0;
-    const chg = usd ? Number(usd.changePct) : NaN;
-    const usdSign = Number.isFinite(chg) ? (chg >= 0.08 ? 1 : chg <= -0.08 ? -1 : 0) : 0;
-    return riskSign * w.risk + fgSign * w.fg + usdSign * w.usd + 0; // +0: hindari -0
+    const c = ipoComposite({ risk, fg, usd });
+    return c.risk * w.risk + c.fg * w.fg + c.usd * w.usd + 0; // +0: hindari -0
 }
 
 // Driver emas (yield, DXY, Fed, flows) yang berlawanan kuat menahan arah emas.
@@ -4983,23 +5007,18 @@ const IPO_FOREX_W = {
     'NZD/USD': { risk: 0.60, fg: 0.36, usd: -0.75 },
     'USD/CAD': { risk: -0.45, fg: -0.27, usd: 0.75 }
 };
-// Ambang "terdampak" = ambang kartu utama (|skor| > 0.25).
+// Ambang "terdampak" = ambang kartu utama (|skor| ≥ 0,25).
 const IPO_FOREX_MIN = 0.25;
 
 function ipoForexImpact({ risk, fg, usd } = {}) {
-    const riskSign = risk && risk.regime === 'RISK-ON' ? 1 : risk && risk.regime === 'RISK-OFF' ? -1 : 0;
-    const rawFg = fg && !fg.isProxy ? fg.primaryScore : null;
-    const fgn = rawFg === null || rawFg === undefined ? NaN : Number(rawFg);
-    const fgSign = Number.isFinite(fgn) ? (fgn >= 75 ? 1 : fgn <= 25 ? -1 : 0) : 0;
-    const chg = usd ? Number(usd.changePct) : NaN;
-    const usdSign = Number.isFinite(chg) ? (chg >= 0.08 ? 1 : chg <= -0.08 ? -1 : 0) : 0;
+    const c = ipoComposite({ risk, fg, usd });
     const rows = Object.keys(IPO_FOREX_W).map(pair => {
         const w = IPO_FOREX_W[pair];
-        const score = riskSign * w.risk + fgSign * w.fg + usdSign * w.usd;
+        const score = c.risk * w.risk + c.fg * w.fg + c.usd * w.usd;
         const drivers = [];
-        if (riskSign && w.risk) drivers.push(risk.regime);
-        if (fgSign && w.fg) drivers.push(`F&G ${Math.round(fgn)}`);
-        if (usdSign && w.usd) drivers.push(`DXY ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%`);
+        if (Math.abs(c.risk) >= 0.05 && w.risk) drivers.push(`${c.regime} ${c.risk.toFixed(2)}`);
+        if (c.fgn !== null && Math.abs(c.fg) >= 0.05 && w.fg) drivers.push(`F&G ${Math.round(c.fgn)}`);
+        if (c.chg !== null && Math.abs(c.usd) >= 0.05 && w.usd) drivers.push(`DXY ${c.chg >= 0 ? '+' : ''}${c.chg.toFixed(2)}%`);
         return { pair, score, drivers };
     }).filter(r => Math.abs(r.score) >= IPO_FOREX_MIN);
     // Pasar paling terdampak dulu.
@@ -5155,9 +5174,11 @@ ${lvHtml}
 ${fxLvHtml}
 </div>`;
     }).join('');
+    const comp = ipoComposite({ risk, fg, usd });
+    const compTxt = `risk ${comp.risk >= 0 ? '+' : ''}${comp.risk.toFixed(2)} (${esc(comp.regime)}) · F&G ${comp.fgn !== null ? `${Math.round(comp.fgn)} (${comp.fg >= 0 ? '+' : ''}${comp.fg.toFixed(2)})` : '—'} · DXY ${comp.chg !== null ? `${comp.chg >= 0 ? '+' : ''}${comp.chg.toFixed(2)}% (${comp.usd >= 0 ? '+' : ''}${comp.usd.toFixed(2)})` : '—'}`;
     const fxBlock = `<div class="ipo-forex">
 <h5>Market Forex Terdampak <small style="color:var(--muted);font-weight:600">— proyeksi Risk Composite (risk · F&amp;G · DXY), |skor| ≥ ${IPO_FOREX_MIN}</small></h5>
-<div class="meta">Pasangan yang arahnya paling dipengaruhi sentimen risk/dolar saat ini, diurutkan dari yang paling terdampak. <b>Badge arah tetap mengikuti objek final panel Market forecast</b>; angka skor hanya konteks — bukan konfirmasi tambahan arah. Di bawah tiap pair, <b>Entry/SL/TP dikunci</b> (watch 4 jam) dengan arah final yang sudah diverifikasi HTF; tanpa harga live atau arah belum final, level tidak dibuat dan alasannya ditampilkan.</div>
+<div class="meta">Komponen kontinu (bukan sakelar ON/OFF): ${compTxt}. Pasangan yang arahnya paling dipengaruhi sentimen risk/dolar saat ini, diurutkan dari yang paling terdampak. <b>Badge arah tetap mengikuti objek final panel Market forecast</b>; angka skor hanya konteks — bukan konfirmasi tambahan arah. Di bawah tiap pair, <b>Entry/SL/TP dikunci</b> (watch 4 jam) dengan arah final yang sudah diverifikasi HTF; tanpa harga live atau arah belum final, level tidak dibuat dan alasannya ditampilkan.</div>
 ${fxRows ? `<div class="ipo-fx-rows">${fxRows}</div>` : `<div class="ipo-fx-rows"><div class="ipo-fx-row"><div class="ipo-fx-sync">Belum ada pair forex yang terdampak signifikan — komponen risk/F&amp;G/DXY masih netral di bawah ambang ${IPO_FOREX_MIN}.</div></div></div>`}
 </div>`;
     body.innerHTML = html + fxBlock;
