@@ -1,140 +1,5 @@
 [
   {
-    "Date": "2026-10-29T20:30:00.000Z",
-    "Event": "Fed Balance Sheet",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "6.75",
-    "Actual": "6.75"
-  },
-  {
-    "Date": "2026-10-29T23:30:00.000Z",
-    "Event": "Tokyo CPI ex All Food and Energy MoM",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "0.4%",
-    "Actual": "0.6%"
-  },
-  {
-    "Date": "2026-10-29T23:30:00.000Z",
-    "Event": "Tokyo Core CPI YoY",
-    "Country": "JPY",
-    "Importance": 1,
-    "Forecast": "2.6%",
-    "Previous": "2.7%",
-    "Actual": "2.6%"
-  },
-  {
-    "Date": "2026-10-29T23:30:00.000Z",
-    "Event": "Tokyo CPI YoY",
-    "Country": "JPY",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "2.7%",
-    "Actual": "2.8%"
-  },
-  {
-    "Date": "2026-10-29T23:30:00.000Z",
-    "Event": "Unemployment Rate",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "2.5%",
-    "Previous": "2.5%",
-    "Actual": "2.4%"
-  },
-  {
-    "Date": "2026-10-29T23:30:00.000Z",
-    "Event": "Tokyo CPI ex All Food and Energy YoY",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "2.7%",
-    "Actual": "2.4%"
-  },
-  {
-    "Date": "2026-10-29T23:50:00.000Z",
-    "Event": "Industrial Production Forecast 1 Month Ahead",
-    "Country": "JPY",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "3.2%",
-    "Actual": "5.1%"
-  },
-  {
-    "Date": "2026-10-29T23:50:00.000Z",
-    "Event": "Large Retailers Sales YoY",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "1.3%",
-    "Actual": "2.1%"
-  },
-  {
-    "Date": "2026-10-29T23:50:00.000Z",
-    "Event": "Retail Sales YoY",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "3.3%",
-    "Previous": "2.9%",
-    "Actual": "2.4%"
-  },
-  {
-    "Date": "2026-10-29T23:50:00.000Z",
-    "Event": "Industrial Production MoM Prel",
-    "Country": "JPY",
-    "Importance": 2,
-    "Forecast": "1.3%",
-    "Previous": "-1.7%",
-    "Actual": "2.2%"
-  },
-  {
-    "Date": "2026-10-29T23:50:00.000Z",
-    "Event": "Industrial Production YoY Prel",
-    "Country": "JPY",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "3.4%",
-    "Actual": "3.1%"
-  },
-  {
-    "Date": "2026-10-30T00:30:00.000Z",
-    "Event": "PPI QoQ",
-    "Country": "AUD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "1.3%",
-    "Actual": "1.1%"
-  },
-  {
-    "Date": "2026-10-30T00:30:00.000Z",
-    "Event": "PPI YoY",
-    "Country": "AUD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "3.6%",
-    "Actual": "3.6%"
-  },
-  {
-    "Date": "2026-10-30T00:30:00.000Z",
-    "Event": "Money Supply M3",
-    "Country": "AUD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "3.49K",
-    "Actual": "3.5K"
-  },
-  {
-    "Date": "2026-10-30T00:30:00.000Z",
-    "Event": "Housing Credit MoM",
-    "Country": "AUD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "0.4%",
-    "Actual": "0.4%"
-  },
-  {
     "Date": "2026-10-30T02:00:00.000Z",
     "Event": "Money Supply M3",
     "Country": "NZD",
@@ -15936,7 +15801,7 @@
     "Importance": 1,
     "Forecast": "0.5%",
     "Previous": "0.9%",
-    "Actual": ""
+    "Actual": "0.2%"
   },
   {
     "Date": "2026-12-28T09:30:00-05:00",
@@ -15984,13 +15849,40 @@
     "Actual": "89.65"
   },
   {
+    "Date": "2026-12-28T16:30:00.000Z",
+    "Event": "2-Year Note Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "74.54%",
+    "Actual": "82%"
+  },
+  {
+    "Date": "2026-12-28T16:30:00.000Z",
+    "Event": "2-Year Note Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "2.65",
+    "Actual": "2.47"
+  },
+  {
+    "Date": "2026-12-28T16:30:00.000Z",
+    "Event": "2-Year Note Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "69",
+    "Actual": "69"
+  },
+  {
     "Date": "2026-12-28T18:00:00.000Z",
     "Event": "2-Year Note Auction Allotted at High",
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
     "Previous": "74.54%",
-    "Actual": ""
+    "Actual": "49.19%"
   },
   {
     "Date": "2026-12-28T18:00:00.000Z",
@@ -15999,7 +15891,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "2.65",
-    "Actual": ""
+    "Actual": "2.26"
   },
   {
     "Date": "2026-12-28T18:00:00.000Z",
@@ -16008,7 +15900,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "69",
-    "Actual": ""
+    "Actual": "70"
   },
   {
     "Date": "2026-12-28T18:00:00.000Z",
@@ -16016,8 +15908,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "4%",
+    "Actual": "4.86%"
   },
   {
     "Date": "2026-12-28T18:00:00.000Z",
@@ -16025,8 +15917,8 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
-    "Actual": ""
+    "Previous": "2.82",
+    "Actual": "2.92"
   },
   {
     "Date": "2026-12-28T18:00:00.000Z",
@@ -16035,7 +15927,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "",
-    "Actual": ""
+    "Actual": "4.365"
   },
   {
     "Date": "2026-12-28T21:30:00.000Z",
@@ -16044,7 +15936,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "6.74",
-    "Actual": ""
+    "Actual": "6.76"
   },
   {
     "Date": "2026-12-29T07:00:00.000Z",
@@ -16141,7 +16033,7 @@
     "Event": "API Crude Oil Stock Change",
     "Country": "USD",
     "Importance": 2,
-    "Forecast": "",
+    "Forecast": "-2.1",
     "Previous": "2.48",
     "Actual": ""
   },
@@ -16150,7 +16042,7 @@
     "Event": "API Distillate Stocks",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "3.69",
     "Previous": "3.8",
     "Actual": ""
   },
@@ -16402,7 +16294,7 @@
     "Event": "Chicago PMI",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "56.1",
+    "Forecast": "56.2",
     "Previous": "57.4",
     "Actual": ""
   },
@@ -16420,7 +16312,7 @@
     "Event": "EIA Cushing Crude Oil Stocks Change",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "-2.1",
     "Previous": "1.22",
     "Actual": ""
   },
@@ -16447,7 +16339,7 @@
     "Event": "EIA Distillate Stocks Change",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "3.69",
     "Previous": "1.66",
     "Actual": ""
   },
@@ -16483,7 +16375,7 @@
     "Event": "EIA Refinery Utilization Change",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "0.1%",
     "Previous": "1.3%",
     "Actual": ""
   },
@@ -16609,7 +16501,7 @@
     "Event": "Unemployment Claims",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "189K",
+    "Forecast": "188K",
     "Previous": "181K",
     "Actual": ""
   },
@@ -18423,6 +18315,15 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-07T08:30:00.000Z",
+    "Event": "S&P Global Construction PMI",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-07T09:00:00.000Z",
     "Event": "Overall Comprehensive Risk",
     "Country": "EUR",
@@ -18447,6 +18348,24 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "6.5%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-07T09:30:00.000Z",
+    "Event": "S&P Global All-Sector PMI",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-07T09:30:00.000Z",
+    "Event": "S&P Global Construction PMI",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "42",
+    "Previous": "",
     "Actual": ""
   },
   {
@@ -23553,6 +23472,33 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-28T18:00:00.000Z",
+    "Event": "7-Year Note Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T18:00:00.000Z",
+    "Event": "7-Year Note Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T18:00:00.000Z",
+    "Event": "7-Year Note Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-28T21:30:00.000Z",
     "Event": "Fed Balance Sheet",
     "Country": "USD",
@@ -23562,12 +23508,147 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-28T21:45:00.000Z",
+    "Event": "Balance of Trade",
+    "Country": "NZD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-1.34",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-28T23:30:00.000Z",
     "Event": "Tokyo CPI Ex Food and Energy YoY",
     "Country": "JPY",
     "Importance": 1,
     "Forecast": "",
     "Previous": "2.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T23:30:00.000Z",
+    "Event": "Tokyo CPI ex All Food and Energy MoM",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-0.1%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T23:30:00.000Z",
+    "Event": "Tokyo Core CPI YoY",
+    "Country": "JPY",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "3.1%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T23:30:00.000Z",
+    "Event": "Tokyo CPI YoY",
+    "Country": "JPY",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "3.1%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T23:30:00.000Z",
+    "Event": "Unemployment Rate",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "2.5%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T23:50:00.000Z",
+    "Event": "Industrial Production Forecast 1 Month Ahead",
+    "Country": "JPY",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "2.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T23:50:00.000Z",
+    "Event": "Large Retailers Sales YoY",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-1.1%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T23:50:00.000Z",
+    "Event": "Retail Sales YoY",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "2.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T23:50:00.000Z",
+    "Event": "Industrial Production MoM Prel",
+    "Country": "JPY",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "0.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-28T23:50:00.000Z",
+    "Event": "Industrial Production YoY Prel",
+    "Country": "JPY",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "3%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T00:00:00.000Z",
+    "Event": "ANZ Business Confidence",
+    "Country": "NZD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "54.3",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T00:30:00.000Z",
+    "Event": "PPI QoQ",
+    "Country": "AUD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "1.1%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T00:30:00.000Z",
+    "Event": "PPI YoY",
+    "Country": "AUD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "3.6%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T00:30:00.000Z",
+    "Event": "Housing Credit MoM",
+    "Country": "AUD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "0.4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T00:30:00.000Z",
+    "Event": "Money Supply M3",
+    "Country": "AUD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "3.52K",
     "Actual": ""
   },
   {
