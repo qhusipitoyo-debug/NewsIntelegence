@@ -1,23 +1,5 @@
 [
   {
-    "Date": "2026-10-30T13:45:00.000Z",
-    "Event": "Chicago PMI",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "56.1",
-    "Previous": "58.8",
-    "Actual": "55.3"
-  },
-  {
-    "Date": "2026-10-30T15:00:00.000Z",
-    "Event": "Budget Balance Year-to-Date",
-    "Country": "CAD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "-5.14",
-    "Actual": "-5.36"
-  },
-  {
     "Date": "2026-10-30T19:00:00.000Z",
     "Event": "Baker Hughes Gas Rig Count",
     "Country": "USD",
@@ -15450,7 +15432,7 @@
     "Importance": 2,
     "Forecast": "0.1%",
     "Previous": "0.1%",
-    "Actual": ""
+    "Actual": "0.2%"
   },
   {
     "Date": "2026-12-29T14:00:00.000Z",
@@ -15459,7 +15441,7 @@
     "Importance": 2,
     "Forecast": "2.4%",
     "Previous": "2.6%",
-    "Actual": ""
+    "Actual": "2.4%"
   },
   {
     "Date": "2026-12-29T15:30:00.000Z",
@@ -15468,7 +15450,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "4.5",
-    "Actual": ""
+    "Actual": "3"
   },
   {
     "Date": "2026-12-29T18:00:00.000Z",
@@ -15871,7 +15853,7 @@
     "Event": "Crude Oil Inventories",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "-0.5M",
     "Previous": "0.8M",
     "Actual": ""
   },
@@ -22091,7 +22073,7 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "0.2%",
     "Actual": ""
   },
   {
@@ -22100,7 +22082,7 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "2.4%",
     "Actual": ""
   },
   {
@@ -22145,7 +22127,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "3",
     "Actual": ""
   },
   {
@@ -23643,12 +23625,48 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-29T13:30:00.000Z",
+    "Event": "Monthly GDP MoM",
+    "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "0.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T13:30:00.000Z",
+    "Event": "Employment Cost - Benefits QoQ",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "0.9%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-29T14:45:00.000Z",
+    "Event": "Chicago PMI",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-02-01T10:00:00.000Z",
     "Event": "Unemployment Rate",
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
     "Previous": "4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-02T15:00:00.000Z",
+    "Event": "JOLTs Job Quits",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "3.3",
     "Actual": ""
   }
 ]
