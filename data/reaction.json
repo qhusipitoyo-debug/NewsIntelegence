@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T13:17:55.235Z",
+  "generatedAt": "2026-12-29T13:19:50.162Z",
   "events": {
     "2026-12-29T09:00:00.000Z|UniCredit Bank Manufacturing PMI": {
       "releasedAt": "2026-12-29T09:00:00.000Z",
@@ -95,30 +95,30 @@
           "faded": false
         },
         "BTC/USD": {
-          "baseClose": 48639.4296875,
-          "lastClose": 48628.12890625,
-          "movePct": -0.023,
-          "dir": null,
-          "minutes": 45,
-          "spikePct": 0.133,
-          "faded": false
-        },
-        "ETH/USD": {
-          "baseClose": 1559.199951171875,
-          "lastClose": 1556.969970703125,
-          "movePct": -0.143,
+          "baseClose": 48649.859375,
+          "lastClose": 48617.390625,
+          "movePct": -0.067,
           "dir": "short",
           "minutes": 45,
-          "spikePct": 0.082,
+          "spikePct": 0.112,
+          "faded": true
+        },
+        "ETH/USD": {
+          "baseClose": 1558.6500244140625,
+          "lastClose": 1556.969970703125,
+          "movePct": -0.108,
+          "dir": "short",
+          "minutes": 45,
+          "spikePct": 0.121,
           "faded": true
         },
         "US500": {
-          "baseClose": 7481,
+          "baseClose": 7481.25,
           "lastClose": 7472.75,
-          "movePct": -0.11,
+          "movePct": -0.114,
           "dir": "short",
           "minutes": 45,
-          "spikePct": -0.047,
+          "spikePct": -0.05,
           "faded": false,
           "via": "ES=F"
         },
