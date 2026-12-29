@@ -751,6 +751,65 @@ test('Market Forex Terdampak: komponen kontinu menampilkan pair saat rezim mixed
   assert.equal(proxyOnly.length, 0, 'F&G proxy tidak boleh memicu pair terdampak');
 });
 
+test('Sinkronisasi lintas panel: AI Technical & Spike mengikuti arah final, lock sama dengan IPO', () => {
+  const { ctx, elements, lockStore } = createTestSandbox({ persistentLocks: true });
+  const down = trendBars(1.1, -0.0005);   // EUR/USD downtrend → final SELL
+
+  vm.runInContext(`
+    HTF = { asOf: '2026-10-27', pairs: { 'EUR/USD': { symbol: 'EURUSD=X', bars: ${JSON.stringify(down)} } } };
+    FOREX_QUOTES = { 'EUR/USD': { price: 0.95, changePct: -0.2 } };
+    marketsFresh = () => true;
+    // Struktur mikro 5m/15m memberi BUY (4 vote) — harus kalah oleh final SELL.
+    technicalView = () => ({ dir: 'buy', buys: 4, sells: 0, price: 0.95, trendText: 'tren naik', rsiText: 'RSI 30', atrPct: 0.02, bars: 120, tags: [], candles: [], ict: [], spike: null });
+    riskSentimentSnapshot = () => ({ regime: 'RISK-OFF', score: -0.9, avgPct: -0.6 });
+    effectiveFearGreed = () => ({ primaryScore: 12, label: 'Extreme Fear', isProxy: false });
+    usdBias = () => ({ changePct: 0.21 });
+  `, ctx);
+
+  const finalDir = vm.runInContext(`panelFinalDir('EUR/USD').dir`, ctx);
+  assert.equal(finalDir, 'sell', 'final EUR/USD harus SELL');
+
+  const techHtml = vm.runInContext('techPanelHtml()', ctx);
+  const eurAt = techHtml.indexOf('<span>EUR/USD</span>');
+  assert.ok(eurAt > 0, 'kartu EUR/USD harus ada di AI Technical & Spike');
+  const card = techHtml.slice(techHtml.lastIndexOf('tech-card', eurAt), eurAt + 1400);
+  assert.match(card, /tech-card sell/, 'badge AI Technical wajib SELL — sama dengan final');
+  assert.ok(card.includes('Kandidat mikro BUY di-veto'), 'vote mikro yang berlawanan jadi catatan veto');
+  assert.match(card, /Entry [\d.]+/, 'level terkunci tampil untuk arah final');
+
+  vm.runInContext('renderIpoBoard()', ctx);
+  const ipoHtml = elements.get('#ipoBody').innerHTML;
+  const ipoAt = ipoHtml.indexOf('<span class="ipo-fx-pair">EUR/USD</span>');
+  assert.ok(ipoAt > 0, 'EUR/USD juga tampil di sub-blok IPO');
+  const ipoCard = ipoHtml.slice(ipoAt, ipoAt + 1200);
+  const techEntry = card.match(/Entry ([\d.]+)/);
+  const ipoEntry = ipoCard.match(/<b>Entry:<\/b> ([\d.]+)/);
+  assert.ok(techEntry && ipoEntry, 'kedua panel menampilkan Entry terkunci');
+  assert.equal(techEntry[1], ipoEntry[1], 'Entry EUR/USD harus SAMA di AI Technical dan IPO (lock bersama)');
+  assert.ok(Array.from(lockStore.keys()).some(k => k.includes('|IPO Anthropic|EUR/USD')),
+    'kunci lock bersama dipakai lintas panel');
+});
+
+test('Sinkronisasi Forex watch: WAIT pra-rilis tetap menyebut arah final D/W', () => {
+  const { ctx, elements } = createTestSandbox();
+  const down = trendBars(1.1, -0.0005);
+
+  vm.runInContext(`
+    HTF = { asOf: '2026-10-27', pairs: { 'EUR/USD': { symbol: 'EURUSD=X', bars: ${JSON.stringify(down)} } } };
+    FOREX_QUOTES = { 'EUR/USD': { price: 0.9505, changePct: -0.2 } };
+    riskSentimentSnapshot = () => ({ regime: 'MIXED', score: 0, avgPct: 0 });
+    effectiveFearGreed = () => ({ primaryScore: 50, isProxy: false });
+    usdBias = () => ({ changePct: 0 });
+    calibratedWatchSignal = () => ({ dir: null, factors: [], note: '' });
+    signalCardData = () => ({ dir: null, note: '', basis: 'no-actual', factors: [] });
+    renderForexBoard();
+  `, ctx);
+
+  const html = elements.get('#fxGrid').innerHTML;
+  assert.ok(html.includes('Final D/W SELL'), 'WAIT pra-rilis wajib menyebut arah final SELL dari panel Forecast');
+  assert.ok(html.includes('NO TRADE'), 'alasan penahanan WAIT ditampilkan jujur');
+});
+
 test('Market Forex Terdampak: pasar datar tetap tampilkan kandidat terdekat tanpa lock', () => {
   const { ctx, elements, lockStore } = createTestSandbox({ persistentLocks: true });
 

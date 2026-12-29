@@ -2851,7 +2851,9 @@ function forexBoardHtml(state) {
         const warn = statusBadge || (it.missed ? `<div class="warning-badge">⚠️ Entry terlewat — tunggu pullback.</div>` : '');
         const syncWarn = it.syncConflict && it.finalDir
             ? `⚠️ Arah engine ${label} berbeda dari tren D/W — panel Market forecast menampilkan ${String(it.finalDir).toUpperCase()} (time frame berbeda: intraday vs HTF), evaluasi manual.`
-            : '';
+            : dir === 'wait' && it.finalDir
+                ? `Final D/W ${String(it.finalDir).toUpperCase()} (sama dengan panel Forecast / Makro-Mikro / IPO) — kartu menahan WAIT karena ${it.phase === 'pre' ? 'pra-rilis / NO TRADE' : 'jeda konfirmasi / NO TRADE'}; eksekusi hanya lewat SignalEngine pasca-rilis.`
+                : '';
         const noteTxt = [it.note, syncWarn].filter(Boolean).join(' ');
         return `<div class="fx-card ${dir}">
             <div class="pair"><span>${esc(it.pair)}</span><span><span class="fx-badge ${dir}">${label}${suffix}</span>${confHtml}</span></div>
@@ -3839,6 +3841,7 @@ function spikeBadgeHtml(spike) {
 }
 
 function techPanelHtml() {
+    const now = Date.now();
     const anyFresh = marketsFresh() || TECH_ASSETS.some(c => typeof liveBarsFresh === 'function' && liveBarsFresh(c.asset));
     if (!anyFresh && (!MARKETS || !MARKETS.pairs)) {
         return '<div class="tech-card wait"><div class="head"><span>Menunggu data bar 1 menit…</span></div><div class="sub">Panel teknikal aktif otomatis setelah bar 1 menit (Binance/Yahoo/markets.json) dimuat.</div></div>';
@@ -3848,16 +3851,42 @@ function techPanelHtml() {
         if (!v) {
             return `<div class="tech-card wait"><div class="head"><span>${esc(cfg.name)}</span><span class="tech-dir">DATA</span></div><div class="sub">Bar 1 menit belum cukup untuk analisis teknikal.</div></div>`;
         }
-        const dirText = v.dir === 'buy' ? 'BUY' : v.dir === 'sell' ? 'SELL' : 'WAIT';
-        const conf = `konfluensi ${v.dir === 'buy' ? v.buys : v.sells} vote`;
+        // Satu arah final dengan panel Makro/Mikro, IPO & Market forecast.
+        // Vote mikro (EMA/RSI/FVG/BOS/spike) tetap tampil sebagai konteks dan
+        // catatan veto — tidak pernah menjadi panah berlawanan.
+        const fin = typeof panelFinalDir === 'function' ? panelFinalDir(cfg.asset, now) : null;
+        const microDir = v.dir;
+        const dir = fin ? (fin.dir || 'wait') : microDir;
+        const dirText = dir === 'buy' ? 'BUY' : dir === 'sell' ? 'SELL' : 'WAIT';
+        const conf = `mikro ${microDir === 'wait' ? 'netral' : microDir.toUpperCase()} · ${v.buys}B/${v.sells}S vote`;
+        const syncTxt = !fin
+            ? 'HTF belum tersedia — arah sementara dari konfluensi mikro, belum diverifikasi tren D/W/M.'
+            : microDir !== 'wait' && microDir !== dir
+                ? `Kandidat mikro ${microDir.toUpperCase()} di-veto tren D/W/katalis — arah mengikuti panel Forecast (${String(dir).toUpperCase()}).`
+                : dir !== 'wait' && microDir === dir
+                    ? `Searah tren D/W/M — sama dengan panel Forecast (${dir.toUpperCase()}).`
+                    : 'Final WAIT (netral/diveto katalis) — sama dengan panel Forecast; struktur mikro tetap jadi konteks.';
         let levels = '';
-        if (v.dir !== 'wait') {
-            const lv = computeSignalLevels(cfg.kind, cfg.asset, v.dir === 'buy' ? 'long' : 'short', v.price, { Importance: 2 }, { movePct: 0 });
-            if (lv) {
-                const dec = lv.dec || (v.price > 100 ? 2 : v.price > 10 ? 3 : 5);
+        let levelNote = '';
+        if (dir !== 'wait' && fin && typeof resolveSignalLevels === 'function') {
+            const lv = resolveSignalLevels(panelFinalWatchEvent(cfg.asset, now), cfg.asset, cfg.kind, {
+                dir: dir === 'buy' ? 'long' : 'short', phase: 'watch', basis: 'ipo-watch',
+                movePct: panelFinalMovePct(cfg.asset, now), conf: 78
+            }, now);
+            if (lv && lv.levels && Number(lv.levels.entry) > 0) {
+                const dec = Number(lv.levels.dec) || (v.price > 100 ? 2 : v.price > 10 ? 3 : 5);
                 const f = n => Number(n).toFixed(dec);
-                levels = `<div class="tech-levels"><span>Entry ${f(lv.entry)}</span><span>SL ${f(lv.sl)}</span><span>TP ${f(lv.tp)}</span><span>TP1 ${f(lv.tp1)}</span>${lv.pullback ? `<span>Retest ${f(lv.pullback)}</span>` : ''}</div>`;
+                const lvDir = lv.dir === 'long' ? 'buy' : 'sell';
+                const lockInfo = lvDir !== dir
+                    ? `⚠️ arah lock lama ${lvDir.toUpperCase()} berbeda dari arah sekarang ${dir.toUpperCase()} — evaluasi ulang manual`
+                    : `Entry terkunci ${lv.lockedAt ? fmtTime(new Date(lv.lockedAt)) : '—'} (watch ${Math.round(WATCH_LOCK_TTL_MS / 3600000)} jam, sama dengan panel IPO)`;
+                levels = `<div class="tech-levels"><span>Entry ${f(lv.levels.entry)}</span><span>SL ${f(lv.levels.sl)}</span><span>TP ${f(lv.levels.tp)}</span><span>TP1 ${f(lv.levels.tp1)}</span>${lv.levels.pullback ? `<span>Retest ${f(lv.levels.pullback)}</span>` : ''}</div>`;
+                levelNote = `<div class="tech-note">${esc(lockInfo)}</div>`;
+            } else {
+                levelNote = `<div class="tech-note">Entry/SL/TP belum dikunci — ${!lv || !lv.price ? 'feed harga live belum tersedia' : 'level belum bisa dihitung'}.</div>`;
             }
+        } else {
+            levelNote = `<div class="tech-note">Tidak ada level baru — arah final WAIT atau HTF belum diverifikasi.</div>`;
         }
         const tagHtml = v.tags.length
             ? v.tags.map(t => {
@@ -3865,13 +3894,14 @@ function techPanelHtml() {
                 return `<span class="${d || 'wait'}">${esc(t)}</span>`;
             }).join('')
             : '<span class="wait">Tidak ada pola khusus saat ini</span>';
-        return `<div class="tech-card ${v.dir}">
+        return `<div class="tech-card ${dir}">
             <div class="head"><span>${esc(cfg.name)}</span><span class="tech-dir">${dirText} · ${conf}</span></div>
             <div class="sub">${esc(v.trendText)} • ${esc(v.rsiText)}${v.atrPct ? ` • ATR 1m ${v.atrPct.toFixed(3)}%` : ''} • ${v.bars} bar</div>
             ${spikeBadgeHtml(v.spike)}
             <div class="tech-tags">${tagHtml}</div>
             ${levels}
-            <div class="tech-note">Entry dihitung dari harga live (ask utk BUY / bid utk SELL${lvBrokerNote(cfg.asset)}).</div>
+            <div class="tech-note">${esc(syncTxt)}</div>
+            ${levelNote}
         </div>`;
     }).join('');
 }
@@ -4347,17 +4377,42 @@ function macroImpactAnalysis(now = Date.now()) {
     });
 }
 
+// Satu sumber arah lintas panel: objek `final` dari forecastState()
+// (tren D/W + veto katalis + kunci WAIT saat jeda rilis). Dipakai oleh
+// Makro/Mikro, IPO, AI Technical & Spike, dan catatan sinkronisasi Forex watch.
+function panelFinalDir(asset, now = Date.now()) {
+    const fc = typeof forecastState === 'function' ? forecastState(now) : null;
+    const row = fc && Array.isArray(fc.items) ? fc.items.find(x => x.asset === asset) : null;
+    return row && row.htfReady && row.final ? row.final : null;
+}
+
+// Lock watch bersama (stabil per hari) untuk level arah final yang tampil di
+// lebih dari satu panel — mencegah Entry/SL/TP berbeda antar sub-panel.
+function panelFinalWatchEvent(asset, now = Date.now()) {
+    const ev = syntheticWatchEvent(asset, now);
+    ev.Event = 'IPO Anthropic';
+    return ev;
+}
+
+// Skala proyeksi volume (movePct) yang SAMA di semua panel yang memakai lock
+// bersama, supaya hasil resolveSignalLevels tidak bergantung urutan render.
+function panelFinalMovePct(asset, now = Date.now()) {
+    const bias = typeof ipoSentimentBias === 'function' ? ipoSentimentBias() : {};
+    if (IPO_ASSET_W && Object.prototype.hasOwnProperty.call(IPO_ASSET_W, asset)) {
+        return Math.abs(ipoAssetScore(asset, bias)) * 25;
+    }
+    const r = typeof ipoForexScores === 'function'
+        ? ipoForexScores(bias).find(x => x.pair === asset) : null;
+    return r ? Math.abs(r.score) * 25 : 0;
+}
+
 function macroImpactHtml(items, now = Date.now()) {
     // Satu sumber arah: objek final panel Market forecast (tren D/W + veto
-    // katalis) — aturan yang sama dengan panel IPO. Kandidat watch tetap tampil
-    // sebagai pill skor + faktor; bila berlawanan ia menjadi catatan veto,
-    // sehingga kartu tidak pernah menampilkan arah berbeda dengan
+    // katalis) — aturan yang sama dengan panel IPO & AI Technical. Kandidat
+    // watch tetap tampil sebagai pill skor + faktor; bila berlawanan ia menjadi
+    // catatan veto, sehingga kartu tidak pernah menampilkan arah berbeda dengan
     // Daily/Weekly/Monthly (terukur: USD/JPY SELL di sini vs BUY di forecast).
-    const fc = typeof forecastState === 'function' ? forecastState(now) : null;
-    const finalOf = asset => {
-        const row = fc && Array.isArray(fc.items) ? fc.items.find(x => x.asset === asset) : null;
-        return row && row.htfReady && row.final ? row.final : null;
-    };
+    const finalOf = asset => panelFinalDir(asset, now);
     // Arah tampilan per instrumen: final bila HTF siap, kalau tidak kandidat watch.
     const dirOf = it => {
         const fin = finalOf(it.asset);
@@ -5070,12 +5125,11 @@ function renderIpoBoard() {
             // harga live; memakai lock yang sama dengan board Gold/Crypto/Index/Forex.
             // Saat veto/konflik arah dikirim null: resolveSignalLevels hanya membaca
             // lock lama, tidak membuat order baru arah yang sedang diveto.
-            const ev = syntheticWatchEvent(c.asset, now);
-            ev.Event = 'IPO Anthropic';
+            const ev = panelFinalWatchEvent(c.asset, now);
             const sigDir = dir && !conflict ? (dir === 'buy' ? 'long' : 'short') : null;
             const sig = {
                 dir: sigDir, phase: 'watch', basis: 'ipo-watch',
-                movePct: Math.abs(v) * 25, conf: 78
+                movePct: panelFinalMovePct(c.asset, now), conf: 78
             };
             const resolved = resolveSignalLevels(ev, c.asset, c.kind, sig, now);
             if (resolved && resolved.levels && Number(resolved.levels.entry) > 0) lv = resolved;
@@ -5146,14 +5200,12 @@ ${lvHtml}
         // level selalu = arah final = badge. movePct = |skor| dipakai sebagai
         // proyeksi vol (%) untuk skala SL; clamp formula forex (base..2.2×base)
         // menjaga SL tetap wajar.
-        const fxEv = syntheticWatchEvent(r.pair, now);
-        fxEv.Event = 'IPO Anthropic';
         const fxSigDir = fxHtfReady && fxDir
             ? (fxDir === 'buy' ? 'long' : 'short')
             : null;
-        const fxResolved = resolveSignalLevels(fxEv, r.pair, 'forex', {
+        const fxResolved = resolveSignalLevels(panelFinalWatchEvent(r.pair, now), r.pair, 'forex', {
             dir: fxSigDir, phase: 'watch', basis: 'ipo-watch',
-            movePct: Math.abs(r.score), conf: 78
+            movePct: panelFinalMovePct(r.pair, now), conf: 78
         }, now);
         const fxLv = fxResolved && fxResolved.levels && Number(fxResolved.levels.entry) > 0
             ? fxResolved
