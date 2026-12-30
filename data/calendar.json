@@ -14145,7 +14145,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "1.4%",
-    "Actual": ""
+    "Actual": "-1.5%"
   },
   {
     "Date": "2026-12-23T06:00:00.000Z",
@@ -14154,7 +14154,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "3.2%",
-    "Actual": ""
+    "Actual": "4.2%"
   },
   {
     "Date": "2026-12-23T08:00:00.000Z",
@@ -15504,7 +15504,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "1.2%",
-    "Actual": ""
+    "Actual": "0.4%"
   },
   {
     "Date": "2026-12-30T06:00:00.000Z",
@@ -15513,7 +15513,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "31.85K",
-    "Actual": ""
+    "Actual": "31.69K"
   },
   {
     "Date": "2026-12-30T07:00:00.000Z",
@@ -15522,7 +15522,7 @@
     "Importance": 2,
     "Forecast": "0.2%",
     "Previous": "0%",
-    "Actual": ""
+    "Actual": "-0.1%"
   },
   {
     "Date": "2026-12-30T07:00:00.000Z",
@@ -15531,7 +15531,7 @@
     "Importance": 2,
     "Forecast": "-0.3%",
     "Previous": "-0.2%",
-    "Actual": ""
+    "Actual": "-0.4%"
   },
   {
     "Date": "2026-12-30T08:00:00.000Z",
@@ -15540,7 +15540,7 @@
     "Importance": 2,
     "Forecast": "3.8%",
     "Previous": "4.1%",
-    "Actual": ""
+    "Actual": "3.5%"
   },
   {
     "Date": "2026-12-30T08:00:00.000Z",
@@ -15549,7 +15549,7 @@
     "Importance": 2,
     "Forecast": "0%",
     "Previous": "-0.6%",
-    "Actual": ""
+    "Actual": "-0.2%"
   },
   {
     "Date": "2026-12-30T08:00:00.000Z",
@@ -15558,7 +15558,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "105.05",
-    "Actual": ""
+    "Actual": "104.77"
   },
   {
     "Date": "2026-12-30T08:00:00.000Z",
@@ -15567,7 +15567,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "-1%",
-    "Actual": ""
+    "Actual": "-0.9%"
   },
   {
     "Date": "2026-12-30T08:00:00.000Z",
@@ -15576,7 +15576,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "1.3%",
-    "Actual": ""
+    "Actual": "0.4%"
   },
   {
     "Date": "2026-12-30T08:00:00.000Z",
@@ -15585,7 +15585,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "7.2%",
-    "Actual": ""
+    "Actual": "7.2%"
   },
   {
     "Date": "2026-12-30T03:00:00-05:00",
@@ -15603,7 +15603,7 @@
     "Importance": 2,
     "Forecast": "91.3",
     "Previous": "91.1",
-    "Actual": ""
+    "Actual": "90.4"
   },
   {
     "Date": "2026-12-30T09:00:00.000Z",
@@ -15612,7 +15612,7 @@
     "Importance": 2,
     "Forecast": "91.5",
     "Previous": "91.3",
-    "Actual": ""
+    "Actual": "89.8"
   },
   {
     "Date": "2026-12-30T09:00:00.000Z",
@@ -15621,7 +15621,7 @@
     "Importance": 2,
     "Forecast": "3.5%",
     "Previous": "3.6%",
-    "Actual": ""
+    "Actual": "2.9%"
   },
   {
     "Date": "2026-12-30T09:30:00.000Z",
@@ -15630,7 +15630,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "0.08%",
-    "Actual": ""
+    "Actual": "-0.76%"
   },
   {
     "Date": "2026-12-30T09:30:00.000Z",
@@ -15639,7 +15639,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "104.18",
-    "Actual": ""
+    "Actual": "103.39"
   },
   {
     "Date": "2026-12-30T09:30:00.000Z",
@@ -15648,7 +15648,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "3.43%",
-    "Actual": ""
+    "Actual": "2.6%"
   },
   {
     "Date": "2026-12-30T10:00:00.000Z",
@@ -15657,7 +15657,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "24.8%",
-    "Actual": ""
+    "Actual": "20.7%"
   },
   {
     "Date": "2026-12-30T10:00:00.000Z",
@@ -21569,7 +21569,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-1.5%",
     "Actual": ""
   },
   {
@@ -21578,7 +21578,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "4.2%",
     "Actual": ""
   },
   {
@@ -22361,7 +22361,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "0.4%",
     "Actual": ""
   },
   {
@@ -22370,7 +22370,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "7.2%",
     "Actual": ""
   },
   {
@@ -22667,7 +22667,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "0.4%",
     "Actual": ""
   },
   {
@@ -22703,7 +22703,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-0.9%",
     "Actual": ""
   },
   {
@@ -23261,7 +23261,7 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "31.69K",
     "Actual": ""
   },
   {
@@ -23288,7 +23288,7 @@
     "Country": "GBP",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-0.1%",
     "Actual": ""
   },
   {
@@ -23297,7 +23297,7 @@
     "Country": "GBP",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-0.4%",
     "Actual": ""
   },
   {
@@ -23360,7 +23360,7 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "3.5%",
     "Actual": ""
   },
   {
@@ -23369,7 +23369,7 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "-0.2%",
     "Actual": ""
   },
   {
@@ -23378,7 +23378,7 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "104.77",
     "Actual": ""
   },
   {
@@ -23468,7 +23468,7 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "2.9%",
     "Actual": ""
   },
   {
@@ -23549,7 +23549,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "20.7%",
     "Actual": ""
   },
   {
@@ -23612,7 +23612,7 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "90.4",
     "Actual": ""
   },
   {
@@ -23621,7 +23621,7 @@
     "Country": "EUR",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "89.8",
     "Actual": ""
   },
   {
