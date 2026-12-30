@@ -15846,7 +15846,7 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "127",
-    "Actual": ""
+    "Actual": "127"
   },
   {
     "Date": "2026-12-30T19:00:00.000Z",
@@ -15855,7 +15855,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "477",
-    "Actual": ""
+    "Actual": "477"
   },
   {
     "Date": "2026-12-30T14:00:00-05:00",
@@ -18662,7 +18662,7 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "127",
     "Actual": ""
   },
   {
@@ -18671,7 +18671,7 @@
     "Country": "USD",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "477",
     "Actual": ""
   },
   {
@@ -19238,7 +19238,7 @@
     "Country": "USD",
     "Importance": 2,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "1.13K",
     "Actual": ""
   },
   {
