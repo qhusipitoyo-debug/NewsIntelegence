@@ -15835,7 +15835,7 @@
     "Event": "Crude Oil Inventories",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "-0.5M",
+    "Forecast": "0.5M",
     "Previous": "0.8M",
     "Actual": ""
   },
@@ -15988,7 +15988,7 @@
     "Event": "Natural Gas Storage",
     "Country": "USD",
     "Importance": 1,
-    "Forecast": "",
+    "Forecast": "-92B",
     "Previous": "-101B",
     "Actual": ""
   },
@@ -21065,7 +21065,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "63.6",
     "Actual": ""
   },
   {
