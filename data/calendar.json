@@ -15900,7 +15900,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "8%",
-    "Actual": ""
+    "Actual": "4.8%"
   },
   {
     "Date": "2026-12-31T11:00:00.000Z",
@@ -15972,6 +15972,33 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "57.4",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-31T15:00:00.000Z",
+    "Event": "4-Week Bill Auction Allotted at High",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-31T15:00:00.000Z",
+    "Event": "4-Week Bill Auction Bid-to-Cover",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2026-12-31T15:00:00.000Z",
+    "Event": "4-Week Bill Auction Total Accepted",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
     "Actual": ""
   },
   {
@@ -21150,6 +21177,15 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-21T05:30:00.000Z",
+    "Event": "Consumer Confidence",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-31",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-21T06:00:00.000Z",
     "Event": "PPI YoY",
     "Country": "EUR",
@@ -23666,7 +23702,7 @@
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
-    "Previous": "",
+    "Previous": "4.8%",
     "Actual": ""
   },
   {
