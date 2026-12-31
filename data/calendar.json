@@ -15873,7 +15873,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "59.7",
-    "Actual": ""
+    "Actual": "63.6"
   },
   {
     "Date": "2026-12-31T00:30:00.000Z",
@@ -16989,6 +16989,15 @@
     "Importance": 3,
     "Forecast": "5.5%",
     "Previous": "5.5%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-05T11:00:00.000Z",
+    "Event": "Money Supply M3",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "215.99K",
     "Actual": ""
   },
   {
@@ -21984,6 +21993,15 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "0.2",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-01-25T06:00:00.000Z",
+    "Event": "PPI YoY",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "9.7%",
     "Actual": ""
   },
   {
