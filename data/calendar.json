@@ -1,176 +1,5 @@
 [
   {
-    "Date": "2026-11-02T07:00:00.000Z",
-    "Event": "Retail Sales MoM Real",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "0.4%",
-    "Previous": "1.3%",
-    "Actual": "-2%"
-  },
-  {
-    "Date": "2026-11-02T07:00:00.000Z",
-    "Event": "Retail Sales YoY",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "-0.3%",
-    "Actual": "-2.3%"
-  },
-  {
-    "Date": "2026-11-02T08:15:00.000Z",
-    "Event": "S&P Global Manufacturing PMI",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "50.8",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-11-02T08:45:00.000Z",
-    "Event": "S&P Global Manufacturing PMI",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "50.2",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-11-02T08:50:00.000Z",
-    "Event": "S&P Global Manufacturing PMI Final",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "49.3",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-11-02T09:00:00.000Z",
-    "Event": "S&P Global Manufacturing PMI",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-11-02T09:00:00.000Z",
-    "Event": "S&P Global Manufacturing PMI Final",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "52.4",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-11-02T09:00:00.000Z",
-    "Event": "Unemployment Rate",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "7.1%",
-    "Actual": "7.3%"
-  },
-  {
-    "Date": "2026-11-02T09:30:00.000Z",
-    "Event": "S&P Global Manufacturing PMI Final",
-    "Country": "GBP",
-    "Importance": 1,
-    "Forecast": "52.8",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-11-02T11:00:00.000Z",
-    "Event": "New Car Registrations MoM",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "36.9%",
-    "Actual": "4.9%"
-  },
-  {
-    "Date": "2026-11-02T11:00:00.000Z",
-    "Event": "New Passenger Car Registrations YoY",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "10.2%",
-    "Actual": "1.8%"
-  },
-  {
-    "Date": "2026-11-02T14:30:00.000Z",
-    "Event": "S&P Global Manufacturing PMI",
-    "Country": "CAD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-11-02T14:45:00.000Z",
-    "Event": "S&P Global Manufacturing PMI Final",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-11-02T15:00:00.000Z",
-    "Event": "ISM Manufacturing Employment",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "52",
-    "Previous": "52.7",
-    "Actual": "52.4"
-  },
-  {
-    "Date": "2026-11-02T15:00:00.000Z",
-    "Event": "ISM Manufacturing New Orders",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "55.3",
-    "Actual": "55.5"
-  },
-  {
-    "Date": "2026-11-02T15:00:00.000Z",
-    "Event": "ISM Manufacturing Prices",
-    "Country": "USD",
-    "Importance": 1,
-    "Forecast": "77.5",
-    "Previous": "77.9",
-    "Actual": "75.2"
-  },
-  {
-    "Date": "2026-11-02T15:00:00.000Z",
-    "Event": "Truck Sales",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "13.46",
-    "Actual": "13.09"
-  },
-  {
-    "Date": "2026-11-02T15:00:00.000Z",
-    "Event": "Car Sales",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "2.51",
-    "Actual": "2.45"
-  },
-  {
-    "Date": "2026-11-02T15:00:00.000Z",
-    "Event": "ISM Manufacturing PMI",
-    "Country": "USD",
-    "Importance": 3,
-    "Forecast": "54.5",
-    "Previous": "54.5",
-    "Actual": "55.5"
-  },
-  {
     "Date": "2026-11-02T16:30:00.000Z",
     "Event": "3-Month Bill Auction Allotted at High",
     "Country": "USD",
@@ -23841,12 +23670,237 @@
     "Actual": ""
   },
   {
+    "Date": "2027-02-01T07:00:00.000Z",
+    "Event": "Retail Sales MoM Real",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T07:00:00.000Z",
+    "Event": "Retail Sales YoY",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T08:15:00.000Z",
+    "Event": "S&P Global Manufacturing PMI",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T08:45:00.000Z",
+    "Event": "S&P Global Manufacturing PMI",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T08:50:00.000Z",
+    "Event": "S&P Global Manufacturing PMI Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T09:00:00.000Z",
+    "Event": "Unemployment Rate",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T09:00:00.000Z",
+    "Event": "S&P Global Manufacturing PMI",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T09:00:00.000Z",
+    "Event": "S&P Global Manufacturing PMI Final",
+    "Country": "EUR",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T09:30:00.000Z",
+    "Event": "BoE Consumer Credit",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T09:30:00.000Z",
+    "Event": "Money Supply M4",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T09:30:00.000Z",
+    "Event": "Mortgage Approvals",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T09:30:00.000Z",
+    "Event": "Mortgage Lending",
+    "Country": "GBP",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T09:30:00.000Z",
+    "Event": "S&P Global Manufacturing PMI Final",
+    "Country": "GBP",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-02-01T10:00:00.000Z",
     "Event": "Unemployment Rate",
     "Country": "EUR",
     "Importance": 1,
     "Forecast": "",
     "Previous": "4%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T11:00:00.000Z",
+    "Event": "New Car Registrations MoM",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T11:00:00.000Z",
+    "Event": "New Passenger Car Registrations YoY",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T11:00:00.000Z",
+    "Event": "Money Supply M3",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T13:15:00.000Z",
+    "Event": "Foreign Exchange Reserves",
+    "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T14:30:00.000Z",
+    "Event": "S&P Global Manufacturing PMI",
+    "Country": "CAD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T14:45:00.000Z",
+    "Event": "S&P Global Manufacturing PMI Final",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T15:00:00.000Z",
+    "Event": "Truck Sales",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T15:00:00.000Z",
+    "Event": "Car Sales",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T15:00:00.000Z",
+    "Event": "ISM Manufacturing Employment",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T15:00:00.000Z",
+    "Event": "ISM Manufacturing New Orders",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T15:00:00.000Z",
+    "Event": "ISM Manufacturing Prices",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T15:00:00.000Z",
+    "Event": "ISM Manufacturing PMI",
+    "Country": "USD",
+    "Importance": 3,
+    "Forecast": "",
+    "Previous": "",
     "Actual": ""
   },
   {
@@ -23874,6 +23928,24 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "6.75",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-05T10:00:00.000Z",
+    "Event": "Retail Sales MoM",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "0.2%",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-05T10:00:00.000Z",
+    "Event": "Retail Sales YoY",
+    "Country": "EUR",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "-0.2%",
     "Actual": ""
   }
 ]
