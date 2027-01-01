@@ -1,59 +1,5 @@
 [
   {
-    "Date": "2026-11-02T00:30:00.000Z",
-    "Event": "Australia-Building permits-Building Approvals",
-    "Country": "AUD",
-    "Importance": 1,
-    "Forecast": "2.5%",
-    "Previous": "-5.2%",
-    "Actual": "5.1%"
-  },
-  {
-    "Date": "2026-11-02T00:30:00.000Z",
-    "Event": "Building Approvals YoY",
-    "Country": "AUD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "22.2%",
-    "Actual": "15.4%"
-  },
-  {
-    "Date": "2026-11-02T00:30:00.000Z",
-    "Event": "S&P Global Manufacturing PMI Final",
-    "Country": "JPY",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-11-02T01:01:00.000Z",
-    "Event": "AIB Manufacturing PMI",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
-    "Date": "2026-11-02T05:30:00.000Z",
-    "Event": "Retail Sales YoY",
-    "Country": "EUR",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "2.8%",
-    "Actual": "3.3%"
-  },
-  {
-    "Date": "2026-11-02T06:00:00.000Z",
-    "Event": "NEVI Manufacturing PMI",
-    "Country": "EUR",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
     "Date": "2026-11-02T07:00:00.000Z",
     "Event": "Retail Sales MoM Real",
     "Country": "EUR",
@@ -23872,6 +23818,24 @@
     "Event": "Composite Leading Index MoM",
     "Country": "AUD",
     "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T00:30:00.000Z",
+    "Event": "S&P Global Manufacturing PMI Final",
+    "Country": "JPY",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T06:00:00.000Z",
+    "Event": "NEVI Manufacturing PMI",
+    "Country": "EUR",
+    "Importance": 1,
     "Forecast": "",
     "Previous": "",
     "Actual": ""
