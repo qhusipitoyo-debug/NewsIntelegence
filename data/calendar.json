@@ -1,32 +1,5 @@
 [
   {
-    "Date": "2026-11-02T16:30:00.000Z",
-    "Event": "3-Month Bill Auction Allotted at High",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "82.29%",
-    "Actual": "64.28%"
-  },
-  {
-    "Date": "2026-11-02T16:30:00.000Z",
-    "Event": "3-Month Bill Auction Bid-to-Cover",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "3.07",
-    "Actual": "2.88"
-  },
-  {
-    "Date": "2026-11-02T16:30:00.000Z",
-    "Event": "3-Month Bill Auction Total Accepted",
-    "Country": "USD",
-    "Importance": 2,
-    "Forecast": "",
-    "Previous": "89.3",
-    "Actual": "87.1"
-  },
-  {
     "Date": "2026-11-02T21:45:00.000Z",
     "Event": "Building Permits MoM",
     "Country": "NZD",

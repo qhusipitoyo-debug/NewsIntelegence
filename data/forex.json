@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T15:24:41.080Z",
+  "generatedAt": "2027-01-01T21:45:01.945Z",
   "source": "OANDA (TradingView live)",
   "anchor": "OANDA",
   "quotes": {
@@ -22,7 +22,7 @@
         "THINKMARKETS": 1.05403,
         "SKILLING": 1.05405
       },
-      "updatedAt": "2027-01-01T15:24:41.080Z"
+      "updatedAt": "2027-01-01T21:45:01.945Z"
     },
     "GBP/USD": {
       "price": 1.26669,
@@ -43,7 +43,7 @@
         "THINKMARKETS": 1.26628,
         "SKILLING": 1.26636
       },
-      "updatedAt": "2027-01-01T15:24:41.080Z"
+      "updatedAt": "2027-01-01T21:45:01.945Z"
     },
     "USD/JPY": {
       "price": 162.98,
@@ -64,7 +64,7 @@
         "THINKMARKETS": 162.945,
         "SKILLING": 162.946
       },
-      "updatedAt": "2027-01-01T15:24:41.080Z"
+      "updatedAt": "2027-01-01T21:45:01.945Z"
     },
     "USD/CHF": {
       "price": 0.87456,
@@ -85,20 +85,20 @@
         "THINKMARKETS": 0.87411,
         "SKILLING": 0.87429
       },
-      "updatedAt": "2027-01-01T15:24:41.080Z"
+      "updatedAt": "2027-01-01T21:45:01.945Z"
     },
     "AUD/USD": {
       "price": 0.64708,
-      "consensus": 0.64703,
+      "consensus": 0.64701,
       "source": "OANDA",
       "changePct": 0,
-      "crossCheckPct": 0.046,
+      "crossCheckPct": 0.144,
       "providers": {
         "OANDA": 0.64708,
         "SAXO": 0.64705,
         "FOREXCOM": 0.64707,
         "CAPITALCOM": 0.64701,
-        "PEPPERSTONE": 0.64738,
+        "PEPPERSTONE": 0.64615,
         "VANTAGE": 0.64703,
         "FPMARKETS": 0.64703,
         "EIGHTCAP": 0.64695,
@@ -106,7 +106,7 @@
         "THINKMARKETS": 0.64695,
         "SKILLING": 0.64694
       },
-      "updatedAt": "2027-01-01T15:24:41.080Z"
+      "updatedAt": "2027-01-01T21:45:01.945Z"
     },
     "USD/CAD": {
       "price": 1.447,
@@ -127,7 +127,7 @@
         "THINKMARKETS": 1.44674,
         "SKILLING": 1.44671
       },
-      "updatedAt": "2027-01-01T15:24:41.080Z"
+      "updatedAt": "2027-01-01T21:45:01.945Z"
     },
     "NZD/USD": {
       "price": 0.53198,
@@ -148,7 +148,7 @@
         "THINKMARKETS": 0.53178,
         "SKILLING": 0.53152
       },
-      "updatedAt": "2027-01-01T15:24:41.080Z"
+      "updatedAt": "2027-01-01T21:45:01.945Z"
     },
     "GBP/JPY": {
       "price": 206.444,
@@ -169,7 +169,7 @@
         "THINKMARKETS": 206.428,
         "SKILLING": 206.415
       },
-      "updatedAt": "2027-01-01T15:24:41.080Z"
+      "updatedAt": "2027-01-01T21:45:01.945Z"
     },
     "EUR/JPY": {
       "price": 171.804,
@@ -190,7 +190,7 @@
         "THINKMARKETS": 171.776,
         "SKILLING": 171.775
       },
-      "updatedAt": "2027-01-01T15:24:41.080Z"
+      "updatedAt": "2027-01-01T21:45:01.945Z"
     }
   },
   "rates": {
