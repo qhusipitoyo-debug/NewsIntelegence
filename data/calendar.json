@@ -1,14 +1,5 @@
 [
   {
-    "Date": "2026-11-01T22:00:00.000Z",
-    "Event": "S&P Global Manufacturing PMI Final",
-    "Country": "AUD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "",
-    "Actual": ""
-  },
-  {
     "Date": "2026-11-02T00:30:00.000Z",
     "Event": "Australia-Building permits-Building Approvals",
     "Country": "AUD",
@@ -16053,7 +16044,7 @@
     "Importance": 1,
     "Forecast": "",
     "Previous": "6.74",
-    "Actual": ""
+    "Actual": "6.75"
   },
   {
     "Date": "2026-12-31T22:00:00.000Z",
@@ -23868,6 +23859,24 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-31T22:00:00.000Z",
+    "Event": "S&P Global Manufacturing PMI Final",
+    "Country": "AUD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T00:00:00.000Z",
+    "Event": "Composite Leading Index MoM",
+    "Country": "AUD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-02-01T10:00:00.000Z",
     "Event": "Unemployment Rate",
     "Country": "EUR",
@@ -23892,6 +23901,15 @@
     "Importance": 2,
     "Forecast": "",
     "Previous": "331.36",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-04T21:30:00.000Z",
+    "Event": "Fed Balance Sheet",
+    "Country": "USD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "6.75",
     "Actual": ""
   }
 ]
