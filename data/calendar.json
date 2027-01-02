@@ -1,14 +1,5 @@
 [
   {
-    "Date": "2026-11-02T21:45:00.000Z",
-    "Event": "Building Permits MoM",
-    "Country": "NZD",
-    "Importance": 1,
-    "Forecast": "",
-    "Previous": "5.3%",
-    "Actual": "-7.9%"
-  },
-  {
     "Date": "2026-11-03T03:30:00.000Z",
     "Event": "RBA Interest Rate Decision",
     "Country": "AUD",
@@ -23872,6 +23863,24 @@
     "Event": "ISM Manufacturing PMI",
     "Country": "USD",
     "Importance": 3,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-01T21:45:00.000Z",
+    "Event": "Building Permits MoM",
+    "Country": "NZD",
+    "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-02T01:01:00.000Z",
+    "Event": "AIB Manufacturing PMI",
+    "Country": "EUR",
+    "Importance": 1,
     "Forecast": "",
     "Previous": "",
     "Actual": ""
