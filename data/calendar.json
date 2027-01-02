@@ -1,14 +1,5 @@
 [
   {
-    "Date": "2026-11-03T03:30:00.000Z",
-    "Event": "RBA Interest Rate Decision",
-    "Country": "AUD",
-    "Importance": 3,
-    "Forecast": "4.85%",
-    "Previous": "4.6%",
-    "Actual": "4.85%"
-  },
-  {
     "Date": "2026-11-03T15:00:00.000Z",
     "Event": "Durable Goods Orders ex Defense MoM Final",
     "Country": "USD",
@@ -16020,6 +16011,15 @@
     "Actual": ""
   },
   {
+    "Date": "2027-01-02T09:00:00-05:00",
+    "Event": "President Trump Speaks",
+    "Country": "USD",
+    "Importance": 2,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
     "Date": "2027-01-03T22:00:00.000Z",
     "Event": "S&P Global Manufacturing PMI Final",
     "Country": "AUD",
@@ -23881,6 +23881,15 @@
     "Event": "AIB Manufacturing PMI",
     "Country": "EUR",
     "Importance": 1,
+    "Forecast": "",
+    "Previous": "",
+    "Actual": ""
+  },
+  {
+    "Date": "2027-02-02T08:00:00.000Z",
+    "Event": "Tourist Arrivals",
+    "Country": "EUR",
+    "Importance": 2,
     "Forecast": "",
     "Previous": "",
     "Actual": ""
